@@ -66,9 +66,6 @@ export default function ThemenPage() {
                   <em className="mt-[0.14em] block">{topic.title[1]}</em>
                 </h3>
                 <p className="copy-xl mt-5 max-w-[38rem]">{topic.text}</p>
-                {topic.more && (
-                  <p className="copy mt-3 max-w-[38rem] text-[1.15rem]">{topic.more}</p>
-                )}
               </li>
             ))}
 

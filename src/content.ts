@@ -71,8 +71,7 @@ export const topics: Topic[] = [
     no: "04",
     title: ["Soziales statt", "Kürzungen"],
     kind: "weiter",
-    text: "Wir wollen mehr Geld für Bildung, Gesundheit und Soziales. Jeder Euro kann nur einmal ausgegeben werden.",
-    more: "Am FWG heißt das konkret: Ausstattung, Unterrichtsausfall und Mensa.",
+    text: "Bildung, Gesundheit und Soziales brauchen mehr Geld. Jeder Euro kann nur einmal ausgegeben werden. Am FWG merken wir das an Ausstattung, Unterrichtsausfall und Mensa.",
     demands: [],
   },
   {
@@ -80,8 +79,7 @@ export const topics: Topic[] = [
     no: "05",
     title: ["Gegen", "Rassismus"],
     kind: "weiter",
-    text: "Rassismus hat an unserer Schule keinen Platz.",
-    more: "Wir hören zu, widersprechen und stehen an der Seite der Betroffenen.",
+    text: "Rassismus hat an unserer Schule keinen Platz. Wir hören zu, widersprechen und stehen den Betroffenen bei.",
     demands: [],
   },
   {
@@ -89,8 +87,7 @@ export const topics: Topic[] = [
     no: "06",
     title: ["Für", "Feminismus"],
     kind: "weiter",
-    text: "Wir sind für Gleichberechtigung, unabhängig vom Geschlecht.",
-    more: "Sexismus, Rollenzwang und Übergriffe nehmen wir nicht hin, weder im Klassenzimmer noch auf dem Schulhof.",
+    text: "Wir sind für Gleichberechtigung aller Geschlechter. Sexismus, Rollenzwang und Übergriffe haben bei uns keinen Platz, weder im Klassenzimmer noch auf dem Schulhof.",
     demands: [],
   },
   {
@@ -98,8 +95,7 @@ export const topics: Topic[] = [
     no: "07",
     title: ["Gegen", "Rechts\u00ADextremismus"],
     kind: "weiter",
-    text: "Wir stellen uns gegen rechte Hetze und Menschenfeindlichkeit, in der Schule, im Netz und auf der Straße.",
-    more: "Demokratie und Menschenwürde sind für uns nicht verhandelbar.",
+    text: "Rechte Hetze und Menschenfeindlichkeit haben bei uns keinen Platz, egal ob in der Schule, im Netz oder auf der Straße. Demokratie und Menschenwürde sind für uns nicht verhandelbar.",
     demands: [],
   },
   {
@@ -107,8 +103,7 @@ export const topics: Topic[] = [
     no: "08",
     title: ["Stimme der", "Schüler*innen"],
     kind: "weiter",
-    text: "Wir machen auf Probleme an der Schule aufmerksam.",
-    more: "Wir sagen laut, was uns auffällt, auch wenn es unbequem wird.",
+    text: "Wir sagen laut, was an unserer Schule schief läuft, auch wenn es unbequem wird.",
     demands: [],
   },
 ];
