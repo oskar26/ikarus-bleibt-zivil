@@ -116,8 +116,8 @@ export default function SchulstreikPage() {
                   <h3 className="display text-[clamp(1.85rem,3.4vw,2.6rem)] text-red">Du bist nicht allein.</h3>
                   <p className="copy mt-4 text-[1.2rem]">
                     Gibt es wegen des Streiks Druck – zum Beispiel Gespräche, Attestpflicht oder Streit um
-                    Fehlzeiten? Schreib uns oder komm {meeting.rhythm.toLowerCase()} in der {meeting.lesson} in
-                    den {meeting.place}. Wir hören zu und schauen gemeinsam, was du tun kannst.
+                    Fehlzeiten? Schreib uns oder komm donnerstags in der {meeting.lesson} in den{" "}
+                    {meeting.place}. Wir hören zu und schauen gemeinsam, was du tun kannst.
                   </p>
                   <a href={channels.email.url} className="label nav-link mt-5 inline-flex items-center gap-2 text-[1.1rem] text-red">
                     Schreib uns <ArrowRightIcon />
