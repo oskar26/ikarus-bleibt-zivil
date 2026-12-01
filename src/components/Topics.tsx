@@ -7,7 +7,7 @@ export const plainTitle = (topic: Topic) => topic.title.join(" ").replace(/\u00A
 
 /**
  * Nummerierte Themen-Zeilen: nur Schrift und Farben – kein Megafon.
- * `detailed` zeigt zusätzlich den längeren Text und die Forderungen (Themenseite).
+ * `detailed` zeigt zusätzlich die Forderungen (Themenseite).
  */
 export function TopicRows({ items, detailed = false }: { items: Topic[]; detailed?: boolean }) {
   return (
@@ -24,24 +24,19 @@ export function TopicRows({ items, detailed = false }: { items: Topic[]; detaile
           </span>
 
           <div className={detailed ? "@container lg:col-span-5" : "@container lg:col-span-6"}>
+            {topic.badge && <p className="label mb-3 text-[0.95rem] text-red">{topic.badge}</p>}
             <h3 className="display text-[min(11.6cqw,4.25rem)] text-red">
               <span className="block">{topic.title[0]} </span>
               <em className="block text-red-hot">{topic.title[1]}</em>
             </h3>
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Schwerpunkte">
-              {topic.badge && <li className="chip chip--dashed">{topic.badge}</li>}
-              {topic.tags.map((tag) => (
-                <li key={tag} className="chip">
-                  {tag}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className={detailed ? "lg:col-span-5 lg:pt-1" : "lg:col-span-4 lg:pt-1"}>
             <p className="copy text-[1.2rem]">{topic.text}</p>
-            {detailed && topic.more && <p className="copy mt-4 text-[1.2rem]">{topic.more}</p>}
-            {detailed && (
+            {detailed && topic.more && (
+              <p className="copy mt-3 text-[1.2rem]">{topic.more}</p>
+            )}
+            {detailed && topic.demands.length > 0 && (
               <>
                 <p className="label mt-6 text-[0.95rem] text-red">Was wir fordern</p>
                 <ul className="ticks copy mt-3 font-bold">
@@ -81,10 +76,6 @@ export function Topics() {
               <em className="th-2">Punkte</em>
             </h2>
           </div>
-          <p className="copy text-[1.25rem] lg:col-span-5 lg:pb-3 lg:text-[1.4rem]" data-reveal>
-            Drei Punkte, an denen wir nicht vorbeikommen –{" "}
-            <strong className="font-bold">und das ist nicht unser einziges Thema.</strong>
-          </p>
         </div>
 
         <div className="mt-12 lg:mt-16">

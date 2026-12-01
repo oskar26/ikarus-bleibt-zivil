@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { Wordmark } from "./ui";
 
 const LINKS = [
-  { href: "/ueber-uns", label: "Über uns" },
   { href: "/themen", label: "Themen" },
   { href: "/bundeswehrfreie-schulen", label: "Bundeswehrfreie Schulen" },
 ];

@@ -68,7 +68,11 @@ export async function getPetitionStats(slug: string): Promise<PetitionStats> {
       available: true,
     };
   } catch (error) {
-    console.error("Petition: Stand konnte nicht geladen werden", error);
+    // In der Entwicklung ist eine fehlende lokale DB ein normaler Zustand.
+    // Die Seite zeigt dann den Fallback; nur in Produktion soll der Fehler im Log landen.
+    if (process.env.NODE_ENV === "production") {
+      console.error("Petition: Stand konnte nicht geladen werden", error);
+    }
     return { count: 0, recent: [], available: false };
   }
 }

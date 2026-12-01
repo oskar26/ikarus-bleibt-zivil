@@ -49,8 +49,7 @@ export function Hero() {
 
             <div className="max-w-[37rem]">
               <p className="copy lg:text-[1.2rem]">
-                Wir sind eine Initiativ&shy;gruppe von Schüler*innen des FWG. Wir stehen gegen Wehrpflicht und
-                Militarisierung, für bundeswehrfreie Schulen und für mehr Geld in Bildung, Gesundheit und Soziales.
+                Wir sind Schüler*innen des FWG. Gegen Wehrpflicht, für eine Schule ohne Bundeswehr.
               </p>
               <Link href="/themen" className="label nav-link mt-4 inline-flex items-center gap-2 text-[1.167rem] text-red">
                 Zu unseren Themen

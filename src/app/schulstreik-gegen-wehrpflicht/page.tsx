@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { JoinTeaser } from "@/components/Join";
 import { SiteShell } from "@/components/SiteShell";
 import { Poster } from "@/components/Strike";
 import { ArrowRightIcon, Burst, HalftoneEdge, Pill } from "@/components/ui";
@@ -9,25 +7,31 @@ import { channels, meeting, strike } from "@/content";
 export const metadata: Metadata = {
   title: "Schulstreik gegen Wehrpflicht",
   description:
-    "Warum wir den Schulstreik gegen Wehrpflicht unterstützen, wie wir gemeinsam hingehen und was bei Fehlzeiten und Druck hilft. Die aktuellen Termine stehen beim Bündnis.",
+    "Warum wir den Schulstreik gegen Wehrpflicht unterstützen, wie wir gemeinsam hingehen und was bei Fehlzeiten hilft.",
 };
 
 const SUPPORT = [
   {
     no: "01",
     title: "Informieren",
-    text: "Wir sprechen am FWG über Wehrpflicht, Musterung und den Streik. Wir sagen, warum wir den Aufruf unterstützen – und hören auch deine Fragen.",
+    text: "Wir erklären am FWG, worum es beim Streik geht.",
   },
   {
     no: "02",
     title: "Zusammen hingehen",
-    text: "Wenn wieder ein Streik angekündigt ist, organisieren wir uns in Köln und gehen gemeinsam hin. Niemand muss allein los.",
+    text: "Zu den Demos in Köln gehen wir gemeinsam.",
   },
   {
     no: "03",
     title: "Rücken stärken",
-    text: "Wenn es wegen der Teilnahme Ärger oder Druck gibt, reden wir mit dir darüber und schauen gemeinsam, wie es weitergeht.",
+    text: "Bei Ärger oder Druck stehen wir an deiner Seite.",
   },
+];
+
+const UPDATE_LINKS = [
+  { label: "Bundesweite Kampagne", href: strike.campaignUrl },
+  { label: "Schulstreik Köln", href: strike.cologneUrl },
+  { label: "WhatsApp-Kanal", href: channels.whatsapp.url },
 ];
 
 /** Dauerhaft erreichbare Informationsseite – kein abgelaufener Streiktermin. */
@@ -39,7 +43,7 @@ export default function SchulstreikPage() {
         <div className="page relative pb-14 pt-9 lg:pb-20 lg:pt-14">
           <div className="grid items-center gap-x-14 gap-y-14 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-7">
-              <p className="chip">Unsere Haltung · Kein eigener Streikaufruf</p>
+              <p className="chip">Kein eigener Streikaufruf</p>
               <div className="cluster mt-8">
                 <h1 className="strike-page-title display text-red">
                   <span>Schul</span>
@@ -48,9 +52,8 @@ export default function SchulstreikPage() {
                 </h1>
               </div>
               <p className="copy mt-8 max-w-[39rem] text-[1.25rem] lg:text-[1.4rem]">
-                Über unsere Zukunft wird entschieden – <strong className="font-bold">ohne uns?</strong> Nicht mit uns.
-                Wir unterstützen den Schulstreik gegen Wehrpflicht. Er wird vom bundesweiten Bündnis organisiert,
-                nicht von unserer Schule und nicht von der SV.
+                Wir unterstützen den Schulstreik gegen Wehrpflicht. Organisiert wird er vom bundesweiten Bündnis.
+                Wir mobilisieren am FWG, wenn ein Termin feststeht.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Pill href="#gut-zu-wissen" className="text-[1.1rem] sm:text-[1.35rem]">
@@ -73,14 +76,13 @@ export default function SchulstreikPage() {
         <div className="page pb-20 pt-12 lg:pb-24 lg:pt-16">
           <div className="cluster" data-reveal>
             <h2 className="page-head display">
-              <span style={{ fontSize: "max(6cqw,1.4rem)" }}>Wir unterstützen den</span>
-              <em style={{ fontSize: "min(13cqw,11rem)", marginTop: "0.12em" }}>Schulstreik</em>
+              <span style={{ fontSize: "max(6cqw,1.4rem)" }}>Wir sind</span>
+              <em style={{ fontSize: "min(15cqw,12rem)", marginTop: "0.12em" }}>dabei</em>
             </h2>
           </div>
           <p className="copy-xl mt-9 max-w-[50rem]" data-reveal>
-            Die Wehrpflicht ist ein Eingriff in unsere Zukunft. Wir wollen keine Musterung und keine Zwangsdienste.
-            Junge Menschen sollen selbst entscheiden, wie sie leben. Darum stehen wir hinter den Schüler*innen, die
-            dagegen auf die Straße gehen.
+            Die Wehrpflicht greift in unsere Zukunft ein. Wir wollen selbst entscheiden, wie wir leben.
+            Dafür gehen wir auf die Straße.
           </p>
           <ul className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-3">
             {SUPPORT.map((item) => (
@@ -99,8 +101,7 @@ export default function SchulstreikPage() {
                 Gut zu <em>wissen</em>
               </h2>
               <p className="copy-xl mt-6">
-                Der Streik ist keine Veranstaltung des FWG. Aktuelle Aufrufe, Orte und Zeiten kommen vom Bündnis.
-                Wir veröffentlichen hier bewusst keinen vergangenen Streiktermin als kommenden.
+                Der Streik ist keine Veranstaltung des FWG. Termine und Orte kommen vom Bündnis.
               </p>
               <Burst className="mt-10 hidden w-32 rotate-12 opacity-70 lg:block" />
             </div>
@@ -108,16 +109,14 @@ export default function SchulstreikPage() {
               <div className="rounded-[1.75rem] bg-cream p-6 text-ink sm:p-8">
                 <h3 className="display text-[clamp(1.85rem,3.4vw,2.6rem)] text-red">Fehlzeiten &amp; Eltern</h3>
                 <p className="copy mt-4 text-[1.2rem]">
-                  Wer während der Unterrichtszeit mitgeht, muss in der Regel mit Fehlzeiten rechnen. Sprich vorher
-                  mit deinen Eltern oder Erziehungsberechtigten und informiere dich, wie deine Schule mit Fehlzeiten
-                  umgeht. Ein Schulstreik ist keine Schulveranstaltung und keine automatische Beurlaubung.
+                  Wer während der Unterrichtszeit mitgeht, bekommt in der Regel Fehlzeiten. Sprich vorher mit deinen
+                  Eltern.
                 </p>
                 <div className="mt-7 border-t-[3px] border-red pt-6">
                   <h3 className="display text-[clamp(1.85rem,3.4vw,2.6rem)] text-red">Du bist nicht allein.</h3>
                   <p className="copy mt-4 text-[1.2rem]">
-                    Gibt es wegen des Streiks Druck – zum Beispiel Gespräche, Attestpflicht oder Streit um
-                    Fehlzeiten? Schreib uns oder komm donnerstags in der {meeting.lesson} in den{" "}
-                    {meeting.place}. Wir hören zu und schauen gemeinsam, was du tun kannst.
+                    Bei Druck wegen Fehlzeiten oder Attestpflicht: Schreib uns oder komm donnerstags in der{" "}
+                    {meeting.lesson} in den {meeting.place}.
                   </p>
                   <a href={channels.email.url} className="label nav-link mt-5 inline-flex items-center gap-2 text-[1.1rem] text-red">
                     Schreib uns <ArrowRightIcon />
@@ -130,42 +129,46 @@ export default function SchulstreikPage() {
       </section>
 
       <section className="on-cream relative overflow-hidden">
-        <HalftoneEdge direction="up" className="-mt-px" />
-        <div className="page pb-14 pt-10 lg:pb-20 lg:pt-14">
-          <h2 className="display text-[clamp(2.6rem,6vw,5rem)] text-red" data-reveal>
-            Immer auf dem <em className="text-red-hot">Laufenden.</em>
-          </h2>
-          <p className="copy mt-6 max-w-[43rem] text-[1.25rem]" data-reveal>
-            Wir geben Bescheid, wenn wir gemeinsam losgehen. Den offiziellen Aufruf und aktuelle Streiktermine
-            findest du direkt beim Bündnis und beim Kölner Schulstreik-Komitee.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3" data-reveal>
-            <Pill href={strike.campaignUrl} external className="text-[1.05rem] sm:text-[1.3rem]">
-              Bundesweite <em>Kampagne</em>
-            </Pill>
-            <Pill href={strike.cologneUrl} external className="text-[1.05rem] sm:text-[1.3rem]">
-              Schulstreik <em>Köln</em>
-            </Pill>
-            <Pill href={channels.whatsapp.url} external className="text-[1.05rem] sm:text-[1.3rem]">
-              Unser <em>WhatsApp-Kanal</em>
-            </Pill>
-          </div>
-          <p className="copy mt-9 border-t-[3px] border-red pt-6 text-[1.15rem]" data-reveal>
-            Mehr zu unseren Forderungen?{" "}
-            <Link href="/themen#wehrpflicht" className="nav-link font-bold text-red">
-              Gegen Wehrpflicht
-            </Link>
-            . Und für eine Schule ohne Bundeswehr?{" "}
-            <Link href="/bundeswehrfreie-schulen" className="nav-link font-bold text-red">
-              Bundeswehrfreie Schulen
-            </Link>
-            .
-          </p>
-        </div>
-        <HalftoneEdge direction="down" className="-mb-px" />
-      </section>
+        <div className="page pb-16 pt-14 lg:pb-24 lg:pt-20">
+          <div className="grid gap-x-14 gap-y-12 lg:grid-cols-12">
+            <div className="lg:col-span-6" data-reveal>
+              <p className="label text-red">Immer auf dem Laufenden</p>
+              <h2 className="display mt-4 text-[clamp(3.2rem,8vw,7rem)] text-red">
+                Bleib <em className="text-red-hot">dabei.</em>
+              </h2>
+              <p className="copy-xl mt-6 max-w-[34rem]">
+                Termine, Aktionen und kurze Updates. Donnerstags sind wir im SV-Raum.
+              </p>
+            </div>
 
-      <JoinTeaser />
+            <div className="lg:col-span-6" data-reveal>
+              <ul className="border-t-[3px] border-red">
+                {UPDATE_LINKS.map((link) => (
+                  <li key={link.label} className="border-b-[3px] border-red">
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-6 py-5"
+                    >
+                      <span className="display text-[clamp(1.6rem,3.2vw,2.6rem)] text-red">{link.label}</span>
+                      <ArrowRightIcon className="w-7 shrink-0 text-red transition-transform duration-200 group-hover:translate-x-1" />
+                      <span className="sr-only"> (öffnet in neuem Tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="copy mt-6 text-[1.15rem]">
+                Donnerstags, {meeting.lesson}, {meeting.place}. Komm einfach vorbei.
+              </p>
+              <Pill href="/#mitmachen" className="mt-6 text-[1.1rem] sm:text-[1.3rem]">
+                So machst du <em>mit</em>
+              </Pill>
+            </div>
+          </div>
+        </div>
+      </section>
     </SiteShell>
   );
 }

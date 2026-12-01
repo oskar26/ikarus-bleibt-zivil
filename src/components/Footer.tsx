@@ -39,7 +39,6 @@ function LegalDialog({ dialogRef, title, children }: DialogProps) {
 
 const PAGES = [
   { href: "/", label: "Start" },
-  { href: "/ueber-uns", label: "Über uns" },
   { href: "/themen", label: "Themen" },
   { href: "/schulstreik-gegen-wehrpflicht", label: "Schulstreik gegen Wehrpflicht" },
   { href: "/bundeswehrfreie-schulen", label: "Bundeswehrfreie Schulen" },
@@ -62,8 +61,8 @@ export function Footer() {
 
           <div className="lg:col-span-6">
             <p className="copy-xl max-w-[36rem]">
-              Initiativgruppe von Schüler*innen des FWG – nicht die Schule, nicht die SV. Diese Website ist kein
-              Angebot der Schule, und die Schulleitung ist für die Inhalte nicht verantwortlich.
+              Initiativgruppe von Schüler*innen des FWG. Keine Schulveranstaltung, keine SV. Für diese Inhalte ist
+              die Schulleitung nicht verantwortlich.
             </p>
 
             <nav aria-label="Seiten" className="mt-8">

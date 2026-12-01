@@ -19,11 +19,6 @@ export function Support({ children }: { children?: ReactNode }) {
           </h2>
         </div>
 
-        <p className="copy-xl mt-8 max-w-[42rem] lg:mt-10" data-reveal>
-          Nicht nur reden. Diese Organisationen und Kampagnen unterstützen wir – mit unserem Namen und, wenn es
-          passt, vor Ort.
-        </p>
-
         <ul className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-3">
           {allies.map((ally, index) => (
             <li

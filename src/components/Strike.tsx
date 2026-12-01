@@ -56,9 +56,9 @@ export function Poster() {
 }
 
 const SUPPORT: { title: string; text: string }[] = [
-  { title: "Mobilisieren", text: "Wir informieren am FWG, warum es den Streik gibt und worum es geht." },
-  { title: "Zusammen hin", text: "Niemand muss allein los: Wir gehen gemeinsam zu den Demos in Köln." },
-  { title: "Rücken stärken", text: "Gibt es Ärger oder Druck, stehen wir an deiner Seite." },
+  { title: "Mobilisieren", text: "Wir erklären am FWG, worum es beim Streik geht." },
+  { title: "Zusammen hin", text: "Zu den Demos in Köln gehen wir gemeinsam." },
+  { title: "Rücken stärken", text: "Bei Ärger oder Druck stehen wir an deiner Seite." },
 ];
 
 /**
@@ -88,9 +88,8 @@ export function Strike({ children }: { children?: ReactNode }) {
               <em className="mt-[0.14em] block">Für unsere Zukunft.</em>
             </h3>
             <p className="copy-xl mt-6 max-w-[38rem]">
-              Das bundesweite Bündnis „Schulstreik gegen Wehrpflicht“ ruft Schüler*innen zum Streik auf. Wir als
-              Initiativgruppe am FWG stehen geschlossen dahinter – und gehen gemeinsam zu den Demos, zu denen das
-              Kölner Schulstreik-Komitee aufruft.
+              Das bundesweite Bündnis „Schulstreik gegen Wehrpflicht“ ruft Schüler*innen zum Streik auf. Wir stehen
+              dahinter und gehen gemeinsam zu den Demos in Köln.
             </p>
 
             <dl className="mt-8 grid gap-x-8 gap-y-5 border-t-[3px] border-cream pt-7 sm:grid-cols-[auto_1fr]">
@@ -106,13 +105,11 @@ export function Strike({ children }: { children?: ReactNode }) {
               <p className="label text-[0.95rem] text-ink">Unterstützung &amp; Gut zu wissen</p>
               <p className="copy mt-2.5">
                 Der Streik ist keine Veranstaltung des FWG. Wer während der Unterrichtszeit mitgeht, bekommt in der
-                Regel Fehlzeiten und sollte das vorher mit den Eltern absprechen. Aktuelle Streiktermine nennt das
-                Bündnis – Infos zur gemeinsamen Anreise gibt es in unserem WhatsApp-Kanal.
+                Regel Fehlzeiten und sollte das vorher mit den Eltern absprechen.
               </p>
               <p className="copy mt-3 font-bold">
-                Wenn es rund um den Streik Ärger oder Druck gibt – etwa wegen Fehlzeiten, Attestpflicht oder
-                Gesprächen –, stehst du nicht allein da: Melde dich bei uns oder komm donnerstags in den SV-Raum, wir
-                unterstützen dich und schauen gemeinsam weiter.
+                Bei Ärger oder Druck rund um den Streik stehen wir an deiner Seite. Melde dich oder komm donnerstags
+                in den SV-Raum.
               </p>
             </div>
 
@@ -144,31 +141,23 @@ export function DatesBlock({ flush = false }: { flush?: boolean }) {
         <h2 className="display text-[clamp(2.6rem,6vw,5rem)]">
           Unser <em>Termin</em>
         </h2>
-        <p className="copy-xl">Jede Woche. Offen für alle am FWG.</p>
+        <p className="copy-xl">Offen für alle.</p>
       </div>
 
       {/* Unser fester Wochentermin: nur Schrift und Farben */}
       <div className="mt-8 rounded-[1.75rem] bg-cream p-6 text-ink sm:p-8" data-reveal>
         <div className="grid items-center gap-x-10 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="chip">Unser fester Termin</p>
-            <p className="display mt-4 text-[clamp(2rem,4.4vw,3.5rem)] text-red">{meeting.rhythm}</p>
+            <p className="display text-[clamp(2rem,4.4vw,3.5rem)] text-red">{meeting.rhythm}</p>
             <p className="copy-xl mt-3 text-ink">
               {meeting.lesson} · {meeting.time}
               <span className="block">{meeting.place}</span>
             </p>
           </div>
           <div className="lg:col-span-5">
-            <p className="copy text-[1.2rem]">
-              Dort planen wir Aktionen und reden über unsere Themen.{" "}
-              <strong className="font-bold">Wir sind nicht die SV</strong> – wir nutzen den Raum nur für unsere
-              Treffen.
+            <p className="copy-xl">
+              Dort planen wir Aktionen und reden über unsere Themen. Komm einfach vorbei.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              <li className="chip">{meeting.lesson}</li>
-              <li className="chip">{meeting.place}</li>
-              <li className="chip chip--dashed">Nicht die SV</li>
-            </ul>
           </div>
         </div>
       </div>

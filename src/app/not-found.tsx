@@ -13,7 +13,7 @@ export default function NotFound() {
         ]}
       >
         <p className="copy text-[1.25rem] lg:text-[1.4rem]">
-          Diese Seite gibt es nicht – oder nicht mehr. Zurück zum Start geht es hier:
+          Diese Seite gibt es nicht. Zurück zum Start:
         </p>
         <div className="mt-7 flex flex-wrap gap-4">
           <Pill href="/" className="text-[1.2rem] sm:text-[1.5rem]">

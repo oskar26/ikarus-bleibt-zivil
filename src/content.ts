@@ -16,11 +16,9 @@ export type Topic = {
   /** "haupt" = unsere drei Hauptpunkte, "weiter" = gehört für uns dazu */
   kind: "haupt" | "weiter";
   badge?: string;
-  tags: string[];
-  /** Kurztext (Startseite) */
   text: string;
-  /** Ausführlicher Text (Themenseite) */
-  more: string;
+  /** Ein zusätzlicher Absatz für die Themenseite */
+  more?: string;
   demands: string[];
   link?: { label: string; href: string };
 };
@@ -31,13 +29,12 @@ export const topics: Topic[] = [
     no: "01",
     title: ["Stoppt die", "Wehrpflicht"],
     kind: "haupt",
-    tags: ["Keine Musterung", "Keine Zwangsdienste", "Recht auf Frieden"],
-    text: "Die Wehrpflicht ist ein Eingriff in unsere Zukunft. Wir stehen geschlossen gegen Musterung und Zwangsdienste. Ein ziviles Leben ist kein Ausweichen, sondern ein Recht.",
-    more: "Für uns ist die Wehrpflicht keine Verwaltungsfrage. Es geht um unseren Lebensweg, um unsere Zeit und darum, wem wir Rechenschaft schulden. Eine Musterung sortiert Menschen nach Tauglichkeit – wer nicht will, muss sich erklären. Diesen Druck lehnen wir ab.",
+    text: "Die Wehrpflicht greift in unsere Lebensplanung ein. Wir wollen selbst über unsere Zukunft entscheiden.",
+    more: "Eine Musterung sortiert Menschen nach Tauglichkeit, und wer nicht will, muss sich erklären. Diesen Druck lehnen wir ab.",
     demands: [
       "Keine Wiedereinführung oder Ausweitung der Wehrpflicht.",
-      "Keine Musterung und keine Zwangsdienste.",
-      "Kriegsdienstverweigerung ohne Hürden und ohne Nachteile.",
+      "Keine Musterung, keine Zwangsdienste.",
+      "Kriegsdienstverweigerung ohne Hürden.",
     ],
     link: { label: "Zum Schulstreik", href: "/schulstreik-gegen-wehrpflicht" },
   },
@@ -47,13 +44,12 @@ export const topics: Topic[] = [
     title: ["Bundeswehr", "raus aus Schulen"],
     kind: "haupt",
     badge: "Langzeitziel",
-    tags: ["Keine Jugendoffiziere", "Keine Werbung", "Keine Kooperationen"],
-    text: "Bundeswehr raus aus den Schulen: keine Jugendoffiziere im Unterricht, keine Anwerbung für den Dienst, keine Kooperationen auf dem Schulhof. Unser Langzeitziel ist die bundeswehrfreie Schule.",
-    more: "Schulen sind Orte der Bildung, nicht des Militärs. Jugendoffiziere im Unterricht, Anwerbung auf dem Schulhof und Kooperationen verwischen diese Grenze. Das ändert sich nicht von heute auf morgen – deshalb ist die bundeswehrfreie Schule unser Langzeitziel, mit eigener Seite und Petition.",
+    text: "Schule ist ein Ort zum Lernen. Jugendoffiziere, Werbung und Kooperationen haben dort nichts zu suchen.",
+    more: "Das ändert sich nicht von heute auf morgen. Deshalb ist die bundeswehrfreie Schule unser Langzeitziel, mit eigener Seite und Petition.",
     demands: [
-      "Keine Jugendoffiziere und keine Karriereberatung der Bundeswehr an Schulen.",
-      "Keine Werbung für den Dienst – auch nicht bei der Berufsorientierung.",
-      "Ein Beschluss der Schulkonferenz: Unsere Schule bleibt zivil.",
+      "Keine Jugendoffiziere und keine Karriereberatung.",
+      "Keine Werbung, auch nicht bei der Berufsorientierung.",
+      "Ein Beschluss der Schulkonferenz: Schule bleibt zivil.",
     ],
     link: { label: "Zur Seite & Petition", href: "/bundeswehrfreie-schulen" },
   },
@@ -62,12 +58,11 @@ export const topics: Topic[] = [
     no: "03",
     title: ["Bildung statt", "Militarisierung"],
     kind: "haupt",
-    tags: ["Antimilitarisierung", "Zivil statt militärisch", "Selbst urteilen"],
-    text: "Wir stellen uns gegen die Militarisierung von Schule, Alltag und Politik. Schule soll uns beibringen, selbst zu urteilen und Konflikte zivil zu lösen – nicht, uns an Uniformen zu gewöhnen.",
-    more: "Wer junge Menschen auf den Krieg vorbereitet, verschiebt Prioritäten. Militär wird normal, wenn es überall auftaucht: in der Werbung, in der Schule, in der Sprache. Wir wollen, dass Fragen von Krieg und Frieden offen und kontrovers diskutiert werden – und dass wir lernen, selbst zu urteilen.",
+    text: "Militär soll für uns nicht normal werden. Schule soll uns beibringen, selbst zu urteilen und Konflikte zivil zu lösen.",
+    more: "Militär wird normal, wenn es überall auftaucht: in der Werbung, in der Schule, in der Sprache. Wir wollen, dass Fragen von Krieg und Frieden offen diskutiert werden.",
     demands: [
       "Keine Gewöhnung an Militär in Schule und Alltag.",
-      "Friedensbildung und politische Bildung statt Werbung.",
+      "Friedensbildung statt Werbung.",
       "Zivile Lösungen zuerst.",
     ],
   },
@@ -76,70 +71,45 @@ export const topics: Topic[] = [
     no: "04",
     title: ["Soziales statt", "Kürzungen"],
     kind: "weiter",
-    tags: ["Gesundheit", "Soziales", "Bildung"],
-    text: "Wir sind gegen Sozialkürzungen und für mehr Geld in Gesundheit, Sozialem und Bildung. Das gehört zusammen: Jeder Euro kann nur einmal ausgegeben werden. Am FWG heißt das für uns ganz konkret: Ausstattung, Unterrichtsausfall und Mensa.",
-    more: "",
-    demands: [
-      "Keine Kürzungen bei Sozialem, Gesundheit und Bildung.",
-      "Mehr Geld für Schulen statt für Aufrüstung.",
-      "Konkrete Verbesserungen am FWG.",
-    ],
+    text: "Wir wollen mehr Geld für Bildung, Gesundheit und Soziales. Jeder Euro kann nur einmal ausgegeben werden.",
+    more: "Am FWG heißt das konkret: Ausstattung, Unterrichtsausfall und Mensa.",
+    demands: [],
   },
   {
     slug: "antirassismus",
     no: "05",
     title: ["Gegen", "Rassismus"],
     kind: "weiter",
-    tags: ["Antirassismus", "Hinschauen", "Solidarität"],
-    text: "Rassismus hat an unserer Schule und überall sonst keinen Platz. Wir stehen an der Seite der Betroffenen, hören zu und widersprechen, wenn Menschen abgewertet oder ausgegrenzt werden.",
-    more: "",
-    demands: [
-      "Rassismus benennen statt wegschauen.",
-      "Betroffene ernst nehmen und unterstützen.",
-      "Eine Schule, an der alle sicher lernen können.",
-    ],
+    text: "Rassismus hat an unserer Schule keinen Platz.",
+    more: "Wir hören zu, widersprechen und stehen an der Seite der Betroffenen.",
+    demands: [],
   },
   {
     slug: "feminismus",
     no: "06",
     title: ["Für", "Feminismus"],
     kind: "weiter",
-    tags: ["Gleichberechtigung", "Kein Sexismus", "Selbstbestimmung"],
-    text: "Wir sind für Gleichberechtigung, unabhängig vom Geschlecht. Sexismus, Rollenzwang und Übergriffe nehmen wir nicht hin – weder im Klassenzimmer noch auf dem Schulhof.",
-    more: "",
-    demands: [
-      "Gleichberechtigung für alle Geschlechter.",
-      "Kein Platz für Sexismus und Übergriffe.",
-      "Selbstbestimmung statt Rollenzwang.",
-    ],
+    text: "Wir sind für Gleichberechtigung, unabhängig vom Geschlecht.",
+    more: "Sexismus, Rollenzwang und Übergriffe nehmen wir nicht hin, weder im Klassenzimmer noch auf dem Schulhof.",
+    demands: [],
   },
   {
     slug: "gegen-rechtsextremismus",
     no: "07",
     title: ["Gegen", "Rechts\u00ADextremismus"],
     kind: "weiter",
-    tags: ["Keine Hetze", "Demokratie", "Menschenwürde"],
-    text: "Wir stellen uns gegen Rechtsextremismus, Menschenfeindlichkeit und Hetze – in der Schule, im Netz und auf der Straße. Demokratie und Menschenwürde sind für uns nicht verhandelbar.",
-    more: "",
-    demands: [
-      "Klare Haltung gegen rechte Hetze.",
-      "Aufklärung und politische Bildung stärken.",
-      "Solidarität mit allen, die angegriffen werden.",
-    ],
+    text: "Wir stellen uns gegen rechte Hetze und Menschenfeindlichkeit, in der Schule, im Netz und auf der Straße.",
+    more: "Demokratie und Menschenwürde sind für uns nicht verhandelbar.",
+    demands: [],
   },
   {
     slug: "stimme-der-schuelerinnen",
     no: "08",
     title: ["Stimme der", "Schüler*innen"],
     kind: "weiter",
-    tags: ["Informieren", "Aufmerksam machen", "Mitreden"],
-    text: "Wir informieren und machen auf Probleme an der Schule aufmerksam. Als Initiative wollen wir eine Stimme für Schüler*innen sein. Wir ersetzen nicht die SV und sprechen nicht für alle – aber wir sagen laut, was uns auffällt.",
-    more: "",
-    demands: [
-      "Probleme an der Schule sichtbar machen.",
-      "Informieren statt hinnehmen.",
-      "Schüler*innen ernst nehmen und mitreden lassen.",
-    ],
+    text: "Wir machen auf Probleme an der Schule aufmerksam.",
+    more: "Wir sagen laut, was uns auffällt, auch wenn es unbequem wird.",
+    demands: [],
   },
 ];
 
@@ -150,7 +120,7 @@ export const furtherTopics = topics.filter((topic) => topic.kind === "weiter");
 /* Über uns                                                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Unsere Haltung – die sechs Grundsätze aus dem Grundsatzpapier. */
+/** Unsere Haltung – die sechs Grundsätze aus dem Grundsatzpapier. Derzeit nicht auf der Website. */
 export const values: { title: string; text: string }[] = [
   {
     title: "Selbstbestimmung",
@@ -158,7 +128,7 @@ export const values: { title: string; text: string }[] = [
   },
   {
     title: "Frieden",
-    text: "Aufrüstung löst keine Konflikte. Frieden beginnt mit der Frage, wie wir miteinander leben wollen.",
+    text: "Frieden beginnt mit der Frage, wie wir miteinander leben wollen. Aufrüstung löst keine Konflikte.",
   },
   {
     title: "Solidarität",
@@ -170,11 +140,11 @@ export const values: { title: string; text: string }[] = [
   },
   {
     title: "Offenheit",
-    text: "Wir streiten über Argumente, nicht über Personen. Wir ändern unsere Meinung, wenn uns jemand überzeugt.",
+    text: "Wir streiten über Argumente, nicht über Personen. Wenn uns jemand überzeugt, ändern wir unsere Meinung.",
   },
   {
     title: "Verantwortung",
-    text: "Wir sind unabhängig. Wir sagen, wer spricht, und wir übernehmen die Folgen unserer Positionen.",
+    text: "Wir sind unabhängig und sagen, wer für uns spricht. Für die Folgen unserer Positionen stehen wir ein.",
   },
 ];
 
@@ -215,17 +185,16 @@ export const allies: {
 }[] = [
   {
     name: "Schulstreik gegen Wehrpflicht",
-    text: "Schüler*innen streiken gegen Wehrpflicht und Zwangsdienste. Den Aufruf unterstützen wir. Steht ein Termin, mobilisieren wir am FWG und gehen gemeinsam hin.",
+    text: "Das bundesweite Bündnis ruft zum Schulstreik gegen Wehrpflicht auf. Wir sind dabei.",
     logo: "/img/logos/schulstreik.png",
     detailHref: "/schulstreik-gegen-wehrpflicht",
     links: [
       { label: "Kampagne", href: "https://schulstreikgegenwehrpflicht.com/" },
-      { label: "Köln", href: "https://www.instagram.com/schulstreik_koeln/" },
     ],
   },
   {
     name: "Gen Z regelt",
-    text: "Junge Leute, die für Bildung, bezahlbares Leben und gegen die Wehrpflicht auf die Straße gehen. In Köln organisieren sie selbst. Da stehen wir dahinter.",
+    text: "Junge Menschen in Köln organisieren Proteste für Bildung und gegen die Wehrpflicht.",
     logo: "/img/logos/genz-regelt.svg",
     links: [
       { label: "Website", href: "https://genz-regelt.de/" },
@@ -234,7 +203,7 @@ export const allies: {
   },
   {
     name: "DFG-VK",
-    text: "Die Deutsche Friedensgesellschaft – Vereinigte Kriegsdienstgegner*innen. Sie beraten zur Kriegsdienstverweigerung und arbeiten gegen Militarisierung. Ihre Arbeit unterstützen wir.",
+    text: "Die Deutsche Friedensgesellschaft berät Kriegsdienstverweiger*innen und arbeitet gegen Militarisierung.",
     logo: "/img/logos/dfg-vk.png",
     links: [
       { label: "Website", href: "https://www.dfg-vk.de/" },
@@ -267,18 +236,9 @@ export type EventItem = {
 };
 
 export const events: EventItem[] = [
-  {
-    title: "Diskussionsrunde",
-    note: "Ein Thema, viele Meinungen. Wir streiten fair – und hören einander zu.",
-  },
-  {
-    title: "Infoabend",
-    note: "Wir erklären Hintergründe und beantworten Fragen. Vorwissen brauchst du nicht.",
-  },
-  {
-    title: "Lesekreis",
-    note: "Wir lesen gemeinsam Texte und reden darüber, was sie mit uns zu tun haben.",
-  },
+  { title: "Diskussionsrunde", note: "Ein Thema, viele Meinungen. Wir hören einander zu." },
+  { title: "Infoabend", note: "Wir erklären Hintergründe und beantworten Fragen." },
+  { title: "Lesekreis", note: "Wir lesen gemeinsam und reden darüber." },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -288,96 +248,181 @@ export const events: EventItem[] = [
 export const bwPoints: { title: [string, string]; text: string }[] = [
   {
     title: ["Keine", "Jugendoffiziere"],
-    text: "Kein Unterricht in Uniform: Sicherheits- und Friedenspolitik gehört in die Hände unserer Lehrkräfte.",
+    text: "Sicherheitspolitik gehört in die Hände unserer Lehrkräfte. Wer in Uniform vor der Klasse steht, bringt die Perspektive der Bundeswehr mit.",
   },
   {
     title: ["Keine", "Werbung"],
-    text: "Keine Karriereberatung, keine Stände und kein Werbematerial der Bundeswehr – auch nicht bei der Berufsorientierung.",
+    text: "Karriereberatung ist Werbung, auch wenn sie Berufsorientierung heißt. An unserer Schule entscheiden wir, welche Wege wir zeigen.",
   },
   {
     title: ["Keine", "Kooperationen"],
-    text: "Keine Ausflüge zur Truppe, keine Praktika und keine Partnerschaften als Schulveranstaltung.",
+    text: "Besuche bei der Truppe, Praktika und Partnerschaften machen die Bundeswehr zum Teil des Schulalltags. Das wollen wir nicht.",
   },
 ];
 
 export const bwReasons: { title: string; text: string }[] = [
   {
     title: "Schule ist Pflicht",
-    text: "Wir müssen hin. Einem Vortrag in Uniform können wir nicht einfach ausweichen. Werbung hat im Unterricht nichts verloren.",
+    text: "Wir müssen hin. Einem Vortrag in Uniform können wir nicht einfach ausweichen. Wer in der Schule wirbt, erreicht alle, auch die, die sich noch keine Gedanken über ihren späteren Weg gemacht haben.",
   },
   {
     title: "Mehr als eine Meinung",
-    text: "Über Krieg und Frieden wird gestritten. Dann muss das im Unterricht auch so sein: mehrere Seiten, offene Fragen. Kein Vortrag, der nur die eigene Armee gut aussehen lässt.",
+    text: "Über Krieg und Frieden wird gestritten. Im Unterricht muss das auch so sein: mehrere Seiten, offene Fragen, Raum für Widerspruch. Ein Vortrag, der die eigene Armee gut aussehen lässt, ist keine politische Bildung.",
   },
   {
     title: "Das machen Lehrkräfte",
-    text: "Politische Bildung machen unsere Lehrer*innen, nicht Offizier*innen. Die Bildungsgewerkschaft GEW sagt das schon lange: Der Einfluss der Bundeswehr an Schulen muss zurück.",
+    text: "Politische Bildung ist Aufgabe unserer Lehrkräfte, nicht der Bundeswehr. Die GEW will den Einfluss der Bundeswehr an Schulen zurückdrängen. Das unterstützen wir.",
   },
   {
     title: "Frieden steht im Gesetz",
-    text: "Das Schulgesetz in NRW will Friedensgesinnung, nicht Gewöhnung an Uniformen. Daran messen wir unsere Schule.",
+    text: "Das Schulgesetz in NRW will Friedensgesinnung, keine Gewöhnung an Uniformen. Daran messen wir unsere Schule. Ein Beschluss der Schulkonferenz macht aus dieser Vorgabe eine Regel, an die sich alle an unserer Schule halten müssen.",
   },
   {
     title: "Sie werben für Krieg",
-    text: "Jugendoffiziere und Karriereberater werben für den Krieg – auch wenn sie es Information nennen. Wir stehen dagegen, weil wir gegen Krieg stehen.",
+    text: "Jugendoffiziere und Karriereberater werben für den Krieg, auch wenn sie es Information nennen. Wir stehen dagegen, weil wir gegen Krieg stehen. Wer den Dienst an der Waffe als Beruf vorstellt, sollte das nicht in einer Pflichtveranstaltung tun.",
   },
   {
     title: "Mit 17 an die Waffe",
-    text: "Die Bundeswehr stellt Minderjährige ein. Die Ansprache dafür darf nicht in unserem Klassenzimmer anfangen.",
+    text: "Die Bundeswehr stellt Minderjährige ein. Die Ansprache dafür darf nicht in unserem Klassenzimmer anfangen. Wer mit 17 unterschreibt, trifft eine Entscheidung, die weit über die Schule hinausgeht.",
   },
 ];
 
 export const bwSteps: { title: string; text: string }[] = [
   {
     title: "Informieren",
-    text: "Wir sammeln Fakten, reden mit Mitschüler*innen, Lehrkräften und Eltern – und fragen nach, ob und wie die Bundeswehr an unserer Schule bisher vorkommt.",
+    text: "Wir sammeln Fakten und fragen nach, ob und wie die Bundeswehr an unserer Schule vorkommt. Ohne diese Bestandsaufnahme reden wir über Vermutungen.",
   },
   {
-    title: "Unterschreiben",
-    text: "Mit der Petition zeigen wir, wie viele dahinterstehen: Schüler*innen, Eltern, Lehrkräfte und Ehemalige.",
+    title: "Petition starten",
+    text: "Mit einer Petition zeigen wir, wie viele hinter dem Ziel stehen: Schüler*innen, Eltern, Lehrkräfte und Ehemalige. Je mehr Unterschriften, desto schwerer wird es für die Schulkonferenz, das Thema zu übergehen.",
   },
   {
     title: "Antrag stellen",
-    text: "Über Mitglieder der Schulkonferenz kommt ein Antrag auf die Tagesordnung. Dort entscheiden Schüler*innen, Eltern und Lehrkräfte gemeinsam.",
+    text: "Mitglieder der Schulkonferenz setzen den Antrag auf die Tagesordnung. Dort entscheiden Schüler*innen, Eltern und Lehrkräfte gemeinsam.",
   },
   {
     title: "Dranbleiben",
-    text: "Ein Beschluss ist erst der Anfang. Wir achten darauf, dass er im Alltag gilt – und erzählen weiter, wie es bei uns gelaufen ist.",
+    text: "Ein Beschluss ist erst der Anfang. Wir achten darauf, dass er im Alltag gilt, und erzählen weiter, wie es bei uns gelaufen ist.",
   },
 ];
 
-/** Schulen, die es vorgemacht haben. */
-export const bwExamples: { school: string; text: string }[] = [
+/** Beispiele für die interaktive Karte. `x`/`y` beziehen sich auf die 1000×1000-Karte. */
+export type BwMapExample = {
+  id: string;
+  city: string;
+  kind: "stadt" | "schule";
+  year: string;
+  title: string;
+  text: string;
+  source: { label: string; href: string };
+  x: number;
+  y: number;
+  /** Optionaler Versatz des Markers, damit die NRW-Punkte nicht übereinanderliegen. */
+  marker?: { x: number; y: number };
+};
+
+export const bwMapExamples: BwMapExample[] = [
   {
-    school: "Hulda-Pankok-Gesamtschule, Düsseldorf",
-    text: "Im Oktober 2010 beschloss die Schulkonferenz einstimmig, die Kooperationsvereinbarung mit der Bundeswehr nicht umzusetzen.",
+    id: "duesseldorf",
+    city: "Düsseldorf",
+    kind: "stadt",
+    year: "2010/2017",
+    title: "Hulda-Pankok-Gesamtschule und Stadtrat",
+    text: "2010 beschloss die Schulkonferenz der Hulda-Pankok-Gesamtschule einstimmig, die Kooperationsvereinbarung mit der Bundeswehr nicht umzusetzen. 2017 beschloss der Stadtrat, 16-Jährige über ihr Widerspruchsrecht gegen die Weitergabe ihrer Daten an die Bundeswehr zu informieren.",
+    source: {
+      label: "Stadt Düsseldorf: Widerspruchsrecht (2017)",
+      href: "https://www.schule-ohne-bundeswehr-nrw.de/2017/09/18/duesseldorf-informiert-ueber-widerspruchsrecht-minderjaehriger/",
+    },
+    x: 230,
+    y: 492,
   },
   {
-    school: "Robert-Blum-Gymnasium, Berlin",
-    text: "Die Schulkonferenz hat beschlossen, die Bundeswehr nicht an die Schule einzuladen.",
+    id: "berlin",
+    city: "Berlin",
+    kind: "schule",
+    year: "2011",
+    title: "Robert-Blum-Gymnasium",
+    text: "Die Schulkonferenz beschloss am 24. März 2011, keine Werbeauftritte von Bundeswehroffizieren zuzulassen. Für diesen Beschluss erhielt die Schule 2013 den Aachener Friedenspreis.",
+    source: {
+      label: "Beschluss der Schulkonferenz (PDF)",
+      href: "https://www.robert-blum-schule.de/wp-content/uploads/2011/05/AntragBuWe.pdf",
+    },
+    x: 709,
+    y: 342,
   },
   {
-    school: "Aachener Friedenspreis 2013",
-    text: "Der Preis ging an Schulen mit einem solchen Beschluss. Laut Landesschüler*innenvertretung NRW hatten ihn damals bundesweit neun Schulen gefasst.",
+    id: "bochum",
+    city: "Bochum",
+    kind: "schule",
+    year: "2013",
+    title: "Willy-Brandt-Gesamtschule",
+    text: "Die Schulkonferenz erklärte die Schule 2013 zur bundeswehrfreien Schule. GEW-Stadtverband und Friedensplenum riefen alle weiterführenden Schulen in Bochum auf, dem Beispiel zu folgen.",
+    source: {
+      label: "Schule ohne Bundeswehr NRW",
+      href: "https://www.schule-ohne-bundeswehr-nrw.de/2014/04/17/bochumer-schule-ohne-bundeswehr/",
+    },
+    x: 263,
+    y: 463,
+  },
+  {
+    id: "offenbach",
+    city: "Offenbach",
+    kind: "schule",
+    year: "2013",
+    title: "Käthe-Kollwitz-Schule",
+    text: "Die Schule hatte als eine der ersten beschlossen, keine Bundeswehrwerbung zuzulassen. 2013 erhielt sie dafür den Aachener Friedenspreis.",
+    source: {
+      label: "GEW zum Friedenspreis",
+      href: "https://www.gew.de/aktuelles/detailseite/schulen-ohne-bundeswehr-erhalten-aachener-friedenspreis",
+    },
+    x: 377,
+    y: 625,
+  },
+  {
+    id: "gelsenkirchen",
+    city: "Gelsenkirchen",
+    kind: "stadt",
+    year: "2014/2015",
+    title: "Stadtjugendring Gelsenkirchen",
+    text: "Der Stadtjugendring beschloss, dass die Bundeswehr nicht länger in Schulen, Jugendzentren und Berufsinformationszentren werben soll. Der Beschluss kam auf Antrag der Falken zustande.",
+    source: {
+      label: "Aktionsbeispiele",
+      href: "https://www.schule-ohne-bundeswehr-nrw.de/aktionsbeispiele/",
+    },
+    x: 254,
+    y: 452,
+    marker: { x: 300, y: 452 },
   },
 ];
 
 export const bwSources: { label: string; href: string }[] = [
   {
-    label: "Bündnis „Schule ohne Bundeswehr NRW“: zur Kooperationsvereinbarung und zum Schulgesetz",
+    label: "Schule ohne Bundeswehr NRW: Kooperationsvereinbarung und Schulgesetz",
     href: "https://www.schule-ohne-bundeswehr-nrw.de/presse/",
   },
   {
-    label: "Reader „Es lernt sich besser ohne Helm“ – Argumente und Tipps für die Schulkonferenz (PDF)",
+    label: "Reader „Es lernt sich besser ohne Helm“ (PDF)",
     href: "https://www.schule-ohne-bundeswehr-nrw.de/wp-content/uploads/reader-sobw.pdf",
   },
   {
-    label: "Graswurzelrevolution 02/2011: „Widerstand gegen Militärpropaganda“ – GEW-Beschluss, Hulda-Pankok-Gesamtschule",
+    label: "Graswurzelrevolution 02/2011: Widerstand gegen Militärpropaganda",
     href: "https://www.graswurzel.net/gwr/2011/02/widerstand-gegen-militarpropaganda/",
   },
   {
-    label: "DFG-VK Bonn-Rhein-Sieg: Rede der LSV NRW zum Antikriegstag 2013 – Schulkonferenzbeschlüsse, Aachener Friedenspreis",
+    label: "DFG-VK: Rede der LSV NRW zum Antikriegstag 2013",
     href: "https://dfg-vk-bonn-rhein-sieg.de/index.php/aktuelles-und-meinungen/aktuelles/2242-rede-zum-antikriegstag-den-1-09-2013-von-tom-josten-lsv-nrw-in-aachen",
+  },
+  {
+    label: "Stadt Düsseldorf: Widerspruchsrecht gegen Datenweitergabe (2017)",
+    href: "https://www.linksfraktion-duesseldorf.de/stadtrat/detail/news/resolution-keine-bundeswehr-an-duesseldorfer-schulen/",
+  },
+  {
+    label: "Bündnis Schule ohne Bundeswehr NRW: Aktionsbeispiele, u. a. Gelsenkirchen",
+    href: "https://www.schule-ohne-bundeswehr-nrw.de/aktionsbeispiele/",
+  },
+  {
+    label: "Kartengrundlage: Simplemaps (Deutschland)",
+    href: "https://simplemaps.com/svg/country/de",
   },
 ];
 
@@ -420,17 +465,17 @@ export const petitions: Petition[] = [
     title: ["Unsere Schule", "bleibt zivil"],
     addressee: "An die Schulkonferenz des FWG",
     intro:
-      "Wir wollen, dass unsere Schule ein ziviler Lernort ist und bleibt. Deshalb bitten wir die Schulkonferenz, zu beschließen:",
+      "Unsere Schule soll ein ziviler Lernort sein und bleiben. Deshalb bitten wir die Schulkonferenz, zu beschließen:",
     demands: [
       "Das FWG lädt keine Jugendoffizier*innen und keine Karriereberater*innen der Bundeswehr ein.",
-      "Keine Werbung für den Dienst in der Bundeswehr an unserer Schule – auch nicht bei der Berufsorientierung.",
-      "Keine Kooperationen und keine Besuche bei der Truppe als Schulveranstaltung.",
-      "Friedens- und Sicherheitspolitik bleibt Sache unserer Lehrkräfte: kontrovers, ausgewogen, ohne Uniform.",
+      "Keine Werbung für den Dienst, auch nicht bei der Berufsorientierung.",
+      "Keine Kooperationen und keine Besuche bei der Truppe.",
+      "Friedens- und Sicherheitspolitik bleibt Sache unserer Lehrkräfte: kontrovers, ausgewogen und ohne Uniform.",
     ],
     goal: 200,
     roles: ["Schüler*in", "Elternteil", "Lehrkraft", "Ehemalige*r", "Unterstützer*in"],
     handover:
-      "Die Unterschriften übergeben wir zusammen mit dem Antrag an die Schulkonferenz – und nur dafür nutzen wir sie.",
+      "Die Unterschriften übergeben wir mit dem Antrag an die Schulkonferenz. Wir nutzen sie nur dafür.",
   },
 ];
 
@@ -447,13 +492,13 @@ export const channels = {
   whatsapp: {
     label: "WhatsApp-Kanal",
     role: "Nur Infos",
-    description: "Termine, Erinnerungen und kurze Updates. Du kannst nur mitlesen.",
+    description: "Termine und kurze Updates. Du kannst nur mitlesen.",
     url: "https://whatsapp.com/channel/0029VbEAnWb4CrfrG07HY105",
   },
   signal: {
     label: "Signal-Gruppe",
     role: "Für Mitglieder",
-    description: "Hier koordinieren wir uns als Mitglieder. Der Einladungslink folgt.",
+    description: "Hier koordinieren wir uns als Mitglieder.",
     url: "", // folgt – sobald der Link bekannt ist
   },
   email: {

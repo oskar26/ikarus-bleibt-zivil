@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
-import { JoinTeaser } from "@/components/Join";
+import { BwExamples } from "@/components/BwExamples";
 import { PageHero } from "@/components/PageHero";
 import { PetitionSection } from "@/components/PetitionSection";
 import { SiteShell } from "@/components/SiteShell";
 import { Arrow, ArrowRightIcon, ExternalIcon, HalftoneEdge, Pill } from "@/components/ui";
-import { bwExamples, bwPoints, bwReasons, bwSources, bwSteps, petitions } from "@/content";
+import { bwPoints, bwReasons, bwSources, bwSteps, petitions } from "@/content";
 
 export const metadata: Metadata = {
   title: "Bundeswehrfreie Schulen",
   description:
-    "Unser Langzeitziel: eine bundeswehrfreie Schule. Keine Jugendoffiziere, keine Werbung, keine Kooperationen – mit Gründen und Petition.",
+    "Unser Langzeitziel: eine bundeswehrfreie Schule. Keine Jugendoffiziere, keine Werbung, keine Kooperationen. Mit Petition.",
 };
 
 export const viewport: Viewport = {
@@ -28,8 +28,8 @@ export default function BundeswehrfreieSchulenPage() {
       <PageHero
         kicker="Unser Langzeitziel"
         lines={[
-          { text: "Bundeswehr", size: "13.2cqw" },
-          { text: "freie Schulen", size: "10.3cqw", italic: true },
+          { text: "Schule ohne", size: "max(9.5cqw, 1.8rem)" },
+          { text: "Bundeswehr", size: "min(13cqw, 9rem)", italic: true },
         ]}
         aside={
           <a href="#petition" className="signpost" aria-label="Unser Ziel: null Uniformen im Unterricht. Zur Petition.">
@@ -49,10 +49,8 @@ export default function BundeswehrfreieSchulenPage() {
         }
       >
         <p className="copy text-[1.25rem] lg:text-[1.4rem]">
-          Schule ist ein Ort zum Lernen – nicht zum Werben für das Militär.{" "}
-          <strong className="font-bold">Wir wollen, dass unsere Schule bundeswehrfrei wird:</strong> keine
-          Jugendoffiziere im Unterricht, keine Anwerbung, keine Kooperationen. Das braucht einen langen Atem. Hier
-          steht, warum wir das wollen und wie wir es schaffen.
+          Keine Jugendoffiziere, keine Werbung, keine Kooperationen. Dafür braucht es einen Beschluss der
+          Schulkonferenz. Wir wollen politische Bildung ohne Uniform.
         </p>
         <div className="cta mt-8">
           <Arrow className="h-[2.9rem] w-auto -translate-y-2 max-[379px]:hidden sm:h-[3.4rem]" />
@@ -73,9 +71,8 @@ export default function BundeswehrfreieSchulenPage() {
           </div>
 
           <p className="copy-xl mt-10 max-w-[48rem] lg:mt-14" data-reveal>
-            Bundeswehrfrei heißt: Unsere Schule lädt die Bundeswehr nicht ein – nicht in den Unterricht, nicht zur
-            Berufsorientierung, nicht auf den Schulhof. Das richtet sich nicht gegen einzelne Soldat*innen. Es ist
-            eine Entscheidung darüber, was Schule sein soll: ein ziviler Ort, an dem wir lernen, selbst zu urteilen.
+            Bundeswehrfrei heißt: keine Bundeswehr an unserer Schule. Weder im Unterricht noch bei der
+            Berufsorientierung. Drei Regeln reichen dafür.
           </p>
 
           <ul className="mt-12 grid gap-x-10 gap-y-10 lg:mt-16 lg:grid-cols-3">
@@ -102,11 +99,17 @@ export default function BundeswehrfreieSchulenPage() {
         <HalftoneEdge direction="up" className="-mt-px" />
 
         <div className="page pb-14 pt-8 lg:pb-20 lg:pt-12">
-          <div className="cluster max-w-[52rem]" data-reveal>
-            <h2 className="topics-head display text-red">
-              <span className="th-1">Sechs </span>
-              <em style={{ fontSize: "19.5cqw", marginTop: "0.13em" }}>Gründe</em>
-            </h2>
+          <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12">
+            <div className="cluster lg:col-span-7" data-reveal>
+              <h2 className="topics-head display text-red">
+                <span className="th-1">Sechs </span>
+                <em style={{ fontSize: "19.5cqw", marginTop: "0.24em" }}>Gründe</em>
+              </h2>
+            </div>
+            <p className="copy text-[1.25rem] lg:col-span-5 lg:pb-3 lg:text-[1.4rem]" data-reveal>
+              Jugendoffiziere kommen als Gäste in den Unterricht und werben für den Dienst. An unserer Schule
+              wollen wir das nicht.
+            </p>
           </div>
 
           <ol className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
@@ -128,55 +131,67 @@ export default function BundeswehrfreieSchulenPage() {
             ))}
           </ol>
 
-          {/* Der Weg */}
+          {/* Zeitleiste */}
           <div className="mt-20 lg:mt-28">
-            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3" data-reveal>
-              <h2 className="display text-[clamp(1.75rem,7.6vw,4.5rem)] text-red">
-                So wird eine Schule <em className="text-red-hot">bundeswehrfrei</em>
-              </h2>
+            <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12" data-reveal>
+              <div className="lg:col-span-7">
+                <p className="label text-red">Zeitleiste</p>
+                <h2 className="display mt-3 text-[clamp(2rem,8vw,5rem)] text-red">
+                  Der <em className="text-red-hot">Weg</em>
+                </h2>
+              </div>
+              <p className="copy text-[1.25rem] lg:col-span-5 lg:pb-2 lg:text-[1.4rem]">
+                Von der ersten Frage bis zum Beschluss der Schulkonferenz.
+              </p>
             </div>
-            <p className="copy mt-5 max-w-[46rem] text-[1.25rem] lg:text-[1.4rem]" data-reveal>
-              Andere Schulen haben es vorgemacht: Der Weg führt über einen Beschluss der Schulkonferenz. Dort sitzen
-              Schüler*innen, Eltern und Lehrkräfte an einem Tisch.
-            </p>
 
-            <ol className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {bwSteps.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="@container border-t-4 border-red pt-5"
-                  data-reveal
-                  style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
-                >
-                  <h3 className="display flex items-baseline gap-[0.3em] text-[min(10cqw,2.1rem)] text-red">
-                    <span aria-hidden="true" className="topic-no !text-[1em]" style={{ WebkitTextStrokeWidth: "1.5px" }}>
+            <div className="relative mt-12">
+              <div aria-hidden="true" className="absolute left-0 top-0 hidden h-[3px] w-3/4 bg-red lg:block" />
+              <ol className="grid gap-x-10 gap-y-10 lg:grid-cols-4">
+                {bwSteps.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className="relative border-l-[3px] border-red pl-12 lg:border-l-0 lg:pl-0 lg:pt-12"
+                    data-reveal
+                    style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[1.1rem] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-red text-[0.95rem] font-bold text-cream lg:-top-[1.1rem] lg:left-0"
+                    >
                       {index + 1}
                     </span>
-                    {step.title}
-                  </h3>
-                  <p className="copy mt-4 text-[1.2rem]">{step.text}</p>
-                </li>
-              ))}
-            </ol>
+                    <h3 className="display text-[clamp(1.7rem,2.7vw,2.3rem)] text-red">{step.title}</h3>
+                    <p className="copy mt-3 text-[1.15rem]">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
 
-            <ul className="mt-12 grid gap-5 lg:grid-cols-3">
-              {bwExamples.map((example) => (
-                <li
-                  key={example.school}
-                  className="rounded-[1.75rem] border-[3px] border-dashed border-red p-6"
-                  data-reveal
-                >
-                  <p className="label text-[0.875rem] text-red">Vorgemacht</p>
-                  <h3 className="display mt-3 text-[1.55rem] leading-[1] text-red">{example.school}</h3>
-                  <p className="copy mt-3">{example.text}</p>
-                </li>
-              ))}
-            </ul>
+          {/* Gute Beispiele */}
+          <div className="mt-20 lg:mt-28">
+            <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12" data-reveal>
+              <div className="lg:col-span-7">
+                <p className="label text-red">Vorgemacht</p>
+                <h2 className="display mt-3 text-[clamp(2rem,8vw,5rem)] text-red">
+                  Gute <em className="text-red-hot">Beispiele</em>
+                </h2>
+              </div>
+              <p className="copy text-[1.25rem] lg:col-span-5 lg:pb-2 lg:text-[1.4rem]">
+                Schulen und Städte haben es vorgemacht. Klick auf einen Ort.
+              </p>
+            </div>
+
+            <BwExamples />
           </div>
 
           {/* Quellen */}
-          <div id="quellen" className="mt-20 border-t-4 border-red pt-8 lg:mt-24">
-            <h2 className="label text-[1.167rem] text-red">Quellen &amp; zum Weiterlesen</h2>
+          <details id="quellen" className="group mt-20 border-t-4 border-red pt-8 lg:mt-24">
+            <summary className="label flex cursor-pointer list-none items-center gap-3 text-[1.167rem] text-red [&::-webkit-details-marker]:hidden">
+              Quellen &amp; zum Weiterlesen
+              <ArrowRightIcon className="transition-transform group-open:rotate-90" />
+            </summary>
             <ol className="copy mt-5 grid gap-x-10 gap-y-3 lg:grid-cols-2">
               {bwSources.map((source) => (
                 <li key={source.href}>
@@ -187,15 +202,13 @@ export default function BundeswehrfreieSchulenPage() {
                 </li>
               ))}
             </ol>
-          </div>
+          </details>
         </div>
 
         <HalftoneEdge direction="down" className="-mb-px" />
       </section>
 
       <PetitionSection slug={PETITION_SLUG} />
-
-      <JoinTeaser />
     </SiteShell>
   );
 }

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 const DESCRIPTION =
-  "Ikarus bleibt zivil ist eine Initiativgruppe von Schüler*innen des FWG – nicht die Schule, nicht die SV. Gegen Wehrpflicht und Militarisierung, für bundeswehrfreie Schulen und mehr Geld in Bildung, Gesundheit und Soziales.";
+  "Initiativgruppe von Schüler*innen des FWG. Gegen Wehrpflicht und Militarisierung, für bundeswehrfreie Schulen.";
 
 const ICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23db4a2b'/%3E%3Cg fill='%23ede5d6'%3E%3Crect x='12' y='13' width='40' height='10' rx='2'/%3E%3Crect x='12' y='27' width='36' height='10' rx='2'/%3E%3Crect x='12' y='41' width='26' height='10' rx='2'/%3E%3C/g%3E%3C/svg%3E";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     locale: "de_DE",
     siteName: "Ikarus bleibt zivil",
     title: "Ikarus bleibt zivil",
-    description: "Initiativgruppe von Schüler*innen des FWG – nicht die Schule, nicht die SV.",
+    description: "Schüler*innen des FWG gegen Wehrpflicht. Für eine Schule ohne Bundeswehr.",
   },
 };
 

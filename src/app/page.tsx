@@ -15,7 +15,7 @@ export default function HomePage() {
   return (
     <SiteShell>
       <Hero />
-      <About variant="short" />
+      <About />
       <Topics />
       {showStrikeCall && <Strike />}
       <Support>

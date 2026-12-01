@@ -8,7 +8,6 @@ Next.js (App Router) + Tailwind CSS + PostgreSQL (Drizzle ORM).
 | --- | --- |
 | `/` | Startseite (kurz): Hero, Über uns, drei Hauptpunkte, unterstützte Initiativen, Wochentermin, Mitmachen |
 | `/themen` | Alle Themen mit Forderungen |
-| `/ueber-uns` | Wer wir sind, Haltung, Grundsatzpapier-Download, Termin, Mitmachen |
 | `/schulstreik-gegen-wehrpflicht` | Eigene Schulstreik-Seite mit Plakat, Hintergründen, Teilnahmehinweisen und Kampagnenlinks – ohne abgelaufenen Termin |
 | `/bundeswehrfreie-schulen` | Kampagnenseite in Dunkelgrün mit Camouflage und Petition |
 | `/petition/<slug>` | Eigene Seite für jede Petition (Vorlage) |
@@ -23,8 +22,10 @@ Fast alle Texte stehen in **`src/content.ts`**:
 - `allies` – Organisationen, die wir unterstützen (Logos in `public/img/logos/`)
 - `strike`, `meeting`, `channels` – Schulstreik-Links, Wochentermin, Kontaktwege
 - `paper` – Grundsatzpapier (Datei liegt in `public/downloads/`)
-- `bw…` – Inhalte, Zahlen, Quellen und Musterantrag der Seite „Bundeswehrfreie Schulen“
+- `bw…` – Inhalte, Argumente, Beispiele und Quellen der Seite „Bundeswehrfreie Schulen“
 - `legal` – **vor der Veröffentlichung ausfüllen** (Impressum, Hosting)
+
+Die frühere Über-uns-Seite ist entfernt. Die Haltung (sechs Grundsätze) steht weiterhin im Grundsatzpapier.
 
 ## Petitionen (Vorlage)
 
@@ -56,11 +57,21 @@ Die Camouflage-Kachel lässt sich mit `node scripts/generate-camo.mjs` neu erzeu
 
 ## Entwicklung
 
+Für die Petitionsseite braucht es eine lokale Postgres-Datenbank. Sie liegt als Docker-Compose-Dienst bei:
+
 ```bash
+docker compose up -d db
 npm install
-npx drizzle-kit push   # Tabelle petition_signatures anlegen
 npm run dev
 ```
+
+In `.env.local` kannst du eine andere Datenbank setzen:
+
+```bash
+DATABASE_URL=postgres://user:pass@127.0.0.1:5432/ikarus
+```
+
+Ohne `DATABASE_URL` nutzt die Entwicklung automatisch die lokale Docker-DB. Die Tabelle `petition_signatures` legt die Anwendung beim ersten Zugriff selbst an. Ohne erreichbare Datenbank bleibt die Seite nutzbar und zeigt einen Hinweis statt des aktuellen Stands.
 
 ## Veröffentlichung
 

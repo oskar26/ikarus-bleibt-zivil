@@ -20,9 +20,8 @@ export async function PetitionSection({ slug }: { slug: string }) {
       <div className="page pb-20 pt-12 lg:pb-24 lg:pt-14">
         <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7" data-reveal>
-            <p className="chip chip--solid">
-              {petition.kicker} · {petition.addressee}
-            </p>
+            <p className="chip chip--solid">{petition.kicker}</p>
+            <p className="label mt-3 text-[0.95rem] opacity-80">{petition.addressee}</p>
             <div className="@container mt-5">
               <h2 className="display text-[min(9.6cqw,4.75rem)]">
                 <span className="block">{petition.title[0]} </span>
