@@ -488,7 +488,7 @@ export function getPetition(slug: string) {
 /* Kontakt & Pflichtangaben                                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Kontaktwege: WhatsApp nur für Infos, Signal für Mitglieder, E-Mail. */
+/** Kontaktwege: WhatsApp für Infos, E-Mail für alles Weitere. */
 export const channels = {
   whatsapp: {
     label: "WhatsApp-Kanal",
@@ -496,16 +496,10 @@ export const channels = {
     description: "Termine und kurze Updates. Du kannst nur mitlesen.",
     url: "https://whatsapp.com/channel/0029VbEAnWb4CrfrG07HY105",
   },
-  signal: {
-    label: "Signal-Gruppe",
-    role: "Für Mitglieder",
-    description: "Hier koordinieren wir uns als Mitglieder.",
-    url: "", // folgt – sobald der Link bekannt ist
-  },
   email: {
     label: "E-Mail",
-    address: "ikarus.bleibt@ethik.de",
-    url: "mailto:ikarus.bleibt@ethik.de",
+    address: "ikarus.bleibt@etik.com",
+    url: "mailto:ikarus.bleibt@etik.com",
   },
 };
 

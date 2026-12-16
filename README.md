@@ -37,7 +37,8 @@ Jeder Eintrag in `petitions` (`src/content.ts`) ist eine funktionierende Petitio
 4. Mit `status: "closed"` wird sie beendet (Stand bleibt sichtbar).
 
 Gespeichert werden nur Name, Rolle, optional Klasse und die Einwilligung zur
-abgekürzten Nennung („Mara S.“) – keine E-Mail-Adresse, keine IP-Adresse.
+öffentlichen Unterstützungsliste (Name dort abgekürzt, z. B. „Mara S.“) –
+keine E-Mail-Adresse, keine IP-Adresse.
 
 ### Unterschriften exportieren
 

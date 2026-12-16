@@ -107,17 +107,16 @@
   }
   .on-cream {
     background-color: var(--color-cream);
-    background-image:
-      radial-gradient(65rem 42rem at 85% 0%, rgb(var(--blob-tint) / 0.055), transparent 70%),
-      radial-gradient(50rem 36rem at 10% 100%, rgb(var(--blob-edge) / 0.14), transparent 70%);
+    /* Feines Punktraster statt weicher Farbverläufe – passt zu Halbton-Kante & Burst */
+    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.1) 0 1.5px, transparent 1.9px);
+    background-size: 21px 21px;
     color: var(--color-ink);
     --focus: var(--color-ink);
   }
   .on-red {
     background-color: var(--color-red);
-    background-image:
-      radial-gradient(68rem 44rem at 18% -10%, rgb(255 255 255 / 0.1), transparent 65%),
-      radial-gradient(56rem 38rem at 92% 110%, rgb(var(--shadow-deep-rgb) / 0.24), transparent 68%);
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.08) 0 1.5px, transparent 1.9px);
+    background-size: 21px 21px;
     color: var(--color-cream);
     --focus: var(--color-cream);
   }
@@ -377,33 +376,26 @@
   }
 
   /* ---------- Deko ---------- */
+  /* Punktwolke im Halbton-Look: organische Form, gefüllt mit demselben Raster
+     wie HalftoneEdge und Burst – bewusst ohne Farbverläufe. */
   .blob {
     position: absolute;
     pointer-events: none;
     border-radius: 58% 42% 63% 37% / 46% 55% 45% 54%;
-    background: radial-gradient(
-      120% 120% at 26% 20%,
-      rgb(255 255 255 / 0.72),
-      rgb(255 255 255 / 0.14) 44%,
-      rgb(var(--blob-edge) / 0.36) 78%,
-      rgb(var(--blob-tint) / 0.16) 100%
-    );
-    box-shadow:
-      inset 0 0 0 1.5px rgb(255 255 255 / 0.62),
-      inset 0 -1.5rem 3rem rgb(var(--blob-edge) / 0.38),
-      0 1.5rem 3.5rem rgb(var(--blob-tint) / 0.11);
+    background-color: transparent;
+    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.55) 0 2.2px, transparent 2.7px);
+    background-size: 15px 15px;
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 96%);
+    mask-image: radial-gradient(closest-side, #000 30%, transparent 96%);
   }
   .hero-halo {
     position: absolute;
     pointer-events: none;
     border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgb(var(--blob-tint) / 0.16) 0%,
-      rgb(var(--blob-edge) / 0.22) 45%,
-      transparent 72%
-    );
-    filter: blur(22px);
+    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.5) 0 2px, transparent 2.5px);
+    background-size: 13px 13px;
+    -webkit-mask-image: radial-gradient(circle, transparent 26%, #000 52%, transparent 80%);
+    mask-image: radial-gradient(circle, transparent 26%, #000 52%, transparent 80%);
   }
   .arrow {
     display: block;
@@ -889,19 +881,7 @@
     backdrop-filter: blur(5px);
   }
 
-  /* ---------- Einblenden beim Scrollen ---------- */
-  .js-reveal [data-reveal] {
-    opacity: 0;
-    translate: 0 1.25rem;
-    transition:
-      opacity 0.52s ease,
-      translate 0.58s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  .js-reveal [data-reveal].is-in {
-    opacity: 1;
-    translate: 0 0;
-  }
+  /* ---------- Einblenden beim Scrollen (Regel siehe unten, Varianten) ---------- */
 }
 
 @keyframes spin {
@@ -1200,12 +1180,60 @@
   .input[aria-invalid="true"] {
     border-style: dashed;
   }
+  .field-hint {
+    margin-top: 0.4rem;
+    font-size: 0.925rem;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    color: rgb(var(--shadow-rgb) / 0.85);
+  }
+  .field-error {
+    margin-top: 0.5rem;
+    border-left: 4px solid var(--color-red);
+    padding-left: 0.65rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-red);
+  }
+  .options {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .options legend {
+    padding: 0;
+    margin-bottom: 0.55rem;
+  }
   .check {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.75rem;
     align-items: start;
     cursor: pointer;
+    border: 2.5px dashed rgb(var(--blob-tint) / 0.4);
+    border-radius: 1.1rem;
+    background: rgb(var(--blob-tint) / 0.045);
+    padding: 0.9rem 1rem;
+    transition:
+      border-color 0.18s ease,
+      background-color 0.18s ease,
+      transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .check:hover {
+    border-color: var(--color-red);
+    background: rgb(var(--blob-tint) / 0.09);
+    transform: translateY(-1px);
+  }
+  .check:has(input:checked) {
+    border-style: solid;
+    border-color: var(--color-red);
+    background: rgb(var(--blob-tint) / 0.1);
+  }
+  .check:has(input:focus-visible) {
+    outline: 3px solid var(--focus, var(--color-ink));
+    outline-offset: 3px;
   }
   .check input {
     width: 1.35rem;
@@ -1213,6 +1241,39 @@
     margin-top: 0.14rem;
     accent-color: var(--color-red);
     cursor: pointer;
+  }
+  .form-alert {
+    margin-top: 1.25rem;
+    border: 2.5px dashed var(--color-red);
+    border-radius: 1rem;
+    padding: 0.85rem 1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex: none;
+    border: 3px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  .success-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    background: var(--color-red);
+    color: var(--color-cream);
+    box-shadow: 0 0.55rem 1.15rem -0.5rem rgb(var(--shadow-deep-rgb) / 0.6);
+    animation: check-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .form-enter {
+    animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .progress {
     height: 1.2rem;
@@ -1247,7 +1308,7 @@
     width: 100%;
     transform: scaleX(0);
     transform-origin: left center;
-    background: linear-gradient(90deg, var(--color-red), var(--color-red-hot));
+    background: var(--color-red);
     box-shadow: 0 0 10px rgb(var(--blob-tint) / 0.55);
   }
 
@@ -1368,7 +1429,11 @@
     position: absolute;
     inset: -20% auto -20% -60%;
     width: 48%;
-    background: linear-gradient(105deg, transparent 20%, rgb(255 255 255 / 0.34) 50%, transparent 80%);
+    /* Punktwisch statt Farbverlauf – bleibt im Raster-Look der Seite */
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.4) 0 1.6px, transparent 2px);
+    background-size: 9px 9px;
+    -webkit-mask-image: linear-gradient(105deg, transparent 18%, #000 50%, transparent 82%);
+    mask-image: linear-gradient(105deg, transparent 18%, #000 50%, transparent 82%);
     transform: skewX(-18deg) translateX(0);
     pointer-events: none;
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1389,7 +1454,8 @@
     transform: translate(0.12em, -0.06em);
   }
   .pill--cream::after {
-    background: linear-gradient(105deg, transparent 20%, rgb(var(--blob-tint) / 0.16) 50%, transparent 80%);
+    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.28) 0 1.6px, transparent 2px);
+    background-size: 9px 9px;
   }
 
   /* Chips mit kleinem Feder-Pop */
@@ -1567,17 +1633,12 @@
     animation: check-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* Fortschrittsbalken Schimmer */
+  /* Fortschrittsbalken: kriechendes Punktraster statt Schimmer-Verlauf */
   .progress > span {
-    background-image: linear-gradient(
-      115deg,
-      var(--color-paper-light) 0%,
-      #ffffff 42%,
-      rgb(var(--cream-rgb) / 0.85) 55%,
-      var(--color-paper-light) 100%
-    );
-    background-size: 220% 100%;
-    animation: progress-sheen 2.8s linear infinite;
+    background-color: var(--color-paper-light);
+    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.32) 0 1.4px, transparent 1.8px);
+    background-size: 10px 10px;
+    animation: progress-crawl 2.8s linear infinite;
   }
 
   /* Dialog- und Menü-Einblendung */
@@ -1598,14 +1659,18 @@
     animation: map-ping 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 
-  /* Richtungs-Varianten für [data-reveal] */
+  /* Richtungs-Varianten für [data-reveal]: sanftes Einblenden mit leichtem
+     Weichzeichner – gleiche Feder wie die Hero-Choreografie. */
   .js-reveal [data-reveal] {
     opacity: 0;
     translate: 0 1.4rem;
+    filter: blur(8px);
     transition:
       opacity 0.56s ease,
       translate 0.68s cubic-bezier(0.16, 1, 0.3, 1),
-      scale 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+      scale 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+      rotate 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.62s ease;
     transition-delay: var(--reveal-delay, 0ms);
   }
   .js-reveal [data-reveal="left"] {
@@ -1621,11 +1686,14 @@
   .js-reveal [data-reveal="pop"] {
     translate: 0 1.5rem;
     scale: 0.92;
+    rotate: -1.4deg;
   }
   .js-reveal [data-reveal].is-in {
     opacity: 1;
     translate: 0 0;
     scale: 1;
+    rotate: 0deg;
+    filter: blur(0);
   }
 
   button.pill {
@@ -1640,21 +1708,25 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(1.2rem);
+    transform: translateY(1.25rem);
+    filter: blur(7px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
   }
 }
 @keyframes slide-in-pop {
   from {
     opacity: 0;
-    transform: translate(-1rem, 0.55rem) scale(0.96);
+    transform: translate(-1.05rem, 0.6rem) scale(0.955);
+    filter: blur(7px);
   }
   to {
     opacity: 1;
     transform: translate(0, 0) scale(1);
+    filter: blur(0);
   }
 }
 @keyframes ikarus-enter {
@@ -1762,12 +1834,12 @@
     transform: scale(1);
   }
 }
-@keyframes progress-sheen {
+@keyframes progress-crawl {
   0% {
-    background-position: 100% 0;
+    background-position: 0 0;
   }
   100% {
-    background-position: -120% 0;
+    background-position: 10px 0;
   }
 }
 @keyframes dialog-pop {

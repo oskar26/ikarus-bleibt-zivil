@@ -48,7 +48,7 @@ const PAGES = [
 export function Footer() {
   const impressum = useRef<HTMLDialogElement>(null);
   const datenschutz = useRef<HTMLDialogElement>(null);
-  const { whatsapp, signal, email } = channels;
+  const { whatsapp, email } = channels;
   const linkClass = "label nav-link inline-flex items-center gap-1.5 text-[1.06rem]";
 
   return (
@@ -157,14 +157,6 @@ export function Footer() {
             WhatsApp-Kanal
           </a>{" "}
           –{" "}
-          {signal.url ? (
-            <a href={signal.url} target="_blank" rel="noopener noreferrer" className="nav-link font-bold">
-              {signal.label}
-            </a>
-          ) : (
-            <span className="font-bold">{signal.label} (Link folgt)</span>
-          )}{" "}
-          –{" "}
           <a href={email.url} className="nav-link font-bold break-all">
             {email.address}
           </a>
@@ -184,8 +176,9 @@ export function Footer() {
         <p>
           <strong className="font-bold">Petition:</strong> Wenn du unterschreibst, speichern wir deinen Namen, deine
           Rolle (zum Beispiel Schüler*in) und – falls angegeben – deine Klasse. Wir fragen keine E-Mail-Adresse ab.
-          Die Liste nutzen wir nur für die Petition und übergeben sie mit dem Antrag an die Schulkonferenz. Öffentlich
-          erscheint dein Name nur abgekürzt und nur, wenn du das ankreuzt. Du kannst deine Unterschrift jederzeit
+          Die Liste nutzen wir nur für die Petition und übergeben sie mit dem Antrag an die Schulkonferenz. Auf der
+          öffentlichen Unterstützungsliste erscheint dein Name nur abgekürzt (zum Beispiel „Mara S.“) und nur, wenn du
+          das ankreuzt. Du kannst deine Unterschrift jederzeit
           löschen lassen:{" "}
           <a href={email.url} className="nav-link font-bold break-all">
             {email.address}
@@ -193,7 +186,7 @@ export function Footer() {
           .
         </p>
         <p>
-          Links zu WhatsApp, Signal, zur bundesweiten Kampagne und zu unseren Quellen führen zu fremden Angeboten.
+          Links zu WhatsApp, zur bundesweiten Kampagne und zu unseren Quellen führen zu fremden Angeboten.
           Diese Anbieter verarbeiten Daten nach ihren eigenen Bedingungen. Für deren Inhalte sind die jeweiligen
           Betreiber verantwortlich.
         </p>

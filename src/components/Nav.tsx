@@ -63,10 +63,10 @@ export function Nav() {
                 </li>
               ))}
               <li>
-                <a href="#kontakt" className="nav-cta group">
+                <Link href="/#kontakt" className="nav-cta group" onClick={() => setOpenPath(null)}>
                   <MailIcon className="icon-tilt h-[1em] w-[1em]" />
                   <span>Kontakt</span>
-                </a>
+                </Link>
               </li>
             </ul>
 
@@ -113,13 +113,13 @@ export function Nav() {
                 </li>
               ))}
               <li>
-                <a
-                  href="#kontakt"
+                <Link
+                  href="/#kontakt"
                   className="display block py-3 text-[min(1.9rem,7.4vw)] leading-[0.92] transition-transform duration-150 hover:translate-x-1"
                   onClick={() => setOpenPath(null)}
                 >
                   Kontakt
-                </a>
+                </Link>
               </li>
             </ul>
             <a

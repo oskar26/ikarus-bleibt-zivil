@@ -13,7 +13,7 @@ export function Hero() {
         aria-hidden="true"
         className="blob blob-drift-b bottom-[-8rem] right-[-12%] h-[25rem] w-[38rem] max-w-[85vw] rotate-[24deg]"
       />
-      {/* Subtiler atmender Lichtschein hinter der blauen Ikarus-Figur */}
+      {/* Punktring im Halbton-Look hinter der blauen Ikarus-Figur (atmet sanft) */}
       <div
         aria-hidden="true"
         className="hero-halo right-[-2rem] top-[18%] hidden h-[26rem] w-[26rem] lg:block"

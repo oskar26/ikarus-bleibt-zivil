@@ -193,25 +193,6 @@ export function BroadcastIcon({ className }: { className?: string }) {
   );
 }
 
-export function ChatIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="1em"
-      height="1em"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={cn("shrink-0", className)}
-    >
-      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12Z" />
-    </svg>
-  );
-}
-
 type PillProps = {
   href: string;
   children: ReactNode;
