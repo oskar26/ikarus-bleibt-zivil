@@ -33,21 +33,27 @@ function ensureSchema() {
   return schemaReady;
 }
 
-/** „Mara Schmidt“ → „Mara S.“ – so erscheinen Namen öffentlich. */
+/** „Mara Schmidt“ → „Mara S.“, „Mara van der Berg“ → „Mara van der B.“ – so erscheinen Namen öffentlich. */
 export function publicName(name: string) {
   const parts = name.trim().split(/\s+/);
   if (parts.length < 2) return parts[0] ?? "";
   const last = parts[parts.length - 1];
-  return `${parts[0]} ${last.charAt(0).toUpperCase()}.`;
+  const middle = parts.slice(1, -1).join(" ");
+  return `${parts[0]}${middle ? ` ${middle}` : ""} ${last.charAt(0).toUpperCase()}.`;
 }
 
 export type PetitionStats = {
   count: number;
-  /** Zuletzt Unterzeichnende, die öffentlich genannt werden wollen */
-  recent: { id: number; name: string; role: string }[];
+  /** Öffentliche Unterstützungsliste: abgekürzte Namen, neueste zuerst */
+  supporters: { id: number; name: string; role: string }[];
+  /** Wie viele insgesamt öffentlich auf der Liste stehen wollen */
+  supportersTotal: number;
   /** false, wenn die Datenbank gerade nicht erreichbar ist */
   available: boolean;
 };
+
+/** Wie viele Namen zeigen wir höchstens auf der öffentlichen Unterstützungsliste? */
+const SUPPORTERS_SHOWN = 60;
 
 export async function getPetitionStats(slug: string): Promise<PetitionStats> {
   try {
@@ -56,15 +62,20 @@ export async function getPetitionStats(slug: string): Promise<PetitionStats> {
       .select({ value: count() })
       .from(petitionSignatures)
       .where(eq(petitionSignatures.petitionSlug, slug));
-    const recent = await db
+    const [publicTotal] = await db
+      .select({ value: count() })
+      .from(petitionSignatures)
+      .where(and(eq(petitionSignatures.petitionSlug, slug), eq(petitionSignatures.showPublic, true)));
+    const supporters = await db
       .select({ id: petitionSignatures.id, name: petitionSignatures.name, role: petitionSignatures.role })
       .from(petitionSignatures)
       .where(and(eq(petitionSignatures.petitionSlug, slug), eq(petitionSignatures.showPublic, true)))
       .orderBy(desc(petitionSignatures.createdAt))
-      .limit(12);
+      .limit(SUPPORTERS_SHOWN);
     return {
       count: total?.value ?? 0,
-      recent: recent.map((row) => ({ id: row.id, name: publicName(row.name), role: row.role })),
+      supporters: supporters.map((row) => ({ id: row.id, name: publicName(row.name), role: row.role })),
+      supportersTotal: publicTotal?.value ?? 0,
       available: true,
     };
   } catch (error) {
@@ -73,7 +84,7 @@ export async function getPetitionStats(slug: string): Promise<PetitionStats> {
     if (process.env.NODE_ENV === "production") {
       console.error("Petition: Stand konnte nicht geladen werden", error);
     }
-    return { count: 0, recent: [], available: false };
+    return { count: 0, supporters: [], supportersTotal: 0, available: false };
   }
 }
 

@@ -58,7 +58,8 @@ export async function signPetition(_previous: SignState, formData: FormData): Pr
   const consent = formData.get("consent") === "on";
 
   const errors: NonNullable<SignState["errors"]> = {};
-  if (values.name.length < 3 || !/\p{L}{2,}/u.test(values.name)) {
+  // Vor- und Nachname, mindestens zwei Wörter (Bindestriche, Apostrophe und Akzente erlaubt)
+  if (values.name.length < 3 || !/^\p{L}[\p{L}\p{M}'’-]*(?: \p{L}[\p{L}\p{M}'’-]*)+$/u.test(values.name)) {
     errors.name = "Bitte gib deinen Vor- und Nachnamen an.";
   }
   if (!petition.roles.includes(values.role)) {
@@ -105,5 +106,5 @@ export async function signPetition(_previous: SignState, formData: FormData): Pr
 
   revalidatePath("/bundeswehrfreie-schulen");
   revalidatePath(`/petition/${petition.slug}`);
-  return { status: "success", at, message: "Danke! Deine Unterschrift zählt." };
+  return { status: "success", at, message: "Danke! Deine Unterschrift zählt.", values };
 }

@@ -6,7 +6,7 @@ import { CheckIcon, CopyIcon } from "./ui";
 
 type Props = {
   email: string;
-  variant?: "on-cream" | "on-red";
+  variant?: "on-cream" | "on-brand";
   className?: string;
 };
 
@@ -63,7 +63,7 @@ export function CopyEmailButton({ email, variant = "on-cream", className }: Prop
       aria-label={copied ? `${email} kopiert` : `${email} kopieren`}
       className={cn(
         "copy-btn",
-        variant === "on-red" ? "copy-btn--on-red" : "copy-btn--on-cream",
+        variant === "on-brand" ? "copy-btn--on-brand" : "copy-btn--on-cream",
         className,
       )}
     >

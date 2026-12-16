@@ -31,13 +31,14 @@ Die frühere Über-uns-Seite ist entfernt. Die Haltung (sechs Grundsätze) steht
 
 Jeder Eintrag in `petitions` (`src/content.ts`) ist eine funktionierende Petition:
 
-1. Eintrag kopieren, `slug`, Texte, `goal` und `theme` (`"red"` oder `"green"`) anpassen.
+1. Eintrag kopieren, `slug`, Texte, `goal` und `theme` (`"blue"` oder `"green"`) anpassen.
 2. Die Petition ist sofort unter `/petition/<slug>` erreichbar.
 3. Optional in eine Seite einbauen: `<PetitionSection slug="…" />`.
 4. Mit `status: "closed"` wird sie beendet (Stand bleibt sichtbar).
 
 Gespeichert werden nur Name, Rolle, optional Klasse und die Einwilligung zur
-abgekürzten Nennung („Mara S.“) – keine E-Mail-Adresse, keine IP-Adresse.
+öffentlichen Unterstützungsliste (Name dort abgekürzt, z. B. „Mara S.“) –
+keine E-Mail-Adresse, keine IP-Adresse.
 
 ### Unterschriften exportieren
 
@@ -52,8 +53,23 @@ Ohne gesetztes Token ist der Export abgeschaltet.
 
 ## Farben
 
-Das grüne Thema überschreibt nur Farbvariablen (`.theme-green` in `src/app/globals.css`).
+Die Tokens heißen `--color-brand` (Königsblau), `--color-brand-hot`, `--color-brand-deep`
+und `--color-ink` auf `--color-cream`. Das Blau ist bewusst druckfreundlich gewählt
+(Tintenstrahldrucker: cyanlastig, kein Ausreißen ins Violette); ein `@media print`-Block
+hält den Ausdruck sauber (Flächen werden gedruckt, Navigation und Buttons ausgeblendet).
+Die Themen `.theme-green` und `.theme-orange` überschreiben nur diese Variablen.
 Die Camouflage-Kachel lässt sich mit `node scripts/generate-camo.mjs` neu erzeugen.
+
+## Social Previews
+
+Für jede Seite gibt es ein eigenes Vorschaubild (1200×630) in `public/og/` – mit eigenem
+Design und eigenen Farben. Neu erzeugen bzw. für neue Seiten ergänzen:
+
+```bash
+node scripts/generate-og.mjs   # braucht @napi-rs/canvas (devDependency)
+```
+
+Die Bilder hängen über `pageOg()` aus `src/lib/og.ts` in den Metadaten jeder Seite.
 
 ## Entwicklung
 

@@ -193,29 +193,10 @@ export function BroadcastIcon({ className }: { className?: string }) {
   );
 }
 
-export function ChatIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="1em"
-      height="1em"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={cn("shrink-0", className)}
-    >
-      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12Z" />
-    </svg>
-  );
-}
-
 type PillProps = {
   href: string;
   children: ReactNode;
-  variant?: "red" | "cream";
+  variant?: "brand" | "cream";
   external?: boolean;
   /** Dateiname für Downloads – zeigt zusätzlich ein Download-Symbol */
   download?: string;
@@ -223,7 +204,7 @@ type PillProps = {
 };
 
 /** Runder Button im Plakat-Stil: fett, kontrastreich, mit taktilem Schatten. */
-export function Pill({ href, children, variant = "red", external = false, download, className }: PillProps) {
+export function Pill({ href, children, variant = "brand", external = false, download, className }: PillProps) {
   const classes = cn("pill", variant === "cream" && "pill--cream", className);
 
   // Interne Seiten: ohne Neuladen wechseln
@@ -260,7 +241,7 @@ type ArrowProps = { className?: string; outline?: boolean; mirrored?: boolean; s
 export function Arrow({ className, outline = false, mirrored = false, style }: ArrowProps) {
   const shaft = "M12 15 C 40 5, 71 21, 78 54";
   const head = "97.3,48.8 58.7,59.2 86,84";
-  const front = outline ? "var(--color-red)" : "currentColor";
+  const front = outline ? "var(--color-brand)" : "currentColor";
   return (
     <svg
       viewBox="0 0 108 94"
@@ -337,7 +318,7 @@ export function HalftoneEdge({ direction, className }: { direction: "down" | "up
     >
       <defs>
         <pattern id={id} width={pitch} height={height} patternUnits="userSpaceOnUse">
-          <g fill="var(--color-red)">{dots}</g>
+          <g fill="var(--color-brand)">{dots}</g>
         </pattern>
       </defs>
       <rect width="100%" height={height} fill={`url(#${id})`} />

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ViewTransition } from "react";
 import { cn } from "../utils/cn";
 import { Footer } from "./Footer";
 import { Nav } from "./Nav";
@@ -6,13 +7,13 @@ import { Reveal } from "./Reveal";
 import { ScrollProgress } from "./ScrollProgress";
 
 type Props = {
-  /** "red" = Blau (Standard), "orange" = Schulstreik-Orange, "green" = Dunkelgrün (Bundeswehrfreie Schulen). */
-  theme?: "red" | "orange" | "green";
+  /** "blue" = Blau (Standard), "orange" = Schulstreik-Orange, "green" = Dunkelgrün (Bundeswehrfreie Schulen). */
+  theme?: "blue" | "orange" | "green";
   children: ReactNode;
 };
 
 /** Gemeinsamer Rahmen aller Seiten: Fortschrittsbalken, Sprunglink, Navigation, Inhalt, Footer. */
-export function SiteShell({ theme = "red", children }: Props) {
+export function SiteShell({ theme = "blue", children }: Props) {
   return (
     <div
       id="top"
@@ -29,7 +30,10 @@ export function SiteShell({ theme = "red", children }: Props) {
         Zum Inhalt springen
       </a>
       <Nav />
-      <main id="inhalt">{children}</main>
+      {/* Seitenübergang: alter Inhalt geht schnell, neuer blendet sanft ein */}
+      <ViewTransition enter="page-in" exit="page-out" default="none">
+        <main id="inhalt">{children}</main>
+      </ViewTransition>
       <Footer />
       <Reveal />
     </div>

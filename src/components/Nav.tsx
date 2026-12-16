@@ -11,6 +11,13 @@ const LINKS = [
   { href: "/bundeswehrfreie-schulen", label: "Bundeswehrfreie Schulen" },
 ];
 
+/** Im Hamburger-Menü ist Platz für mehr Unterseiten als in der Desktop-Leiste. */
+const MENU_LINKS = [
+  { href: "/themen", label: "Themen" },
+  { href: "/schulstreik-gegen-wehrpflicht", label: "Schulstreik gegen Wehrpflicht" },
+  { href: "/bundeswehrfreie-schulen", label: "Bundeswehrfreie Schulen" },
+];
+
 export function Nav() {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -41,7 +48,7 @@ export function Nav() {
         <nav
           aria-label="Hauptnavigation"
           data-scrolled={scrolled ? "true" : undefined}
-          className="on-red nav-bar pointer-events-auto rounded-b-[1.25rem] px-4 sm:px-6"
+          className="on-brand nav-bar pointer-events-auto rounded-b-[1.25rem] px-4 sm:px-6"
         >
           <div className="nav-inner flex min-h-[4rem] items-center justify-between gap-6">
             <Link
@@ -63,10 +70,10 @@ export function Nav() {
                 </li>
               ))}
               <li>
-                <a href="#kontakt" className="nav-cta group">
+                <Link href="/#kontakt" className="nav-cta group" onClick={() => setOpenPath(null)}>
                   <MailIcon className="icon-tilt h-[1em] w-[1em]" />
                   <span>Kontakt</span>
-                </a>
+                </Link>
               </li>
             </ul>
 
@@ -100,7 +107,7 @@ export function Nav() {
             className="mobile-menu-panel border-t border-cream/30 pb-4 pt-2 lg:hidden"
           >
             <ul>
-              {[{ href: "/", label: "Start" }, ...LINKS].map((link) => (
+              {[{ href: "/", label: "Start" }, ...MENU_LINKS].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -113,13 +120,13 @@ export function Nav() {
                 </li>
               ))}
               <li>
-                <a
-                  href="#kontakt"
+                <Link
+                  href="/#kontakt"
                   className="display block py-3 text-[min(1.9rem,7.4vw)] leading-[0.92] transition-transform duration-150 hover:translate-x-1"
                   onClick={() => setOpenPath(null)}
                 >
                   Kontakt
-                </a>
+                </Link>
               </li>
             </ul>
             <a

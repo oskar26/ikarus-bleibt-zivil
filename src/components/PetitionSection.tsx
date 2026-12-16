@@ -16,7 +16,7 @@ export async function PetitionSection({ slug }: { slug: string }) {
   const countLabel = stats.count.toLocaleString("de-DE");
 
   return (
-    <section id="petition" className="on-red camo relative overflow-hidden">
+    <section id="petition" className="on-brand camo relative overflow-hidden">
       <div className="page pb-20 pt-12 lg:pb-24 lg:pt-14">
         <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7" data-reveal>
@@ -69,16 +69,26 @@ export async function PetitionSection({ slug }: { slug: string }) {
 
             <p className="copy-xl mt-8 max-w-[40rem]">{petition.handover}</p>
 
-            {stats.recent.length > 0 && (
+            {stats.supporters.length > 0 && (
               <div className="mt-9">
-                <p className="label text-[1.12rem]">Zuletzt unterschrieben</p>
+                <p className="label text-[1.12rem]">Öffentliche Unterstützungsliste</p>
+                <p className="copy mt-2 max-w-[40rem] text-[1.05rem]">
+                  {stats.supportersTotal === 1
+                    ? "1 Person steht öffentlich hinter dieser Petition:"
+                    : `${stats.supportersTotal.toLocaleString("de-DE")} Menschen stehen öffentlich hinter dieser Petition:`}
+                </p>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {stats.recent.map((signer) => (
+                  {stats.supporters.map((signer) => (
                     <li key={signer.id} className="chip chip--solid">
                       {signer.name} · {signer.role}
                     </li>
                   ))}
                 </ul>
+                {stats.supportersTotal > stats.supporters.length && (
+                  <p className="label mt-3 text-[0.95rem] text-cream/90">
+                    … und {stats.supportersTotal - stats.supporters.length} weitere
+                  </p>
+                )}
               </div>
             )}
           </div>

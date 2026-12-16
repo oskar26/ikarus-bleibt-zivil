@@ -17,7 +17,7 @@ export function BwExamples() {
   return (
     <div className="mt-10 grid gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-12">
       <div className="hidden md:block lg:col-span-7">
-        <div className="card-paper rounded-[1.75rem] border-[3px] border-dashed border-red/70 p-4 sm:p-6" data-reveal>
+        <div className="card-paper rounded-[1.75rem] border-[3px] border-dashed border-brand/70 p-4 sm:p-6" data-reveal>
           <svg
             viewBox="0 0 1000 1000"
             role="group"
@@ -26,9 +26,9 @@ export function BwExamples() {
           >
             <path
               d={GERMANY_PATH}
-              fill="var(--color-red)"
+              fill="var(--color-brand)"
               fillOpacity="0.14"
-              stroke="var(--color-red)"
+              stroke="var(--color-brand)"
               strokeOpacity="0.45"
               strokeWidth="2.5"
             />
@@ -59,10 +59,10 @@ export function BwExamples() {
                         y1={example.y}
                         x2={x}
                         y2={y}
-                        stroke="var(--color-red)"
+                        stroke="var(--color-brand)"
                         strokeWidth="3"
                       />
-                      <circle cx={example.x} cy={example.y} r="5.5" fill="var(--color-red)" />
+                      <circle cx={example.x} cy={example.y} r="5.5" fill="var(--color-brand)" />
                     </>
                   )}
                   {isActive && (
@@ -71,7 +71,7 @@ export function BwExamples() {
                         cx={x}
                         cy={y}
                         r="32"
-                        fill="var(--color-red)"
+                        fill="var(--color-brand)"
                         opacity="0.16"
                         className="map-ping"
                       />
@@ -80,7 +80,7 @@ export function BwExamples() {
                         cy={y}
                         r="36"
                         fill="none"
-                        stroke="var(--color-red)"
+                        stroke="var(--color-brand)"
                         strokeWidth="3"
                         opacity="0.34"
                       />
@@ -90,8 +90,8 @@ export function BwExamples() {
                     cx={x}
                     cy={y}
                     r={isActive ? 26 : 20}
-                    fill={isActive ? "var(--color-red)" : "var(--color-paper-light)"}
-                    stroke={isActive ? "var(--color-paper-light)" : "var(--color-red)"}
+                    fill={isActive ? "var(--color-brand)" : "var(--color-paper-light)"}
+                    stroke={isActive ? "var(--color-paper-light)" : "var(--color-brand)"}
                     strokeWidth={isActive ? 4 : 3}
                   />
                   <text
@@ -99,7 +99,7 @@ export function BwExamples() {
                     y={y + 1}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill={isActive ? "var(--color-cream)" : "var(--color-red)"}
+                    fill={isActive ? "var(--color-cream)" : "var(--color-brand)"}
                     fontSize="20"
                     fontWeight="700"
                   >
@@ -109,7 +109,7 @@ export function BwExamples() {
               );
             })}
           </svg>
-          <p className="label mt-3 text-center text-[0.8rem] text-red/75">
+          <p className="label mt-3 text-center text-[0.8rem] text-brand/75">
             Schematische Karte, keine vollständige Liste
           </p>
         </div>
@@ -138,19 +138,19 @@ export function BwExamples() {
 
         <div
           aria-live="polite"
-          className="card-paper mt-6 rounded-[1.75rem] border-[3px] border-red p-6 sm:p-7"
+          className="card-paper mt-6 rounded-[1.75rem] border-[3px] border-brand p-6 sm:p-7"
           data-reveal
         >
-          <p className="label text-[0.9rem] text-red">
+          <p className="label text-[0.9rem] text-brand">
             {active.kind === "stadt" ? "Stadt" : "Schule"} · {active.year}
           </p>
-          <h3 className="display mt-3 text-[clamp(1.8rem,3vw,2.55rem)] text-red">{active.title}</h3>
+          <h3 className="display mt-3 text-[clamp(1.8rem,3vw,2.55rem)] text-brand">{active.title}</h3>
           <p className="copy mt-4 text-[1.15rem]">{active.text}</p>
           <a
             href={active.source.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="label nav-link mt-5 inline-flex items-center gap-2 text-[0.95rem] text-red"
+            className="label nav-link mt-5 inline-flex items-center gap-2 text-[0.95rem] text-brand"
           >
             {active.source.label}
             <ExternalIcon />

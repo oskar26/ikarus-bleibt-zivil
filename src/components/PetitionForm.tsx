@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { signPetition, type SignState } from "@/app/actions";
+import { CheckIcon, MailIcon } from "./ui";
 
 const INITIAL: SignState = { status: "idle", at: 0 };
 
@@ -37,13 +38,20 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
 
   if (state.status === "success") {
     return (
-      <div role="status">
-        <p className="chip">Unterschrieben</p>
-        <h3 className="display mt-4 text-[clamp(2.6rem,5vw,3.6rem)] text-red">
-          Danke<em className="text-red-hot">!</em>
+      <div role="status" className="form-enter">
+        <span className="success-badge" aria-hidden="true">
+          <CheckIcon className="h-[0.62em] w-[0.62em]" />
+        </span>
+        <h3 className="display mt-5 text-[clamp(2.6rem,5vw,3.6rem)] text-brand">
+          Danke<em className="text-brand-hot">!</em>
         </h3>
         <p className="copy mt-4 text-[1.2rem]">
           Deine Unterschrift zählt. Erzähl es weiter – jede Unterschrift macht den Antrag stärker.
+        </p>
+        <p className="copy mt-3 text-[1.05rem]">
+          {state.values?.showPublic
+            ? "Du stehst mit abgekürztem Name auf der öffentlichen Unterstützungsliste."
+            : "Dein Name steht nicht öffentlich – er ist nur in der Unterschriftenliste für die Schulkonferenz."}
         </p>
         <button type="button" className="pill mt-6 text-[1.1rem]" onClick={onAgain}>
           Noch jemand unterschreibt
@@ -53,10 +61,11 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
   }
 
   return (
-    <form action={action}>
+    <form action={action} className="form-enter" aria-busy={pending}>
       <div className="@container">
-        <h3 className="display text-[min(10.6cqw,2.6rem)] text-red">
-          Jetzt <em className="text-red-hot">unterschreiben</em>
+        <p className="label text-[0.92rem] text-brand">Eine Minute dauert’s</p>
+        <h3 className="display mt-2 text-[min(10.6cqw,2.6rem)] text-brand">
+          Jetzt <em className="text-brand-hot">unterschreiben</em>
         </h3>
       </div>
 
@@ -66,7 +75,7 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
       <div key={state.at} className="mt-6 space-y-5">
         <div>
           <label htmlFor={`${slug}-name`} className="field-label">
-            Vor- und Nachname
+            Vor- und Nachname <span aria-hidden="true">*</span>
           </label>
           <input
             id={`${slug}-name`}
@@ -77,12 +86,16 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
             minLength={3}
             maxLength={80}
             autoComplete="name"
+            placeholder="Mara Schmidt"
             defaultValue={state.values?.name ?? ""}
             aria-invalid={errors.name ? true : undefined}
-            aria-describedby={errors.name ? `${slug}-name-error` : undefined}
+            aria-describedby={`${slug}-name-hint${errors.name ? ` ${slug}-name-error` : ""}`}
           />
+          <p id={`${slug}-name-hint`} className="field-hint">
+            Vor- und Nachname, wie in der Unterschriftenliste.
+          </p>
           {errors.name && (
-            <p id={`${slug}-name-error`} className="copy mt-1.5 text-[1rem] font-bold">
+            <p id={`${slug}-name-error`} className="field-error" role="alert">
               {errors.name}
             </p>
           )}
@@ -91,7 +104,7 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor={`${slug}-role`} className="field-label">
-              Ich bin
+              Ich bin <span aria-hidden="true">*</span>
             </label>
             <select
               id={`${slug}-role`}
@@ -112,7 +125,7 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
               ))}
             </select>
             {errors.role && (
-              <p id={`${slug}-role-error`} className="copy mt-1.5 text-[1rem] font-bold">
+              <p id={`${slug}-role-error`} className="field-error" role="alert">
                 {errors.role}
               </p>
             )}
@@ -129,19 +142,29 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
               className="input"
               maxLength={20}
               autoComplete="off"
+              placeholder="z. B. EF"
               defaultValue={state.values?.grade ?? ""}
             />
           </div>
         </div>
 
-        <label className="check">
-          <input type="checkbox" name="showPublic" defaultChecked={state.values?.showPublic ?? false} />
-          <span className="copy text-[1.05rem]">
-            Mein Name darf abgekürzt auf dieser Seite stehen, zum Beispiel „Mara S.“ <em>(freiwillig)</em>
-          </span>
-        </label>
+        <fieldset className="options">
+          <legend className="field-label">Öffentlich sichtbar</legend>
 
-        <div>
+          <label className="check">
+            <input type="checkbox" name="showPublic" defaultChecked={state.values?.showPublic ?? false} />
+            <span className="copy text-[1.05rem]">
+              <strong className="font-bold">Ich möchte auf der öffentlichen Unterstützungsliste stehen.</strong>{" "}
+              Mein Name erscheint dort abgekürzt, zum Beispiel „Mara S.“ <em>(freiwillig)</em>
+            </span>
+          </label>
+        </fieldset>
+
+        <fieldset className="options">
+          <legend className="field-label">
+            Einwilligung <span aria-hidden="true">*</span>
+          </legend>
+
           <label className="check">
             <input
               type="checkbox"
@@ -156,11 +179,11 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
             </span>
           </label>
           {errors.consent && (
-            <p id={`${slug}-consent-error`} className="copy mt-1.5 text-[1rem] font-bold">
+            <p id={`${slug}-consent-error`} className="field-error" role="alert">
               {errors.consent}
             </p>
           )}
-        </div>
+        </fieldset>
 
         {/* Honeypot gegen Bots – für Menschen unsichtbar */}
         <div className="hidden" aria-hidden="true">
@@ -172,19 +195,30 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
       </div>
 
       {state.status === "error" && state.message && (
-        <p role="alert" className="copy mt-5 rounded-[1rem] border-[2.5px] border-dashed border-red p-3.5 font-bold">
+        <p role="alert" className="form-alert">
           {state.message}
         </p>
       )}
 
-      <button type="submit" className="pill mt-6 text-[1.25rem] sm:text-[1.45rem]" disabled={pending}>
-        {pending ? "Wird gespeichert …" : "Unterschreiben"}
+      <button type="submit" className="pill mt-6 w-full text-[1.25rem] sm:text-[1.45rem]" disabled={pending}>
+        {pending ? (
+          <>
+            <span className="spinner" aria-hidden="true" />
+            <span>Wird gespeichert …</span>
+          </>
+        ) : (
+          <>
+            <CheckIcon className="h-[0.95em] w-[0.95em]" />
+            <span>Unterschreiben</span>
+          </>
+        )}
       </button>
 
       <p className="copy mt-6 text-[0.95rem]">
         Wir speichern nur, was du hier einträgst – keine E-Mail-Adresse, kein Tracking. Löschen lassen kannst du deine
         Unterschrift jederzeit per Mail an{" "}
-        <a href={`mailto:${email}`} className="nav-link font-bold">
+        <a href={`mailto:${email}`} className="nav-link font-bold inline-flex items-center gap-1">
+          <MailIcon className="h-[0.95em] w-[0.95em]" />
           {email}
         </a>
         . Bist du unter 16? Dann sprich vorher kurz mit deinen Eltern.

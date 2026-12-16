@@ -13,7 +13,7 @@ export function Hero() {
         aria-hidden="true"
         className="blob blob-drift-b bottom-[-8rem] right-[-12%] h-[25rem] w-[38rem] max-w-[85vw] rotate-[24deg]"
       />
-      {/* Subtiler atmender Lichtschein hinter der blauen Ikarus-Figur */}
+      {/* Punktring im Halbton-Look hinter der blauen Ikarus-Figur (atmet sanft) */}
       <div
         aria-hidden="true"
         className="hero-halo right-[-2rem] top-[18%] hidden h-[26rem] w-[26rem] lg:block"
@@ -60,16 +60,16 @@ export function Hero() {
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link
                   href="/themen"
-                  className="group label nav-link inline-flex items-center gap-2 text-[1.12rem] text-red"
+                  className="group label nav-link inline-flex items-center gap-2 text-[1.12rem] text-brand"
                 >
                   Zu unseren Themen
                   <ArrowRightIcon className="transition-transform duration-200 group-hover:translate-x-1.5" />
                 </Link>
                 <a
                   href={channels.email.url}
-                  className="group inline-flex max-w-full items-center gap-2 rounded-full border-2 border-red/25 bg-[var(--color-paper-light)] px-3.5 py-1.5 text-[0.95rem] font-bold tracking-[-0.01em] text-ink shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-red hover:text-red hover:shadow-md"
+                  className="group inline-flex max-w-full items-center gap-2 rounded-full border-2 border-brand/25 bg-[var(--color-paper-light)] px-3.5 py-1.5 text-[0.95rem] font-bold tracking-[-0.01em] text-ink shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:text-brand hover:shadow-md"
                 >
-                  <MailIcon className="icon-tilt shrink-0 text-red" />
+                  <MailIcon className="icon-tilt shrink-0 text-brand" />
                   <span className="break-all">{channels.email.address}</span>
                 </a>
               </div>

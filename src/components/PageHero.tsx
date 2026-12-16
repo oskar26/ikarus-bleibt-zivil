@@ -44,12 +44,12 @@ export function PageHero({ kicker, lines, heading, children, aside, edge = true 
 
             {lines ? (
               <div className="cluster mt-6">
-                <h1 className="page-head display text-red">
+                <h1 className="page-head display text-brand">
                   {lines.map((line, index) =>
                     line.italic ? (
                       <em
                         key={line.text}
-                        className={`text-red-hot hero-enter-side ${index === 0 ? "hero-delay-2" : "hero-delay-3"}`}
+                        className={`text-brand-hot hero-enter-side ${index === 0 ? "hero-delay-2" : "hero-delay-3"}`}
                         style={{ fontSize: line.size, marginLeft: line.indent, marginTop: "0.05em" }}
                       >
                         {line.text}{" "}
@@ -67,7 +67,7 @@ export function PageHero({ kicker, lines, heading, children, aside, edge = true 
                 </h1>
               </div>
             ) : (
-              <h1 className="display hero-enter hero-enter-2 mt-6 text-[clamp(2.6rem,8vw,6rem)] text-red">{heading}</h1>
+              <h1 className="display hero-enter hero-enter-2 mt-6 text-[clamp(2.6rem,8vw,6rem)] text-brand">{heading}</h1>
             )}
 
             {children && <div className="hero-enter hero-delay-4 mt-8 max-w-[44rem] lg:mt-10">{children}</div>}

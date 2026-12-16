@@ -18,7 +18,7 @@ const POINTS: { title: [string, string]; text: string }[] = [
 
 export function About() {
   return (
-    <section id="wir" className="on-red relative overflow-hidden">
+    <section id="wir" className="on-brand relative overflow-hidden">
       <div className="page pb-20 pt-12 lg:pb-24 lg:pt-14">
         <div className="cluster" data-reveal="left">
           <h2 className="about-head display">

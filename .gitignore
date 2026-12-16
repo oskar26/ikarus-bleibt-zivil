@@ -22,3 +22,6 @@ dist/
 .DS_Store
 *.log
 *.tsbuildinfo
+
+# Temporäre Bildersuche-Bilder
+image-search/

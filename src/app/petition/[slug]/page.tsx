@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PetitionSection } from "@/components/PetitionSection";
 import { SiteShell } from "@/components/SiteShell";
 import { getPetition } from "@/content";
+import { pageOg } from "@/lib/og";
 
 /**
  * Vorlagen-Seite: Jede Petition aus `petitions` (src/content.ts) ist hier
@@ -16,9 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const petition = getPetition(slug);
   if (!petition) return { title: "Petition nicht gefunden" };
+  const title = `Petition: ${petition.title.join(" ")}`;
+  const description = `${petition.addressee}. ${petition.intro}`;
   return {
-    title: `Petition: ${petition.title.join(" ")}`,
-    description: `${petition.addressee}. ${petition.intro}`,
+    title,
+    description,
+    ...pageOg(title, description, `petition-${slug}.png`, petition.title.join(" ")),
   };
 }
 
