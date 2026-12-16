@@ -713,11 +713,12 @@
   }
   .th-2 {
     margin-top: 0.04em;
-    font-size: 21.8cqw;
-    /* „Punkte“ in der Punktmatrix-Schrift – aus vielen kleinen Punkten */
+    /* „Punkte“ in der Punktmatrix-Schrift – aus vielen kleinen Punkten.
+       Doto ist schmaler/flacher als Open Sauce, deshalb größer (25cqw ≈ gleiche Zeilenbreite). */
     font-family: "Doto", "Open Sauce Sans", sans-serif;
     font-style: normal;
     font-weight: 900;
+    font-size: 25cqw;
     letter-spacing: 0.012em;
   }
   .dh-1 {
