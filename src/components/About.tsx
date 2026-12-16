@@ -1,6 +1,4 @@
 import type { CSSProperties } from "react";
-import { paper } from "../content";
-import { Pill } from "./ui";
 
 /** Klartext: Wer wir sind – eigenständig, aber ohne unnötige Angriffsfläche. */
 const POINTS: { title: [string, string]; text: string }[] = [
@@ -22,7 +20,7 @@ export function About() {
   return (
     <section id="wir" className="on-red relative overflow-hidden">
       <div className="page pb-20 pt-12 lg:pb-24 lg:pt-14">
-        <div className="cluster" data-reveal>
+        <div className="cluster" data-reveal="left">
           <h2 className="about-head display">
             <span className="ah-1">Wir sind </span>
             <em className="ah-2">Schüler*innen. </em>
@@ -31,7 +29,7 @@ export function About() {
           </h2>
         </div>
 
-        <p className="copy-xl mt-10 max-w-[48rem] lg:mt-14" data-reveal>
+        <p className="copy-xl mt-10 max-w-[48rem] lg:mt-14" data-reveal="up" style={{ "--reveal-delay": "90ms" } as CSSProperties}>
           Wir organisieren uns selbst, bestimmen unsere Themen und lassen niemanden mit Ärger allein.
         </p>
 
@@ -39,9 +37,9 @@ export function About() {
           {POINTS.map((point, index) => (
             <li
               key={point.title.join(" ")}
-              className="@container border-t-[3px] border-cream pt-5"
-              data-reveal
-              style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
+              className="rule-draw @container border-t-[3px] border-cream/85 pt-5 transition-transform duration-300 hover:-translate-y-1"
+              data-reveal="up"
+              style={{ "--reveal-delay": `${140 + index * 100}ms` } as CSSProperties}
             >
               <h3 className="display text-[min(13cqw,2.6rem)]">
                 <span className="block">{point.title[0]} </span>
@@ -51,13 +49,6 @@ export function About() {
             </li>
           ))}
         </ul>
-
-        <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-4 lg:mt-14" data-reveal>
-          <Pill href={paper.href} download={paper.fileName} variant="cream" className="text-[1.05rem] sm:text-[1.35rem]">
-            Grundsatzpapier <em>laden</em>
-          </Pill>
-          <span className="label text-[0.95rem]">{paper.meta}</span>
-        </div>
       </div>
     </section>
   );

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRef, type ReactNode, type RefObject } from "react";
-import { channels, legal, paper, strike } from "../content";
-import { DownloadIcon, ExternalIcon, Ikarus, Wordmark, useSafeId } from "./ui";
+import { channels, legal, strike } from "../content";
+import { CopyEmailButton } from "./CopyEmailButton";
+import { ExternalIcon, Ikarus, MailIcon, Wordmark, useSafeId } from "./ui";
 
 type DialogProps = {
   dialogRef: RefObject<HTMLDialogElement | null>;
@@ -28,7 +29,7 @@ function LegalDialog({ dialogRef, title, children }: DialogProps) {
         </h2>
         <div className="copy mt-5 space-y-3.5">{children}</div>
         <form method="dialog" className="mt-7">
-          <button type="submit" className="pill text-[1.2rem]">
+          <button type="submit" className="pill text-[1.15rem]">
             Schließen
           </button>
         </form>
@@ -48,25 +49,46 @@ export function Footer() {
   const impressum = useRef<HTMLDialogElement>(null);
   const datenschutz = useRef<HTMLDialogElement>(null);
   const { whatsapp, signal, email } = channels;
-  const linkClass = "label nav-link inline-flex items-center gap-1.5 text-[1.167rem]";
+  const linkClass = "label nav-link inline-flex items-center gap-1.5 text-[1.06rem]";
 
   return (
     <footer className="on-red relative overflow-hidden">
-      <div className="page pb-10 pt-12 lg:pb-12 lg:pt-16">
-        <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-end">
-          <div className="flex items-end gap-6 lg:col-span-6">
-            <Wordmark className="text-[clamp(3.6rem,8.4vw,7.4rem)]" />
-            <Ikarus label="Ikarus mit Megafon" className="ikarus--swap hidden h-[clamp(7rem,15vw,12rem)] sm:block" />
-          </div>
-
-          <div className="lg:col-span-6">
-            <p className="copy-xl max-w-[36rem]">
+      <div className="page pb-12 pt-14 lg:pb-14 lg:pt-16">
+        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12 lg:items-end">
+          <div className="flex flex-col gap-6 lg:col-span-5" data-reveal="left">
+            <div className="flex items-end gap-6">
+              <Wordmark className="text-[clamp(3.6rem,7.8vw,6.8rem)]" />
+              <Ikarus label="Ikarus mit Megafon" className="ikarus--swap ikarus--hover hidden h-[clamp(7rem,13vw,11rem)] sm:block" />
+            </div>
+            <p className="copy max-w-[30rem] text-[1.05rem] text-cream/90">
               Initiativgruppe von Schüler*innen des FWG. Keine Schulveranstaltung, keine SV. Für diese Inhalte ist
               die Schulleitung nicht verantwortlich.
             </p>
+          </div>
+
+          <div className="lg:col-span-7" data-reveal="up">
+            {/* Auf jeder Seite gut sichtbarer Kontakt- & E-Mail-Block */}
+            <div
+              id="kontakt"
+              className="contact-panel group scroll-mt-24 rounded-[1.6rem] bg-cream/[0.12] p-5 ring-1 ring-cream/30 transition-all duration-300 hover:bg-cream/[0.16] hover:ring-cream/55 sm:p-6"
+            >
+              <p className="label inline-flex items-center gap-2 text-[0.9rem] text-cream/90">
+                <MailIcon className="icon-tilt h-[1.15em] w-[1.15em]" />
+                <span>Kontakt · {email.label}</span>
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-4">
+                <a
+                  href={email.url}
+                  className="break-all text-[clamp(1.3rem,2.6vw,2rem)] font-black leading-[1.1] tracking-[-0.03em] text-cream underline decoration-cream/70 decoration-[0.09em] underline-offset-[0.16em] transition-colors hover:decoration-cream"
+                >
+                  {email.address}
+                </a>
+                <CopyEmailButton email={email.address} variant="on-red" />
+              </div>
+            </div>
 
             <nav aria-label="Seiten" className="mt-8">
-              <ul className="flex flex-wrap gap-x-8 gap-y-4">
+              <ul className="flex flex-wrap gap-x-7 gap-y-3.5">
                 {PAGES.map((page) => (
                   <li key={page.href}>
                     <Link href={page.href} className={linkClass}>
@@ -74,17 +96,10 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <a href={paper.href} download={paper.fileName} className={linkClass}>
-                    Grundsatzpapier
-                    <DownloadIcon />
-                    <span className="sr-only"> (PDF-Download)</span>
-                  </a>
-                </li>
               </ul>
             </nav>
 
-            <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-4 border-t-[3px] border-cream pt-6">
+            <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3.5 border-t border-cream/35 pt-6">
               <li>
                 <button
                   type="button"
@@ -110,9 +125,9 @@ export function Footer() {
                 { label: "Bundesweite Kampagne", href: strike.campaignUrl },
               ].map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} group/ext`}>
                     {link.label}
-                    <ExternalIcon />
+                    <ExternalIcon className="transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5" />
                     <span className="sr-only"> (öffnet in neuem Tab)</span>
                   </a>
                 </li>
@@ -150,8 +165,8 @@ export function Footer() {
             <span className="font-bold">{signal.label} (Link folgt)</span>
           )}{" "}
           –{" "}
-          <a href={email.url} className="nav-link font-bold">
-            {email.label}
+          <a href={email.url} className="nav-link font-bold break-all">
+            {email.address}
           </a>
         </p>
         <p>Diese Website ist ein Angebot der Initiative, nicht der Schule.</p>
@@ -172,7 +187,7 @@ export function Footer() {
           Die Liste nutzen wir nur für die Petition und übergeben sie mit dem Antrag an die Schulkonferenz. Öffentlich
           erscheint dein Name nur abgekürzt und nur, wenn du das ankreuzt. Du kannst deine Unterschrift jederzeit
           löschen lassen:{" "}
-          <a href={email.url} className="nav-link font-bold">
+          <a href={email.url} className="nav-link font-bold break-all">
             {email.address}
           </a>
           .

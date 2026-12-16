@@ -17,7 +17,7 @@ export function BwExamples() {
   return (
     <div className="mt-10 grid gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-12">
       <div className="hidden md:block lg:col-span-7">
-        <div className="rounded-[1.75rem] border-[3px] border-dashed border-red p-4 sm:p-6" data-reveal>
+        <div className="card-paper rounded-[1.75rem] border-[3px] border-dashed border-red/70 p-4 sm:p-6" data-reveal>
           <svg
             viewBox="0 0 1000 1000"
             role="group"
@@ -27,10 +27,10 @@ export function BwExamples() {
             <path
               d={GERMANY_PATH}
               fill="var(--color-red)"
-              fillOpacity="0.16"
+              fillOpacity="0.14"
               stroke="var(--color-red)"
-              strokeOpacity="0.42"
-              strokeWidth="2"
+              strokeOpacity="0.45"
+              strokeWidth="2.5"
             />
             {bwMapExamples.map((example, index) => {
               const x = example.marker?.x ?? example.x;
@@ -43,7 +43,7 @@ export function BwExamples() {
                   tabIndex={0}
                   aria-label={`${example.city}: ${example.title}`}
                   aria-pressed={isActive}
-                  className="cursor-pointer"
+                  className="cursor-pointer outline-none focus-visible:opacity-90"
                   onClick={() => setActiveId(example.id)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") {
@@ -62,26 +62,36 @@ export function BwExamples() {
                         stroke="var(--color-red)"
                         strokeWidth="3"
                       />
-                      <circle cx={example.x} cy={example.y} r="5" fill="var(--color-red)" />
+                      <circle cx={example.x} cy={example.y} r="5.5" fill="var(--color-red)" />
                     </>
                   )}
                   {isActive && (
-                    <circle
-                      cx={x}
-                      cy={y}
-                      r="36"
-                      fill="none"
-                      stroke="var(--color-red)"
-                      strokeWidth="3"
-                      opacity="0.28"
-                    />
+                    <>
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="32"
+                        fill="var(--color-red)"
+                        opacity="0.16"
+                        className="map-ping"
+                      />
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="36"
+                        fill="none"
+                        stroke="var(--color-red)"
+                        strokeWidth="3"
+                        opacity="0.34"
+                      />
+                    </>
                   )}
                   <circle
                     cx={x}
                     cy={y}
                     r={isActive ? 26 : 20}
-                    fill="var(--color-red)"
-                    stroke="var(--color-cream)"
+                    fill={isActive ? "var(--color-red)" : "var(--color-paper-light)"}
+                    stroke={isActive ? "var(--color-paper-light)" : "var(--color-red)"}
                     strokeWidth={isActive ? 4 : 3}
                   />
                   <text
@@ -89,7 +99,7 @@ export function BwExamples() {
                     y={y + 1}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill="var(--color-cream)"
+                    fill={isActive ? "var(--color-cream)" : "var(--color-red)"}
                     fontSize="20"
                     fontWeight="700"
                   >
@@ -99,14 +109,14 @@ export function BwExamples() {
               );
             })}
           </svg>
-          <p className="label mt-3 text-center text-[0.8rem] text-red/70">
+          <p className="label mt-3 text-center text-[0.8rem] text-red/75">
             Schematische Karte, keine vollständige Liste
           </p>
         </div>
       </div>
 
       <div className="lg:col-span-5">
-        <div className="flex flex-wrap gap-2" data-reveal>
+        <div className="flex flex-wrap gap-2.5" data-reveal>
           {bwMapExamples.map((example, index) => {
             const isActive = example.id === active.id;
             return (
@@ -115,7 +125,7 @@ export function BwExamples() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveId(example.id)}
-                className={`chip cursor-pointer ${isActive ? "chip--solid" : ""}`}
+                className={`chip cursor-pointer ${isActive ? "chip--active" : ""}`}
               >
                 <span aria-hidden="true" className="font-bold">
                   {index + 1}
@@ -128,13 +138,13 @@ export function BwExamples() {
 
         <div
           aria-live="polite"
-          className="mt-6 rounded-[1.75rem] border-[3px] border-red p-6 sm:p-7"
+          className="card-paper mt-6 rounded-[1.75rem] border-[3px] border-red p-6 sm:p-7"
           data-reveal
         >
           <p className="label text-[0.9rem] text-red">
             {active.kind === "stadt" ? "Stadt" : "Schule"} · {active.year}
           </p>
-          <h3 className="display mt-3 text-[clamp(1.8rem,3vw,2.6rem)] text-red">{active.title}</h3>
+          <h3 className="display mt-3 text-[clamp(1.8rem,3vw,2.55rem)] text-red">{active.title}</h3>
           <p className="copy mt-4 text-[1.15rem]">{active.text}</p>
           <a
             href={active.source.href}

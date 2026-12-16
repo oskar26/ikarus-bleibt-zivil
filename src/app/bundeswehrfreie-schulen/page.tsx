@@ -5,7 +5,7 @@ import { PageHero } from "@/components/PageHero";
 import { PetitionSection } from "@/components/PetitionSection";
 import { SiteShell } from "@/components/SiteShell";
 import { Arrow, ArrowRightIcon, ExternalIcon, HalftoneEdge, Pill } from "@/components/ui";
-import { bwPoints, bwReasons, bwSources, bwSteps, petitions } from "@/content";
+import { bwPoints, bwReasons, bwSources, bwSteps, petitions, showBwExamples } from "@/content";
 
 export const metadata: Metadata = {
   title: "Bundeswehrfreie Schulen",
@@ -54,7 +54,7 @@ export default function BundeswehrfreieSchulenPage() {
         </p>
         <div className="cta mt-8">
           <Arrow className="h-[2.9rem] w-auto -translate-y-2 max-[379px]:hidden sm:h-[3.4rem]" />
-          <Pill href="#petition" className="text-[1.05rem] sm:text-[1.7rem]">
+          <Pill href="#petition" className="text-[1.05rem] sm:text-[1.65rem]">
             Petition <em>unterschreiben</em>
           </Pill>
         </div>
@@ -63,14 +63,14 @@ export default function BundeswehrfreieSchulenPage() {
       {/* Worum es geht + Zahlen */}
       <section className="on-red camo relative overflow-hidden">
         <div className="page pb-20 pt-12 lg:pb-24 lg:pt-14">
-          <div className="cluster" data-reveal>
+          <div className="cluster" data-reveal="left">
             <h2 className="page-head display">
               <span style={{ fontSize: "max(7cqw, 1.5rem)", marginLeft: "0.6cqw" }}>Schule bleibt </span>
               <em style={{ fontSize: "min(24cqw, 17rem)", marginTop: "0.04em" }}>zivil</em>
             </h2>
           </div>
 
-          <p className="copy-xl mt-10 max-w-[48rem] lg:mt-14" data-reveal>
+          <p className="copy-xl mt-10 max-w-[48rem] lg:mt-14" data-reveal="up">
             Bundeswehrfrei heißt: keine Bundeswehr an unserer Schule. Weder im Unterricht noch bei der
             Berufsorientierung. Drei Regeln reichen dafür.
           </p>
@@ -79,8 +79,8 @@ export default function BundeswehrfreieSchulenPage() {
             {bwPoints.map((point, index) => (
               <li
                 key={point.title.join(" ")}
-                className="@container border-t-[3px] border-cream pt-5"
-                data-reveal
+                className="rule-draw @container border-t-[3px] border-cream/85 pt-5 transition-transform duration-300 hover:-translate-y-1"
+                data-reveal="up"
                 style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
               >
                 <h3 className="display text-[min(9cqw,2.6rem)]">
@@ -94,19 +94,19 @@ export default function BundeswehrfreieSchulenPage() {
         </div>
       </section>
 
-      {/* Gründe, Weg, Vorlage, Quellen */}
+      {/* Gründe, Weg, Quellen */}
       <section className="on-cream relative overflow-hidden">
         <HalftoneEdge direction="up" className="-mt-px" />
 
         <div className="page pb-14 pt-8 lg:pb-20 lg:pt-12">
           <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12">
-            <div className="cluster lg:col-span-7" data-reveal>
+            <div className="cluster lg:col-span-7" data-reveal="left">
               <h2 className="topics-head display text-red">
                 <span className="th-1">Sechs </span>
                 <em style={{ fontSize: "19.5cqw", marginTop: "0.24em" }}>Gründe</em>
               </h2>
             </div>
-            <p className="copy text-[1.25rem] lg:col-span-5 lg:pb-3 lg:text-[1.4rem]" data-reveal>
+            <p className="copy text-[1.25rem] lg:col-span-5 lg:pb-3 lg:text-[1.4rem]" data-reveal="right">
               Jugendoffiziere kommen als Gäste in den Unterricht und werben für den Dienst. An unserer Schule
               wollen wir das nicht.
             </p>
@@ -116,24 +116,28 @@ export default function BundeswehrfreieSchulenPage() {
             {bwReasons.map((reason, index) => (
               <li
                 key={reason.title}
-                className="border-t-4 border-red pt-5"
-                data-reveal
+                className="group border-t-4 border-red pt-5 transition-transform duration-300 hover:-translate-y-1"
+                data-reveal="up"
                 style={{ "--reveal-delay": `${(index % 3) * 90}ms` } as CSSProperties}
               >
                 <h3 className="display flex items-baseline gap-[0.35em] text-[clamp(1.55rem,2.3vw,2rem)] leading-[0.98] text-red">
-                  <span aria-hidden="true" className="topic-no !text-[1em]" style={{ WebkitTextStrokeWidth: "1.5px" }}>
+                  <span
+                    aria-hidden="true"
+                    className="topic-no !text-[1em] transition-transform duration-200 group-hover:scale-110"
+                    style={{ WebkitTextStrokeWidth: "1.5px" }}
+                  >
                     {index + 1}
                   </span>
                   <span>{reason.title}</span>
                 </h3>
-                <p className="copy mt-4 text-[1.2rem]">{reason.text}</p>
+                <p className="copy mt-4 text-[1.18rem]">{reason.text}</p>
               </li>
             ))}
           </ol>
 
           {/* Zeitleiste */}
           <div className="mt-20 lg:mt-28">
-            <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12" data-reveal>
+            <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12" data-reveal="left">
               <div className="lg:col-span-7">
                 <p className="label text-red">Zeitleiste</p>
                 <h2 className="display mt-3 text-[clamp(2rem,8vw,5rem)] text-red">
@@ -151,17 +155,19 @@ export default function BundeswehrfreieSchulenPage() {
                 {bwSteps.map((step, index) => (
                   <li
                     key={step.title}
-                    className="relative border-l-[3px] border-red pl-12 lg:border-l-0 lg:pl-0 lg:pt-12"
-                    data-reveal
-                    style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
+                    className="group relative border-l-[3px] border-red pl-12 lg:border-l-0 lg:pl-0 lg:pt-12"
+                    data-reveal="pop"
+                    style={{ "--reveal-delay": `${index * 95}ms` } as CSSProperties}
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[1.1rem] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-red text-[0.95rem] font-bold text-cream lg:-top-[1.1rem] lg:left-0"
+                      className="absolute -left-[1.15rem] top-0 flex h-9 w-9 items-center justify-center rounded-full bg-red text-[0.95rem] font-bold text-cream shadow-[0_0.35rem_0.8rem_-0.3rem_rgb(var(--shadow-rgb)/0.6)] ring-4 ring-cream transition-transform duration-300 group-hover:scale-115 lg:-top-[1.1rem] lg:left-0"
                     >
                       {index + 1}
                     </span>
-                    <h3 className="display text-[clamp(1.7rem,2.7vw,2.3rem)] text-red">{step.title}</h3>
+                    <h3 className="display text-[clamp(1.7rem,2.7vw,2.3rem)] text-red transition-transform duration-200 group-hover:translate-x-0.5">
+                      {step.title}
+                    </h3>
                     <p className="copy mt-3 text-[1.15rem]">{step.text}</p>
                   </li>
                 ))}
@@ -169,30 +175,32 @@ export default function BundeswehrfreieSchulenPage() {
             </div>
           </div>
 
-          {/* Gute Beispiele */}
-          <div className="mt-20 lg:mt-28">
-            <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12" data-reveal>
-              <div className="lg:col-span-7">
-                <p className="label text-red">Vorgemacht</p>
-                <h2 className="display mt-3 text-[clamp(2rem,8vw,5rem)] text-red">
-                  Gute <em className="text-red-hot">Beispiele</em>
-                </h2>
+          {/* Gute Beispiele – vorerst versteckt (siehe showBwExamples in content.ts) */}
+          {showBwExamples && (
+            <div className="mt-20 lg:mt-28">
+              <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12" data-reveal="left">
+                <div className="lg:col-span-7">
+                  <p className="label text-red">Vorgemacht</p>
+                  <h2 className="display mt-3 text-[clamp(2rem,8vw,5rem)] text-red">
+                    Gute <em className="text-red-hot">Beispiele</em>
+                  </h2>
+                </div>
+                <p className="copy text-[1.25rem] lg:col-span-5 lg:pb-2 lg:text-[1.4rem]">
+                  Schulen und Städte haben es vorgemacht. Klick auf einen Ort.
+                </p>
               </div>
-              <p className="copy text-[1.25rem] lg:col-span-5 lg:pb-2 lg:text-[1.4rem]">
-                Schulen und Städte haben es vorgemacht. Klick auf einen Ort.
-              </p>
-            </div>
 
-            <BwExamples />
-          </div>
+              <BwExamples />
+            </div>
+          )}
 
           {/* Quellen */}
           <details id="quellen" className="group mt-20 border-t-4 border-red pt-8 lg:mt-24">
-            <summary className="label flex cursor-pointer list-none items-center gap-3 text-[1.167rem] text-red [&::-webkit-details-marker]:hidden">
+            <summary className="label flex cursor-pointer list-none items-center gap-3 text-[1.12rem] text-red transition-colors hover:text-accent-deep [&::-webkit-details-marker]:hidden">
               Quellen &amp; zum Weiterlesen
-              <ArrowRightIcon className="transition-transform group-open:rotate-90" />
+              <ArrowRightIcon className="transition-transform duration-200 group-open:rotate-90" />
             </summary>
-            <ol className="copy mt-5 grid gap-x-10 gap-y-3 lg:grid-cols-2">
+            <ol className="card-paper copy mt-5 grid gap-x-10 gap-y-3 rounded-[1.5rem] p-6 sm:p-7 lg:grid-cols-2">
               {bwSources.map((source) => (
                 <li key={source.href}>
                   <a href={source.href} target="_blank" rel="noopener noreferrer" className="nav-link">

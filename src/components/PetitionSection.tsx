@@ -21,7 +21,7 @@ export async function PetitionSection({ slug }: { slug: string }) {
         <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7" data-reveal>
             <p className="chip chip--solid">{petition.kicker}</p>
-            <p className="label mt-3 text-[0.95rem] opacity-80">{petition.addressee}</p>
+            <p className="label mt-3 text-[0.95rem] opacity-85">{petition.addressee}</p>
             <div className="@container mt-5">
               <h2 className="display text-[min(9.6cqw,4.75rem)]">
                 <span className="block">{petition.title[0]} </span>
@@ -30,10 +30,13 @@ export async function PetitionSection({ slug }: { slug: string }) {
             </div>
             <p className="copy-xl mt-7 max-w-[40rem]">{petition.intro}</p>
 
-            <ol className="mt-7 border-t-[3px] border-cream">
+            <ol className="mt-7 border-t-[3px] border-cream/85">
               {petition.demands.map((demand, index) => (
-                <li key={demand} className="grid grid-cols-[2.1rem_minmax(0,1fr)] gap-x-3 border-b-[3px] border-cream py-4">
-                  <span aria-hidden="true" className="display pt-[0.12em] text-[1.9rem]">
+                <li
+                  key={demand}
+                  className="grid grid-cols-[2.2rem_minmax(0,1fr)] gap-x-3 border-b-[3px] border-cream/85 py-4"
+                >
+                  <span aria-hidden="true" className="display pt-[0.1em] text-[1.9rem]">
                     {index + 1}
                   </span>
                   <span className="copy-xl">{demand}</span>
@@ -44,7 +47,7 @@ export async function PetitionSection({ slug }: { slug: string }) {
             <div className="mt-10">
               <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="display stat-no">{countLabel}</span>
-                <span className="label text-[1.167rem]">
+                <span className="label text-[1.12rem]">
                   von {petition.goal.toLocaleString("de-DE")} Unterschriften
                 </span>
               </p>
@@ -60,7 +63,7 @@ export async function PetitionSection({ slug }: { slug: string }) {
                 <span style={{ width: `${percent}%` }} />
               </div>
               {!stats.available && (
-                <p className="label mt-3 text-[0.95rem]">Der aktuelle Stand lässt sich gerade nicht laden.</p>
+                <p className="label mt-3 text-[0.95rem] text-cream/90">Der aktuelle Stand lässt sich gerade nicht laden.</p>
               )}
             </div>
 
@@ -68,7 +71,7 @@ export async function PetitionSection({ slug }: { slug: string }) {
 
             {stats.recent.length > 0 && (
               <div className="mt-9">
-                <p className="label text-[1.167rem]">Zuletzt unterschrieben</p>
+                <p className="label text-[1.12rem]">Zuletzt unterschrieben</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {stats.recent.map((signer) => (
                     <li key={signer.id} className="chip chip--solid">
@@ -82,7 +85,7 @@ export async function PetitionSection({ slug }: { slug: string }) {
 
           <div className="min-w-0 lg:col-span-5">
             <div
-              className="rounded-[1.75rem] bg-cream p-6 text-ink sm:p-8 lg:sticky lg:top-24"
+              className="card-paper rounded-[1.75rem] border border-cream/80 p-6 sm:p-8 lg:sticky lg:top-24"
               style={{ "--focus": "var(--color-ink)" } as CSSProperties}
             >
               <PetitionForm

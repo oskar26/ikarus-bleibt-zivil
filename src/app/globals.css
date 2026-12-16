@@ -41,11 +41,14 @@
 }
 
 @theme {
-  --color-cream: #ede5d6;
-  --color-red: #db4a2b;
-  /* etwas dunkler als das #e45334 der Vorlage, damit große Schrift auf Creme 3:1 Kontrast erreicht */
-  --color-red-hot: #df4d2e;
-  --color-ink: #6a1e0f;
+  --color-cream: #f1ece2;
+  --color-paper-light: #faf7f2;
+  /* Hauptfarbe: elektrisches Kobaltblau (Token-Name bleibt für Kompatibilität mit .theme-green & content.ts) */
+  --color-red: #1349c7;
+  /* helleres Blau für kursive Display-Akzente – erreicht 4,76:1 Kontrast auf Creme */
+  --color-red-hot: #235ce6;
+  --color-accent-deep: #0e38a0;
+  --color-ink: #0c1d45;
   --font-sans: "Open Sauce Sans", "Open Sauce One", "Open Sauce", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
@@ -53,7 +56,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.25rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -61,7 +64,7 @@
     background-color: var(--color-cream);
     color: var(--color-ink);
     font-weight: 500;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     font-variant-numeric: proportional-nums;
     font-kerning: normal;
     -webkit-font-smoothing: antialiased;
@@ -69,8 +72,12 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-ink);
+    background: var(--color-red);
     color: var(--color-cream);
+  }
+  .on-red ::selection {
+    background: var(--color-cream);
+    color: var(--color-red);
   }
   :focus-visible {
     outline: 3px solid var(--focus, var(--color-ink));
@@ -100,41 +107,62 @@
   }
   .on-cream {
     background-color: var(--color-cream);
+    background-image:
+      radial-gradient(65rem 42rem at 85% 0%, rgb(var(--blob-tint) / 0.055), transparent 70%),
+      radial-gradient(50rem 36rem at 10% 100%, rgb(var(--blob-edge) / 0.14), transparent 70%);
     color: var(--color-ink);
     --focus: var(--color-ink);
   }
   .on-red {
     background-color: var(--color-red);
+    background-image:
+      radial-gradient(68rem 44rem at 18% -10%, rgb(255 255 255 / 0.1), transparent 65%),
+      radial-gradient(56rem 38rem at 92% 110%, rgb(var(--shadow-deep-rgb) / 0.24), transparent 68%);
     color: var(--color-cream);
     --focus: var(--color-cream);
+  }
+  .card-paper {
+    background-color: var(--color-paper-light);
+    color: var(--color-ink);
+    --focus: var(--color-ink);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 1.2rem 2.4rem -1.2rem rgb(var(--shadow-deep-rgb) / 0.34),
+      0 0.25rem 0.65rem -0.25rem rgb(var(--shadow-rgb) / 0.16);
+  }
+  .on-red .card-paper {
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 1.6rem 3rem -1.2rem rgb(var(--shadow-deep-rgb) / 0.52),
+      0 0.35rem 0.9rem -0.2rem rgb(var(--shadow-deep-rgb) / 0.24);
   }
 
   /* ---------- Typografie ---------- */
   .display {
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: -0.062em;
-    line-height: 0.8;
+    letter-spacing: -0.056em;
+    line-height: 0.86;
   }
   /* Wortmarke: Open Sauce Bold */
   .wordmark {
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: -0.062em;
-    line-height: 0.8;
+    letter-spacing: -0.058em;
+    line-height: 0.84;
   }
   .wordmark > span {
     display: block;
   }
-  /* Entspricht dem „Outline“-Effekt der Vorlage: Schrift wird fetter */
+  /* Optischer Punch für betonte Wörter */
   .fat {
-    -webkit-text-stroke: 0.035em currentColor;
+    -webkit-text-stroke: 0.028em currentColor;
   }
   .label {
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: -0.035em;
-    line-height: 1;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
   }
   .copy,
   .copy-xl {
@@ -147,23 +175,26 @@
   }
   .copy {
     font-size: 1.125rem;
-    line-height: 1.38;
-    letter-spacing: -0.025em;
+    line-height: 1.44;
+    letter-spacing: -0.018em;
   }
-  /* Fließtext auf Rot: mindestens 24 px, damit der Kontrast als „großer Text“ reicht */
   .copy-xl {
-    font-size: clamp(1.5rem, 2.05vw, 1.85rem);
-    line-height: 1.17;
-    letter-spacing: -0.045em;
+    font-size: clamp(1.375rem, 1.95vw, 1.75rem);
+    line-height: 1.24;
+    letter-spacing: -0.036em;
   }
   .nav-link {
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-thickness 0.15s ease;
+    text-underline-offset: 0.22em;
+    transition:
+      text-decoration-thickness 0.16s ease,
+      text-underline-offset 0.16s ease,
+      opacity 0.16s ease;
   }
   .nav-link:hover {
-    text-decoration-thickness: 0.17em;
+    text-decoration-thickness: 0.16em;
+    text-underline-offset: 0.18em;
   }
   .cluster {
     container-type: inline-size;
@@ -175,69 +206,153 @@
     align-items: center;
     justify-content: center;
     gap: 0.45em;
+    border: 2px solid transparent;
     border-radius: 999px;
-    padding: 0.72em 1.2em 0.7em;
+    padding: 0.72em 1.3em 0.68em;
     background-color: var(--color-red);
     color: var(--color-cream);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: -0.055em;
-    line-height: 0.9;
+    letter-spacing: -0.032em;
+    line-height: 0.94;
     text-align: center;
     white-space: nowrap;
-    text-decoration: underline;
-    text-decoration-thickness: 0.07em;
-    text-underline-offset: 0.13em;
-    -webkit-text-stroke: 0.018em currentColor;
+    text-decoration: none;
     box-shadow:
-      0 0.55em 0.9em -0.3em rgb(var(--shadow-rgb) / 0.6),
-      0 0.12em 0.25em rgb(var(--shadow-rgb) / 0.25);
+      0 0.3em 0 -0.04em rgb(var(--shadow-deep-rgb) / 0.22),
+      0 0.65em 1.25em -0.35em rgb(var(--shadow-rgb) / 0.5),
+      0 0.12em 0.3em rgb(var(--shadow-rgb) / 0.22);
     transition:
-      transform 0.18s ease,
-      box-shadow 0.18s ease;
+      transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .pill:hover {
-    transform: translateY(-0.12em) rotate(-1deg);
+    background-color: var(--color-accent-deep);
+    transform: translateY(-0.14em) rotate(-0.6deg);
     box-shadow:
-      0 0.85em 1.25em -0.35em rgb(var(--shadow-rgb) / 0.6),
-      0 0.15em 0.3em rgb(var(--shadow-rgb) / 0.3);
+      0 0.42em 0 -0.05em rgb(var(--shadow-deep-rgb) / 0.24),
+      0 0.95em 1.55em -0.35em rgb(var(--shadow-rgb) / 0.54),
+      0 0.2em 0.4em rgb(var(--shadow-rgb) / 0.26);
   }
   .pill:active {
-    transform: translateY(0.05em);
+    transform: translateY(0.06em);
+    box-shadow:
+      0 0.14em 0 -0.02em rgb(var(--shadow-deep-rgb) / 0.22),
+      0 0.3em 0.65em -0.25em rgb(var(--shadow-rgb) / 0.45);
   }
   .pill--cream {
-    background-color: var(--color-cream);
+    background-color: var(--color-paper-light);
     color: var(--color-red);
+    box-shadow:
+      0 0.3em 0 -0.04em rgb(var(--shadow-deep-rgb) / 0.26),
+      0 0.7em 1.35em -0.35em rgb(var(--shadow-deep-rgb) / 0.48);
+  }
+  .pill--cream:hover {
+    background-color: #ffffff;
+    color: var(--color-accent-deep);
+    box-shadow:
+      0 0.42em 0 -0.05em rgb(var(--shadow-deep-rgb) / 0.28),
+      0 1em 1.65em -0.35em rgb(var(--shadow-deep-rgb) / 0.52);
   }
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
+    gap: 0.42em;
     border: 2px solid var(--color-red);
     border-radius: 999px;
-    padding: 0.44em 0.85em 0.4em;
+    background: rgb(var(--blob-tint) / 0.04);
+    padding: 0.46em 0.9em 0.42em;
     color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.012em;
+    line-height: 1;
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      border-color 0.16s ease,
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+  .chip--solid {
+    border-color: var(--color-paper-light);
+    background: var(--color-paper-light);
+    color: var(--color-ink);
+    box-shadow: 0 0.28rem 0.7rem -0.35rem rgb(var(--shadow-deep-rgb) / 0.38);
+  }
+  .chip--active {
+    border-color: var(--color-red);
+    background: var(--color-red);
+    color: var(--color-cream);
+    box-shadow: 0 0.45rem 0.95rem -0.45rem rgb(var(--shadow-rgb) / 0.65);
+  }
+  .chip--dashed {
+    border-style: dashed;
+    background: transparent;
+  }
+  .chip--outline-cream {
+    border-color: rgb(var(--cream-rgb) / 0.55);
+    background: rgb(var(--cream-rgb) / 0.1);
+    color: var(--color-cream);
+  }
+  a.chip {
+    text-decoration: none;
+  }
+  a.chip:hover,
+  button.chip:hover:not(.chip--active):not(.chip--solid) {
+    background: var(--color-red);
+    color: var(--color-cream);
+    transform: translateY(-1px);
+    box-shadow: 0 0.4rem 0.85rem -0.45rem rgb(var(--shadow-rgb) / 0.55);
+  }
+
+  /* ---------- Kopier-Button ---------- */
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42em;
+    border-radius: 999px;
+    padding: 0.58em 1.05em 0.54em;
     font-size: 0.875rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.015em;
     line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      border-color 0.16s ease,
+      transform 0.16s ease;
   }
-  .chip--solid {
-    border-color: var(--color-cream);
-    background: var(--color-cream);
+  .copy-btn:active {
+    transform: scale(0.97);
   }
-  .chip--dashed {
-    border-style: dashed;
+  .copy-btn--on-cream {
+    border: 2px solid var(--color-red);
+    background: transparent;
+    color: var(--color-red);
   }
-  a.chip {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-  a.chip:hover {
+  .copy-btn--on-cream:hover,
+  .copy-btn--on-cream[data-copied="true"] {
     background: var(--color-red);
     color: var(--color-cream);
-    text-decoration: none;
+  }
+  .copy-btn--on-red {
+    border: 2px solid rgb(var(--cream-rgb) / 0.65);
+    background: rgb(var(--cream-rgb) / 0.12);
+    color: var(--color-cream);
+  }
+  .copy-btn--on-red:hover,
+  .copy-btn--on-red[data-copied="true"] {
+    border-color: var(--color-paper-light);
+    background: var(--color-paper-light);
+    color: var(--color-red);
   }
 
   /* ---------- Bildmotiv (Ikarus mit Megafon) – gehört zum Streik ---------- */
@@ -252,11 +367,13 @@
   }
   .on-red .ikarus,
   .teaser-fig {
-    filter: drop-shadow(0 0 1px rgb(237 229 214 / 0.55)) drop-shadow(0 0.15rem 0.4rem rgb(var(--shadow-rgb) / 0.25));
+    filter:
+      drop-shadow(0 0 1px rgb(var(--cream-rgb) / 0.55))
+      drop-shadow(0 0.2rem 0.55rem rgb(var(--shadow-deep-rgb) / 0.3));
   }
   .ikarus.ikarus--swap {
     --ikarus-src: url("/img/IkarusWehrpflicht-inv.png");
-    filter: drop-shadow(0 0 1px rgb(237 229 214 / 0.35));
+    filter: drop-shadow(0 0 1px rgb(var(--cream-rgb) / 0.4));
   }
 
   /* ---------- Deko ---------- */
@@ -266,20 +383,32 @@
     border-radius: 58% 42% 63% 37% / 46% 55% 45% 54%;
     background: radial-gradient(
       120% 120% at 26% 20%,
-      rgb(255 255 255 / 0.62),
-      rgb(255 255 255 / 0.1) 46%,
-      rgb(206 186 154 / 0.3) 80%,
-      rgb(255 255 255 / 0.45) 100%
+      rgb(255 255 255 / 0.72),
+      rgb(255 255 255 / 0.14) 44%,
+      rgb(var(--blob-edge) / 0.36) 78%,
+      rgb(var(--blob-tint) / 0.16) 100%
     );
     box-shadow:
-      inset 0 0 0 1.5px rgb(255 255 255 / 0.5),
-      inset 0 -1.5rem 3rem rgb(200 176 140 / 0.35),
-      0 1.5rem 3.5rem rgb(150 110 70 / 0.12);
+      inset 0 0 0 1.5px rgb(255 255 255 / 0.62),
+      inset 0 -1.5rem 3rem rgb(var(--blob-edge) / 0.38),
+      0 1.5rem 3.5rem rgb(var(--blob-tint) / 0.11);
+  }
+  .hero-halo {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgb(var(--blob-tint) / 0.16) 0%,
+      rgb(var(--blob-edge) / 0.22) 45%,
+      transparent 72%
+    );
+    filter: blur(22px);
   }
   .arrow {
     display: block;
     flex: none;
-    animation: nudge 1.9s ease-in-out infinite;
+    animation: nudge 2.1s ease-in-out infinite;
   }
   .arrow--mirrored {
     transform: scaleX(-1);
@@ -343,19 +472,21 @@
     width: 32cqw;
     rotate: 10deg;
   }
-  /* Figur im Hero: orange, ohne Karte. Steht unter dem Slogan, rechtsbündig. */
+  /* Figur im Hero: blau, ohne Karte. Steht unter dem Slogan, rechtsbündig. */
   .hero-ikarus {
+    position: relative;
+    z-index: 1;
     height: 15.5rem;
     margin: 0.25rem 0 0 auto;
-    filter: drop-shadow(0 0.7rem 0.5rem rgb(var(--shadow-rgb) / 0.16));
+    filter: drop-shadow(0 0.8rem 0.9rem rgb(var(--shadow-rgb) / 0.2));
   }
   .hero-slogan {
     margin-top: 6.5cqw;
     color: var(--color-red-hot);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: -0.05em;
-    line-height: 0.8;
+    letter-spacing: -0.048em;
+    line-height: 0.84;
   }
   .hero-slogan > span {
     display: block;
@@ -371,7 +502,7 @@
     margin-top: 0.7cqw;
     font-size: 23.4cqw;
     font-weight: 900;
-    letter-spacing: -0.062em;
+    letter-spacing: -0.06em;
   }
   .hs-3 {
     margin-top: 1.2cqw;
@@ -403,7 +534,7 @@
     max-width: 24rem;
     margin-top: 3rem;
     rotate: -2deg;
-    transition: transform 0.25s ease;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .teaser:hover {
     transform: translateY(-5px) rotate(1deg);
@@ -416,14 +547,16 @@
     border-radius: 6cqw;
     background: var(--color-red);
     color: var(--color-cream);
-    box-shadow: 0 3.5cqw 7cqw -3cqw rgb(var(--shadow-rgb) / 0.65);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.14),
+      0 3.8cqw 7.5cqw -2.8cqw rgb(var(--shadow-deep-rgb) / 0.65);
   }
   .teaser-chip {
     position: absolute;
     left: 5cqw;
     top: 5cqw;
     border-radius: 999px;
-    background: var(--color-cream);
+    background: var(--color-paper-light);
     color: var(--color-ink);
     padding: 0.5em 0.85em 0.46em;
     font-size: 4.1cqw;
@@ -461,7 +594,7 @@
     justify-content: space-between;
     gap: 2cqw;
     border-radius: 999px;
-    background: var(--color-cream);
+    background: var(--color-paper-light);
     color: var(--color-ink);
     padding: 3.1cqw 4.4cqw 2.9cqw;
     font-size: 3.85cqw;
@@ -474,7 +607,7 @@
 
   @media (min-width: 64rem) {
     .hero-art {
-      height: 34.5cqw;
+      height: 35.5cqw;
     }
     .hero-wordmark {
       position: absolute;
@@ -493,7 +626,7 @@
       position: absolute;
       right: 0;
       top: 1cqw;
-      height: 28cqw;
+      height: 28.5cqw;
       margin: 0;
       z-index: 1;
     }
@@ -506,17 +639,17 @@
     }
     .hs-1 {
       left: 40.6cqw;
-      top: 15.9cqw;
+      top: 15.6cqw;
       font-size: 5cqw;
     }
     .hs-2 {
       left: 29.4cqw;
-      top: 20.8cqw;
+      top: 20.5cqw;
       font-size: 9.3cqw;
     }
     .hs-3 {
       left: 29.8cqw;
-      top: 29.5cqw;
+      top: 29.7cqw;
       font-size: 4.3cqw;
     }
     .hs-3 .sm {
@@ -527,7 +660,7 @@
       flex-direction: row;
       align-items: center;
       gap: 3.25rem;
-      margin-top: 2.4cqw;
+      margin-top: 2.6cqw;
     }
     .teaser {
       position: absolute;
@@ -562,7 +695,7 @@
     font-size: max(5.2cqw, 1.3rem);
   }
   .ah-4 {
-    margin-top: max(0.04em, 0.4rem);
+    margin-top: max(0.06em, 0.4rem);
     font-size: 11.8cqw;
   }
   .th-1 {
@@ -570,7 +703,7 @@
     font-size: max(9cqw, 1.6rem);
   }
   .th-2 {
-    margin-top: 0.03em;
+    margin-top: 0.04em;
     font-size: 21.8cqw;
   }
   .dh-1 {
@@ -578,14 +711,14 @@
     font-size: max(6.4cqw, 1.5rem);
   }
   .dh-2 {
-    margin-top: 0.03em;
+    margin-top: 0.04em;
     font-size: min(20.6cqw, 16rem);
   }
   .jh-1 {
     font-size: 17cqw;
   }
   .jh-2 {
-    margin-top: -0.02em;
+    margin-top: 0;
     margin-left: 16cqw;
     font-size: 36cqw;
   }
@@ -594,6 +727,12 @@
     font-size: clamp(3.5rem, 8vw, 7rem);
     letter-spacing: -0.05em;
     -webkit-text-stroke: 2.5px var(--color-red);
+    transition:
+      color 0.22s ease,
+      transform 0.22s ease;
+  }
+  .topic-row:hover .topic-no {
+    color: rgb(var(--blob-tint) / 0.14);
   }
 
   /* ---------- Streikplakat („offizielle Vorlage“, mit Megafon) ---------- */
@@ -608,12 +747,23 @@
     aspect-ratio: 4 / 5;
     overflow: hidden;
     border-radius: 3.6cqw;
-    background: var(--color-cream);
+    background: var(--color-paper-light);
     color: var(--color-red);
     box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.7),
       0 5cqw 9cqw -4cqw rgb(var(--shadow-deep-rgb) / 0.65),
-      0 0.6cqw 1.2cqw rgb(var(--shadow-deep-rgb) / 0.2);
+      0 0.6cqw 1.4cqw rgb(var(--shadow-deep-rgb) / 0.22);
     rotate: -2deg;
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.3s ease;
+  }
+  .poster-sheet:hover {
+    transform: translateY(-4px) rotate(1.2deg);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.75),
+      0 6cqw 10.5cqw -4cqw rgb(var(--shadow-deep-rgb) / 0.72),
+      0 0.8cqw 1.6cqw rgb(var(--shadow-deep-rgb) / 0.24);
   }
   .poster-blob {
     left: 34cqw;
@@ -639,7 +789,7 @@
   .poster-sub {
     position: absolute;
     left: 6.6cqw;
-    top: 41.8cqw;
+    top: 44.5cqw;
     color: var(--color-ink);
     font-size: 4.4cqw;
   }
@@ -652,12 +802,12 @@
   .poster-slogan {
     position: absolute;
     left: 46.5cqw;
-    top: 48.5cqw;
+    top: 50.5cqw;
     color: var(--color-red-hot);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.05em;
-    line-height: 0.8;
+    line-height: 0.84;
     white-space: nowrap;
   }
   .poster-slogan > span {
@@ -717,8 +867,8 @@
     font-size: 3.9cqw;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: -0.062em;
-    line-height: 0.85;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
   }
 
   /* ---------- Dialoge (Impressum / Datenschutz) ---------- */
@@ -728,23 +878,24 @@
     max-height: calc(100dvh - 2rem);
     overflow: auto;
     border-radius: 1.75rem;
-    background: var(--color-cream);
+    border: 2px solid rgb(var(--blob-tint) / 0.14);
+    background: var(--color-paper-light);
     color: var(--color-ink);
     --focus: var(--color-ink);
-    box-shadow: 0 2rem 4rem -1rem rgb(var(--shadow-deep-rgb) / 0.6);
+    box-shadow: 0 2.2rem 4.5rem -1rem rgb(var(--shadow-deep-rgb) / 0.65);
   }
   .legal-dialog::backdrop {
-    background: rgb(var(--shadow-rgb) / 0.62);
-    backdrop-filter: blur(3px);
+    background: rgb(var(--shadow-deep-rgb) / 0.62);
+    backdrop-filter: blur(5px);
   }
 
   /* ---------- Einblenden beim Scrollen ---------- */
   .js-reveal [data-reveal] {
     opacity: 0;
-    translate: 0 1.5rem;
+    translate: 0 1.25rem;
     transition:
-      opacity 0.6s ease,
-      translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+      opacity 0.52s ease,
+      translate 0.58s cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
   .js-reveal [data-reveal].is-in {
@@ -772,30 +923,65 @@
    Erweiterungen: Unterseiten, grünes Thema mit Camouflage, Petition
    ========================================================================== */
 :root {
-  /* Schattenfarben als Variablen, damit Themen sie überschreiben können */
-  --shadow-rgb: 106 30 15;
-  --shadow-deep-rgb: 60 12 4;
+  /* Schatten- und Reflexfarben als Variablen, damit Themen sie überschreiben können */
+  --shadow-rgb: 12 29 69;
+  --shadow-deep-rgb: 6 15 38;
+  --blob-tint: 19 73 199;
+  --blob-edge: 174 198 242;
+  --cream-rgb: 241 236 226;
 }
 
 @layer components {
   .nav-bar {
-    box-shadow: 0 14px 26px -16px rgb(var(--shadow-deep-rgb) / 0.75);
+    border-inline: 1px solid rgb(var(--cream-rgb) / 0.18);
+    border-bottom: 1px solid rgb(var(--cream-rgb) / 0.22);
+    box-shadow:
+      0 16px 32px -18px rgb(var(--shadow-deep-rgb) / 0.8),
+      0 2px 6px -2px rgb(var(--shadow-deep-rgb) / 0.22);
   }
   .nav-link[aria-current="page"] {
     text-decoration-thickness: 0.17em;
   }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    border-radius: 999px;
+    background: var(--color-paper-light);
+    color: var(--color-red);
+    padding: 0.52em 1em 0.48em;
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 0.35rem 0.85rem -0.4rem rgb(var(--shadow-deep-rgb) / 0.55);
+    transition:
+      transform 0.16s ease,
+      background-color 0.16s ease,
+      color 0.16s ease;
+  }
+  .nav-cta:hover {
+    background: #ffffff;
+    color: var(--color-accent-deep);
+    transform: translateY(-1px);
+  }
 
   /* ---------- Grünes Thema (Seite „Bundeswehrfreie Schulen“) ----------
-     Gleiche Elemente, gleiche Schrift – nur Rot wird Dunkelgrün. */
+     Gleiche Elemente, gleiche Schrift – nur Blau wird Dunkelgrün. */
   .theme-green {
     --color-red: #2f4b2c;
     --color-red-hot: #3d6a33;
+    --color-accent-deep: #223820;
     --color-ink: #1a2917;
     --shadow-rgb: 20 34 18;
     --shadow-deep-rgb: 9 18 9;
+    --blob-tint: 47 75 44;
+    --blob-edge: 178 196 164;
     color: var(--color-ink);
   }
-  /* Das rote Megafon-Motiv gehört zum Streik, nicht auf die grüne Seite */
+  /* Das blaue Megafon-Motiv gehört zum Streik, nicht auf die grüne Seite */
   .theme-green .ikarus {
     display: none !important;
   }
@@ -838,12 +1024,12 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.05em;
-    line-height: 0.88;
+    line-height: 0.9;
   }
   .poster-claim {
     position: absolute;
     right: 5cqw;
-    top: 92.5cqw;
+    top: 90.5cqw;
     text-align: right;
     text-transform: uppercase;
   }
@@ -861,8 +1047,8 @@
     font-size: 15.5cqw;
     font-weight: 900;
     font-style: italic;
-    letter-spacing: -0.062em;
-    line-height: 0.8;
+    letter-spacing: -0.06em;
+    line-height: 0.86;
   }
 
   /* ---------- Eigenständiger Schulstreik-Titel (Plakat-Typografie) ---------- */
@@ -891,7 +1077,7 @@
     width: 100%;
     max-width: 24rem;
     rotate: 2.5deg;
-    transition: transform 0.25s ease;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .signpost:hover {
     transform: translateY(-5px) rotate(-1deg);
@@ -917,8 +1103,8 @@
     font-weight: 900;
     font-style: italic;
     text-transform: uppercase;
-    letter-spacing: -0.062em;
-    line-height: 0.85;
+    letter-spacing: -0.06em;
+    line-height: 0.88;
   }
   .signpost-text span {
     display: block;
@@ -927,7 +1113,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.04em;
-    line-height: 0.95;
+    line-height: 0.96;
   }
 
   /* ---------- Zahlen, Listen, Vorlagen ---------- */
@@ -939,17 +1125,18 @@
     padding-left: 1.55em;
   }
   .ticks > li + li {
-    margin-top: 0.5em;
+    margin-top: 0.55em;
   }
   .ticks > li::before {
     content: "→";
     position: absolute;
     left: 0;
     font-weight: 900;
+    color: var(--color-red);
   }
   .ally-logo {
     display: block;
-    height: 6.25rem;
+    height: 5.5rem;
     width: 100%;
     background-repeat: no-repeat;
     background-position: center;
@@ -969,27 +1156,46 @@
   .field-label {
     display: block;
     margin-bottom: 0.45rem;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
   }
   .input {
     display: block;
     width: 100%;
     border: 2.5px solid var(--color-red);
-    border-radius: 1rem;
-    background: #f7f2e8;
+    border-radius: 0.95rem;
+    background: #ffffff;
     color: var(--color-ink);
-    padding: 0.7rem 0.95rem;
-    font-size: 1.125rem;
+    padding: 0.72rem 0.95rem;
+    font-size: 1.075rem;
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     line-height: 1.3;
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.16s ease,
+      background-color 0.16s ease;
+  }
+  select.input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.6rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c1d45' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 1rem 1rem;
+    cursor: pointer;
+  }
+  .theme-green select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2917' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
   .input:focus-visible {
+    outline: 2px solid var(--color-red);
     outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgb(var(--blob-tint) / 0.15);
   }
   .input[aria-invalid="true"] {
     border-style: dashed;
@@ -1002,32 +1208,603 @@
     cursor: pointer;
   }
   .check input {
-    width: 1.4rem;
-    height: 1.4rem;
-    margin-top: 0.1rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.14rem;
     accent-color: var(--color-red);
     cursor: pointer;
   }
   .progress {
-    height: 1.15rem;
+    height: 1.2rem;
     overflow: hidden;
     border: 3px solid var(--color-cream);
     border-radius: 999px;
+    background: rgb(var(--shadow-deep-rgb) / 0.22);
+    padding: 2px;
   }
   .progress > span {
     display: block;
     height: 100%;
-    min-width: 0.6rem;
+    min-width: 0.5rem;
     border-radius: 999px;
-    background: var(--color-cream);
-    transition: width 0.6s ease;
+    background: var(--color-paper-light);
+    box-shadow: 0 0 12px rgb(255 255 255 / 0.35);
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
+  /* ---------- Scroll-Fortschritt ---------- */
+  .scroll-progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    height: 3.5px;
+    pointer-events: none;
+    background: transparent;
+  }
+  .scroll-progress-bar {
+    height: 100%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--color-red), var(--color-red-hot));
+    box-shadow: 0 0 10px rgb(var(--blob-tint) / 0.55);
+  }
+
+  /* ---------- Oranges Thema (Seite „Schulstreik gegen Wehrpflicht“) ----------
+     Originales Farbschema der Kampagne mit originalen orangen Ikarus-Grafiken. */
+  .theme-orange {
+    --color-cream: #ede5d6;
+    --color-paper-light: #f9f4eb;
+    --color-red: #db4a2b;
+    --color-red-hot: #df4d2e;
+    --color-accent-deep: #b8371c;
+    --color-ink: #6a1e0f;
+    --shadow-rgb: 106 30 15;
+    --shadow-deep-rgb: 60 12 4;
+    --blob-tint: 206 168 124;
+    --blob-edge: 214 190 156;
+    --cream-rgb: 237 229 214;
+    color: var(--color-ink);
+  }
+  .theme-orange .ikarus {
+    --ikarus-src: url("/img/IkarusWehrpflicht-orange.png");
+  }
+  .theme-orange .ikarus.ikarus--swap {
+    --ikarus-src: url("/img/IkarusWehrpflicht-inv-orange.png");
+  }
+  .theme-orange select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a1e0f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Offizielle Schulstreik-Logokarte ---------- */
+  .official-logo-card {
+    background: var(--color-paper-light);
+    border: 2px solid rgb(var(--shadow-rgb) / 0.14);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.85),
+      0 2.2rem 4.2rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.5),
+      0 0.45rem 1.1rem -0.25rem rgb(var(--shadow-rgb) / 0.2);
+    rotate: -2.2deg;
+    overflow: hidden;
+    transition:
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.3s ease;
+  }
+  .official-logo-card:hover {
+    transform: translateY(-8px) rotate(0.6deg) scale(1.015);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 2.8rem 4.8rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.6),
+      0 0.6rem 1.4rem -0.25rem rgb(var(--shadow-rgb) / 0.26);
+  }
+  .official-logo-blob {
+    left: -18%;
+    top: -18%;
+    width: 15rem;
+    height: 12rem;
+    opacity: 0.72;
+  }
+  .official-logo-burst {
+    position: absolute;
+    right: -1.6rem;
+    top: -1.6rem;
+    width: 6.25rem;
+    color: rgb(219 74 43 / 0.22);
+    pointer-events: none;
+  }
+
+  /* ---------- Animationen & Mikro-Interaktionen ---------- */
+  .nav-bar {
+    transition:
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .nav-bar[data-scrolled="true"] {
+    border-color: rgb(var(--cream-rgb) / 0.34);
+    box-shadow:
+      0 20px 38px -18px rgb(var(--shadow-deep-rgb) / 0.88),
+      0 3px 10px -2px rgb(var(--shadow-deep-rgb) / 0.28);
+  }
+  .nav-inner {
+    transition: min-height 0.25s ease;
+  }
+  .nav-bar[data-scrolled="true"] .nav-inner {
+    min-height: 3.6rem;
+  }
+
+  /* Sanft zeichnender Unterstrich für Nav- und Textlinks */
+  .nav-link {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 0.09em;
+    padding-bottom: 0.14em;
+    transition:
+      background-size 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.16s ease,
+      color 0.16s ease;
+  }
+  .nav-link:hover {
+    background-size: 100% 0.16em;
+  }
+  .nav-link[aria-current="page"] {
+    background-size: 100% 0.17em;
+  }
+
+  /* Pill-Glanzstreifen + federnder Hover + Icon-Bewegung */
+  .pill {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pill::after {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% -60%;
+    width: 48%;
+    background: linear-gradient(105deg, transparent 20%, rgb(255 255 255 / 0.34) 50%, transparent 80%);
+    transform: skewX(-18deg) translateX(0);
+    pointer-events: none;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pill:hover::after {
+    transform: skewX(-18deg) translateX(460%);
+  }
+  .pill:hover {
+    transform: translateY(-0.18em) rotate(-0.8deg) scale(1.02);
+  }
+  .pill:active {
+    transform: translateY(0.05em) scale(0.97);
+  }
+  .pill svg {
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .pill:hover svg {
+    transform: translate(0.12em, -0.06em);
+  }
+  .pill--cream::after {
+    background: linear-gradient(105deg, transparent 20%, rgb(var(--blob-tint) / 0.16) 50%, transparent 80%);
+  }
+
+  /* Chips mit kleinem Feder-Pop */
+  a.chip,
+  button.chip {
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.2s ease;
+  }
+  a.chip:hover,
+  button.chip:hover:not(.chip--active):not(.chip--solid) {
+    transform: translateY(-2px) rotate(-1.5deg) scale(1.03);
+  }
+  a.chip:active,
+  button.chip:active {
+    transform: scale(0.96);
+  }
+
+  /* Themen-Zeilen: dynamischer Hover */
+  .topic-row {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .topic-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 4px;
+    background: var(--color-red-hot);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .topic-row:hover::before {
+    transform: scaleX(1);
+  }
+  .topic-title {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .topic-row:hover .topic-title {
+    transform: translateX(0.35rem);
+  }
+  .topic-row:hover .topic-no {
+    color: rgb(var(--blob-tint) / 0.16);
+    transform: translateY(-2px) rotate(-2.5deg);
+  }
+
+  /* Partnerkarten */
+  .ally-card {
+    transition:
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.3s ease;
+  }
+  .ally-card:hover {
+    transform: translateY(-7px) rotate(-0.5deg);
+  }
+  .ally-logo {
+    height: 6.75rem;
+  }
+
+  /* Schulstreik Link-Zeilen mit Wisch-Effekt */
+  .strike-link-row {
+    position: relative;
+    overflow: hidden;
+  }
+  .strike-link-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--blob-tint) / 0.14);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .strike-link-row:hover::before {
+    transform: scaleX(1);
+  }
+
+  /* Live-Puls beim Wochentermin */
+  .pulse-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--color-red);
+  }
+  .pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2.5px solid var(--color-red);
+    animation: dot-pulse 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+
+  /* Icon-Mikro-Animationen auf Gruppen-Hover */
+  .group:hover .icon-tilt {
+    animation: icon-wiggle 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .group:hover .icon-bounce {
+    animation: icon-hop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .group:hover .icon-ping {
+    animation: icon-pulse 0.65s ease-out;
+  }
+
+  /* Ikarus schwebt sanft & neigt sich bei Hover */
+  .ikarus--float {
+    animation:
+      ikarus-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both,
+      ikarus-bob 5.4s ease-in-out 1.05s infinite;
+  }
+  .ikarus--float:hover {
+    filter: drop-shadow(0 1.2rem 1.2rem rgb(var(--shadow-rgb) / 0.28));
+  }
+  .ikarus--hover {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .ikarus--hover:hover {
+    transform: translateY(-6px) rotate(-3deg) scale(1.04);
+  }
+
+  /* Deko-Bewegungen */
+  .blob-drift-a {
+    animation: blob-drift-a 16s ease-in-out infinite;
+  }
+  .blob-drift-b {
+    animation: blob-drift-b 20s ease-in-out infinite;
+  }
+  .hero-halo {
+    animation: halo-pulse 7s ease-in-out infinite;
+  }
+  .burst-spin {
+    animation: spin 46s linear infinite;
+  }
+
+  /* Hero-Eingangschoreografie (sofort sichtbar ohne JS-Wartezeit) */
+  .hero-enter {
+    animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-enter-side {
+    animation: slide-in-pop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-enter-1 {
+    animation-delay: 0.04s;
+  }
+  .hero-enter-2 {
+    animation-delay: 0.12s;
+  }
+  .hero-enter-3 {
+    animation-delay: 0.2s;
+  }
+  .hero-delay-2 {
+    animation-delay: 0.18s;
+  }
+  .hero-delay-3 {
+    animation-delay: 0.28s;
+  }
+  .hero-delay-4 {
+    animation-delay: 0.38s;
+  }
+  .hero-delay-5 {
+    animation-delay: 0.46s;
+  }
+
+  /* Copy-Button Checkmark-Pop */
+  .copy-btn[data-copied="true"] {
+    animation: check-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Fortschrittsbalken Schimmer */
+  .progress > span {
+    background-image: linear-gradient(
+      115deg,
+      var(--color-paper-light) 0%,
+      #ffffff 42%,
+      rgb(var(--cream-rgb) / 0.85) 55%,
+      var(--color-paper-light) 100%
+    );
+    background-size: 220% 100%;
+    animation: progress-sheen 2.8s linear infinite;
+  }
+
+  /* Dialog- und Menü-Einblendung */
+  .legal-dialog[open] {
+    animation: dialog-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .legal-dialog[open]::backdrop {
+    animation: fade-only 0.22s ease both;
+  }
+  .mobile-menu-panel:not([hidden]) {
+    animation: menu-drop 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Karten-Ping (für BwExamples) */
+  .map-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-ping 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  /* Richtungs-Varianten für [data-reveal] */
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    translate: 0 1.4rem;
+    transition:
+      opacity 0.56s ease,
+      translate 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+      scale 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js-reveal [data-reveal="left"] {
+    translate: -1.75rem 0;
+  }
+  .js-reveal [data-reveal="right"] {
+    translate: 1.75rem 0;
+  }
+  .js-reveal [data-reveal="scale"] {
+    translate: 0 1rem;
+    scale: 0.94;
+  }
+  .js-reveal [data-reveal="pop"] {
+    translate: 0 1.5rem;
+    scale: 0.92;
+  }
+  .js-reveal [data-reveal].is-in {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
   button.pill {
-    border: 0;
     cursor: pointer;
   }
   button.pill:disabled {
     cursor: progress;
     opacity: 0.7;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slide-in-pop {
+  from {
+    opacity: 0;
+    transform: translate(-1rem, 0.55rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+@keyframes ikarus-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2.2rem) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes ikarus-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.55rem) rotate(-0.8deg);
+  }
+}
+@keyframes blob-drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(1.4rem, 0.9rem) scale(1.03);
+  }
+}
+@keyframes blob-drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-1.3rem, -0.8rem) scale(1.04);
+  }
+}
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes dot-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes icon-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-12deg) scale(1.08);
+  }
+  65% {
+    transform: rotate(9deg) scale(1.05);
+  }
+}
+@keyframes icon-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-4px) scale(1.08);
+  }
+  75% {
+    transform: translateY(1px);
+  }
+}
+@keyframes icon-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes check-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes progress-sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.55rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes map-ping {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
   }
 }

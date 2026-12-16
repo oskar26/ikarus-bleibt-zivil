@@ -6,7 +6,7 @@ const DESCRIPTION =
   "Initiativgruppe von Schüler*innen des FWG. Gegen Wehrpflicht und Militarisierung, für bundeswehrfreie Schulen.";
 
 const ICON =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23db4a2b'/%3E%3Cg fill='%23ede5d6'%3E%3Crect x='12' y='13' width='40' height='10' rx='2'/%3E%3Crect x='12' y='27' width='36' height='10' rx='2'/%3E%3Crect x='12' y='41' width='26' height='10' rx='2'/%3E%3C/g%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231349c7'/%3E%3Cg fill='%23f1ece2'%3E%3Crect x='12' y='13' width='40' height='10' rx='2'/%3E%3Crect x='12' y='27' width='36' height='10' rx='2'/%3E%3Crect x='12' y='41' width='26' height='10' rx='2'/%3E%3C/g%3E%3C/svg%3E";
 
 export const metadata: Metadata = {
   title: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#db4a2b",
+  themeColor: "#1349c7",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -301,6 +301,12 @@ export const bwSteps: { title: string; text: string }[] = [
   },
 ];
 
+/**
+ * Beispiele-Sektion („Gute Beispiele“) auf /bundeswehrfreie-schulen.
+ * Vorerst versteckt – auf true stellen, sobald sie überarbeitet ist.
+ */
+export const showBwExamples = false;
+
 /** Beispiele für die interaktive Karte. `x`/`y` beziehen sich auf die 1000×1000-Karte. */
 export type BwMapExample = {
   id: string;

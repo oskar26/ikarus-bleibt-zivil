@@ -25,7 +25,7 @@ export function ArrowRightIcon({ className }: { className?: string }) {
       height="1em"
       fill="none"
       stroke="currentColor"
-      strokeWidth="3.2"
+      strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -40,11 +40,11 @@ export function ExternalIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="0.8em"
-      height="0.8em"
+      width="0.82em"
+      height="0.82em"
       fill="none"
       stroke="currentColor"
-      strokeWidth="3.4"
+      strokeWidth="3.1"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -59,17 +59,155 @@ export function DownloadIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="0.85em"
-      height="0.85em"
+      width="0.88em"
+      height="0.88em"
       fill="none"
       stroke="currentColor"
-      strokeWidth="3.2"
+      strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className={cn("shrink-0", className)}
     >
       <path d="M12 3.5v11.5M6.5 10 12 15.5 17.5 10M4.5 20.5h15" />
+    </svg>
+  );
+}
+
+export function MailIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+export function CopyIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" />
+    </svg>
+  );
+}
+
+export function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <path d="M5 12.5 10 17.5 19 6.5" />
+    </svg>
+  );
+}
+
+export function CalendarIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="0.92em"
+      height="0.92em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <rect x="3" y="5" width="18" height="16" rx="2.5" />
+      <path d="M8 3v4M16 3v4M3 10h18" />
+    </svg>
+  );
+}
+
+export function MapPinIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="0.92em"
+      height="0.92em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  );
+}
+
+export function BroadcastIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
+      <circle cx="5" cy="19" r="1.5" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ChatIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12Z" />
     </svg>
   );
 }
@@ -84,7 +222,7 @@ type PillProps = {
   className?: string;
 };
 
-/** Runder Button wie in der Vorlage: unterstrichen, fett, mit Schatten. */
+/** Runder Button im Plakat-Stil: fett, kontrastreich, mit taktilem Schatten. */
 export function Pill({ href, children, variant = "red", external = false, download, className }: PillProps) {
   const classes = cn("pill", variant === "cream" && "pill--cream", className);
 
@@ -171,8 +309,8 @@ export function Burst({ className, style }: { className?: string; style?: CSSPro
 }
 
 /**
- * Halbton-Kante zwischen cremefarbenen und roten Flächen.
- * "down": Punkte wachsen nach unten zur roten Fläche, "up": lösen sich nach unten auf.
+ * Halbton-Kante zwischen cremefarbenen und farbigen Flächen.
+ * "down": Punkte wachsen nach unten zur farbigen Fläche, "up": lösen sich nach unten auf.
  */
 export function HalftoneEdge({ direction, className }: { direction: "down" | "up"; className?: string }) {
   const id = useSafeId("ht");
