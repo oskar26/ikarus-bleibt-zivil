@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { furtherTopics, mainTopics, type Topic } from "../content";
 import { ArrowRightIcon, HalftoneEdge, Pill } from "./ui";
 
@@ -12,20 +13,21 @@ export const plainTitle = (topic: Topic) => topic.title.join(" ").replace(/\u00A
 export function TopicRows({ items, detailed = false }: { items: Topic[]; detailed?: boolean }) {
   return (
     <ol>
-      {items.map((topic) => (
+      {items.map((topic, index) => (
         <li
           key={topic.slug}
           id={detailed ? topic.slug : undefined}
-          className="grid gap-x-10 gap-y-5 border-t-4 border-red py-8 lg:grid-cols-12 lg:py-11"
-          data-reveal
+          className="topic-row group relative grid gap-x-10 gap-y-5 border-t-4 border-red py-8 lg:grid-cols-12 lg:py-11"
+          data-reveal="up"
+          style={{ "--reveal-delay": `${Math.min(index * 70, 240)}ms` } as CSSProperties}
         >
           <span aria-hidden="true" className="topic-no display lg:col-span-2">
             {topic.no}
           </span>
 
           <div className={detailed ? "@container lg:col-span-5" : "@container lg:col-span-6"}>
-            {topic.badge && <p className="label mb-3 text-[0.95rem] text-red">{topic.badge}</p>}
-            <h3 className="display text-[min(11.6cqw,4.25rem)] text-red">
+            {topic.badge && <p className="chip chip--dashed mb-3 text-[0.82rem]">{topic.badge}</p>}
+            <h3 className="topic-title display text-[min(11.6cqw,4.25rem)] text-red">
               <span className="block">{topic.title[0]} </span>
               <em className="block text-red-hot">{topic.title[1]}</em>
             </h3>
@@ -38,7 +40,7 @@ export function TopicRows({ items, detailed = false }: { items: Topic[]; detaile
             )}
             {detailed && topic.demands.length > 0 && (
               <>
-                <p className="label mt-6 text-[0.95rem] text-red">Was wir fordern</p>
+                <p className="label mt-6 text-[0.92rem] text-red">Was wir fordern</p>
                 <ul className="ticks copy mt-3 font-bold">
                   {topic.demands.map((demand) => (
                     <li key={demand}>{demand}</li>
@@ -49,10 +51,10 @@ export function TopicRows({ items, detailed = false }: { items: Topic[]; detaile
             {topic.link && (
               <Link
                 href={topic.link.href}
-                className="label nav-link mt-5 inline-flex items-center gap-2 text-[1.167rem] text-red"
+                className="label nav-link mt-5 inline-flex items-center gap-2 text-[1.12rem] text-red"
               >
                 {topic.link.label}
-                <ArrowRightIcon />
+                <ArrowRightIcon className="transition-transform duration-200 group-hover:translate-x-1.5" />
               </Link>
             )}
           </div>
@@ -70,7 +72,7 @@ export function Topics() {
 
       <div className="page pb-14 pt-8 lg:pb-20 lg:pt-12">
         <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12">
-          <div className="cluster lg:col-span-7" data-reveal>
+          <div className="cluster lg:col-span-7" data-reveal="left">
             <h2 className="topics-head display text-red">
               <span className="th-1">Unsere </span>
               <em className="th-2">Punkte</em>
@@ -84,11 +86,11 @@ export function Topics() {
 
         <div
           className="grid items-center gap-x-10 gap-y-6 border-t-4 border-red pt-8 lg:grid-cols-12 lg:pt-10"
-          data-reveal
+          data-reveal="up"
         >
           <div className="lg:col-span-8">
-            <p className="label text-[1.167rem] text-red">Gehört für uns dazu</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <p className="label text-[1.12rem] text-red">Gehört für uns dazu</p>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
               {furtherTopics.map((topic) => (
                 <li key={topic.slug}>
                   <Link href={`/themen#${topic.slug}`} className="chip">

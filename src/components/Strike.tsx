@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { events, meeting, showPlannedEvents, strike } from "../content";
-import { Burst, Ikarus, Pill } from "./ui";
+import { Burst, CalendarIcon, Ikarus, MapPinIcon, Pill } from "./ui";
 
 /**
  * Streikplakat im Look der offiziellen Kampagne: Megafon, „Schul Streik“ und Kampagnen-Slogan.
@@ -15,8 +15,8 @@ export function Poster() {
         aria-label="Plakat der Kampagne: Schulstreik gegen Wehrpflicht. Fight for our future, not their wars. Wir sind dabei."
       >
         <div aria-hidden="true">
-          <div className="blob poster-blob" />
-          <Burst className="poster-burst" />
+          <div className="blob blob-drift-a poster-blob" />
+          <Burst className="poster-burst burst-spin" />
           <p className="poster-title display">
             Schul
             <br />
@@ -63,13 +63,13 @@ const SUPPORT: { title: string; text: string }[] = [
 
 /**
  * Schulstreik-Sektion: Wir unterstützen den Streik des Bündnisses.
- * `children` hängt weitere Blöcke auf Rot an (auf der Startseite: unsere Termine).
+ * `children` hängt weitere Blöcke auf farbiger Fläche an (auf der Startseite: unsere Termine).
  */
 export function Strike({ children }: { children?: ReactNode }) {
   return (
     <section id="streik" className="on-red relative overflow-hidden">
       <div className="page pb-20 pt-12 lg:pb-28 lg:pt-14">
-        <div className="cluster" data-reveal>
+        <div className="cluster" data-reveal="left">
           <h2 className="page-head display">
             <span className="sh-1">Wir unterstützen den </span>
             <em className="sh-2">Schulstreik</em>
@@ -77,11 +77,11 @@ export function Strike({ children }: { children?: ReactNode }) {
         </div>
 
         <div className="mt-12 grid items-center gap-y-12 lg:mt-16 lg:grid-cols-12 lg:gap-x-14">
-          <div className="lg:col-span-5" data-reveal>
+          <div className="lg:col-span-5" data-reveal="scale">
             <Poster />
           </div>
 
-          <div className="@container lg:col-span-7" data-reveal style={{ "--reveal-delay": "120ms" } as CSSProperties}>
+          <div className="@container lg:col-span-7" data-reveal="right" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
             <p className="chip chip--solid">Wir sind dabei · Komm mit</p>
             <h3 className="display mt-5 text-[min(9.3cqw,3.75rem)]">
               <span className="block">Gegen Wehrpflicht. </span>
@@ -92,17 +92,17 @@ export function Strike({ children }: { children?: ReactNode }) {
               dahinter und gehen gemeinsam zu den Demos in Köln.
             </p>
 
-            <dl className="mt-8 grid gap-x-8 gap-y-5 border-t-[3px] border-cream pt-7 sm:grid-cols-[auto_1fr]">
+            <dl className="mt-8 grid gap-x-8 gap-y-5 border-t-[3px] border-cream/85 pt-7 sm:grid-cols-[auto_1fr]">
               {SUPPORT.map((item) => (
                 <div key={item.title} className="contents">
-                  <dt className="label text-[1.167rem] sm:pt-[0.3em]">{item.title}</dt>
+                  <dt className="label text-[1.12rem] sm:pt-[0.3em]">{item.title}</dt>
                   <dd className="copy-xl">{item.text}</dd>
                 </div>
               ))}
             </dl>
 
-            <div className="mt-8 max-w-[38rem] rounded-[1.5rem] bg-cream p-5 text-ink sm:p-6">
-              <p className="label text-[0.95rem] text-ink">Unterstützung &amp; Gut zu wissen</p>
+            <div className="card-paper mt-8 max-w-[38rem] rounded-[1.5rem] p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
+              <p className="label text-[0.95rem] text-red">Unterstützung &amp; Gut zu wissen</p>
               <p className="copy mt-2.5">
                 Der Streik ist keine Veranstaltung des FWG. Wer während der Unterrichtszeit mitgeht, bekommt in der
                 Regel Fehlzeiten und sollte das vorher mit den Eltern absprechen.
@@ -131,30 +131,44 @@ export function Strike({ children }: { children?: ReactNode }) {
 }
 
 /**
- * Termine auf roter Fläche: unser fester Wochentermin.
+ * Termine auf farbiger Fläche: unser fester Wochentermin.
  * Die selbst geplanten Formate erscheinen nur, wenn `showPlannedEvents` in content.ts auf true steht.
  */
 export function DatesBlock({ flush = false }: { flush?: boolean }) {
   return (
     <div id="termine" className={flush ? undefined : "mt-20 lg:mt-28"}>
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3" data-reveal>
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3" data-reveal="left">
         <h2 className="display text-[clamp(2.6rem,6vw,5rem)]">
           Unser <em>Termin</em>
         </h2>
         <p className="copy-xl">Offen für alle.</p>
       </div>
 
-      {/* Unser fester Wochentermin: nur Schrift und Farben */}
-      <div className="mt-8 rounded-[1.75rem] bg-cream p-6 text-ink sm:p-8" data-reveal>
+      {/* Unser fester Wochentermin: nur Schrift, dezente Icons und Puls-Punkt */}
+      <div
+        className="card-paper group mt-8 rounded-[1.75rem] p-6 transition-all duration-300 hover:-translate-y-1 sm:p-9"
+        data-reveal="pop"
+      >
         <div className="grid items-center gap-x-10 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="display text-[clamp(2rem,4.4vw,3.5rem)] text-red">{meeting.rhythm}</p>
-            <p className="copy-xl mt-3 text-ink">
-              {meeting.lesson} · {meeting.time}
-              <span className="block">{meeting.place}</span>
-            </p>
+            <div className="flex items-center gap-3.5">
+              <span aria-hidden="true" className="pulse-dot shrink-0" />
+              <p className="display text-[clamp(2rem,4.4vw,3.5rem)] text-red">{meeting.rhythm}</p>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-[1.15rem] font-bold text-ink sm:text-[1.3rem]">
+              <span className="inline-flex items-center gap-2">
+                <CalendarIcon className="icon-tilt text-red" />
+                <span>
+                  {meeting.lesson} · {meeting.time}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <MapPinIcon className="icon-bounce text-red" />
+                <span>{meeting.place}</span>
+              </span>
+            </div>
           </div>
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 lg:border-l-[3px] lg:border-red/20 lg:pl-10">
             <p className="copy-xl">
               Dort planen wir Aktionen und reden über unsere Themen. Komm einfach vorbei.
             </p>
@@ -165,22 +179,22 @@ export function DatesBlock({ flush = false }: { flush?: boolean }) {
       {/* Selbst geplante Formate – vorerst versteckt (siehe showPlannedEvents) */}
       {showPlannedEvents && (
         <div className="mt-20 lg:mt-24">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3" data-reveal>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3" data-reveal="left">
             <h3 className="display text-[clamp(2.1rem,4.4vw,3.6rem)]">
               Außerdem <em>geplant</em>
             </h3>
             <p className="copy-xl">Das machen wir – nicht nur reden.</p>
           </div>
 
-          <ul className="mt-8 grid gap-5 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-6 lg:grid-cols-3">
             {events.map((event, index) => (
               <li
                 key={event.title}
-                className="flex flex-col rounded-[1.75rem] bg-cream p-6 text-ink lg:p-7"
-                data-reveal
+                className="card-paper flex flex-col rounded-[1.75rem] p-6 transition-transform duration-300 hover:-translate-y-1.5 lg:p-7"
+                data-reveal="pop"
                 style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
               >
-                <p className="label text-[0.875rem]">Was wir machen</p>
+                <p className="label text-[0.875rem] text-red">Was wir machen</p>
                 <div className="@container mt-4">
                   <h4 className="display text-[min(9.3cqw,3rem)] text-red">{event.title}</h4>
                 </div>
