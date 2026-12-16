@@ -117,13 +117,15 @@ async function themen() {
   ctx.fillText("THEMEN", 84, 210);
 
   const rows = [
-    ["Stoppt die Wehrpflicht", 1],
-    ["Bundeswehr raus aus Schulen", 2],
-    ["Bildung statt Militarisierung", 3],
+    ["01", "Stoppt die Wehrpflicht"],
+    ["02", "Bundeswehr raus aus Schulen"],
+    ["03", "Bildung statt Militarisierung"],
   ];
   let y = 330;
-  for (const [text, dots] of rows) {
-    dotRow(ctx, 100, y - 12, dots, 11, 30, "#1d52c8");
+  for (const [no, text] of rows) {
+    ctx.font = "900 46px OpenSauceBlack";
+    ctx.fillStyle = "#1d52c8";
+    ctx.fillText(no, 92, y);
     ctx.font = "700 42px OpenSauceBold";
     ctx.fillStyle = "#0c1d45";
     ctx.fillText(text, 250, y);

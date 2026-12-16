@@ -40,6 +40,26 @@
   src: url("/fonts/open-sauce-sans-latin-900-italic.woff") format("woff");
 }
 
+/* --------------------------------------------------------------------------
+   Doto (SIL Open Font License 1.1) – Punktmatrix-Schrift aus vielen kleinen
+   Punkten. Wird nur für das Wort „Punkte“ in der Überschrift „Unsere Punkte“
+   verwendet.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Doto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/doto-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Doto";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/doto-latin-900-normal.woff2") format("woff2");
+}
+
 @theme {
   --color-cream: #f1ece2;
   --color-paper-light: #faf7f2;
@@ -694,6 +714,11 @@
   .th-2 {
     margin-top: 0.04em;
     font-size: 21.8cqw;
+    /* „Punkte“ in der Punktmatrix-Schrift – aus vielen kleinen Punkten */
+    font-family: "Doto", "Open Sauce Sans", sans-serif;
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: 0.012em;
   }
   .dh-1 {
     margin-left: 0.8cqw;
@@ -723,38 +748,6 @@
   .topic-row:hover .topic-no {
     color: rgb(var(--blob-tint) / 0.14);
   }
-  /* Punkte-Detail auf der Startseite: die Nummer als so viele Punkte */
-  .topic-dots {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding-top: 0.55rem;
-  }
-  .topic-dots > span {
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    background: var(--color-brand);
-    box-shadow: 0 0.22rem 0.55rem -0.25rem rgb(var(--shadow-rgb) / 0.5);
-    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .topic-row:hover .topic-dots > span,
-  .topic-row:active .topic-dots > span {
-    transform: translateY(-4px) scale(1.18);
-  }
-  .topic-row:hover .topic-dots > span:nth-child(2),
-  .topic-row:active .topic-dots > span:nth-child(2) {
-    transition-delay: 55ms;
-  }
-  .topic-row:hover .topic-dots > span:nth-child(3),
-  .topic-row:active .topic-dots > span:nth-child(3) {
-    transition-delay: 110ms;
-  }
-  .topic-row:hover .topic-dots > span:nth-child(n + 4),
-  .topic-row:active .topic-dots > span:nth-child(n + 4) {
-    transition-delay: 165ms;
-  }
-
   /* ---------- Streikplakat („offizielle Vorlage“, mit Megafon) ---------- */
   .poster {
     container-type: inline-size;
@@ -1912,7 +1905,6 @@
   .pill,
   .chip,
   .topic-no,
-  .topic-dots > span,
   .progress > span {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;

@@ -21,18 +21,9 @@ export function TopicRows({ items, detailed = false }: { items: Topic[]; detaile
           data-reveal="up"
           style={{ "--reveal-delay": `${Math.min(index * 70, 240)}ms` } as CSSProperties}
         >
-          {detailed ? (
-            <span aria-hidden="true" className="topic-no display lg:col-span-2">
-              {topic.no}
-            </span>
-          ) : (
-            /* Startseite: die Nummer als kleines Punkt-Detail – 01 wird zu einem Punkt */
-            <span aria-hidden="true" className="topic-dots lg:col-span-2">
-              {Array.from({ length: Number(topic.no) || index + 1 }, (_, dotIndex) => (
-                <span key={dotIndex} />
-              ))}
-            </span>
-          )}
+          <span aria-hidden="true" className="topic-no display lg:col-span-2">
+            {topic.no}
+          </span>
 
           <div className={detailed ? "@container lg:col-span-5" : "@container lg:col-span-6"}>
             {topic.badge && <p className="chip chip--dashed mb-3 text-[0.82rem]">{topic.badge}</p>}
