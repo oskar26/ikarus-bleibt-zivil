@@ -48,7 +48,7 @@ export function Nav() {
         <nav
           aria-label="Hauptnavigation"
           data-scrolled={scrolled ? "true" : undefined}
-          className="on-red nav-bar pointer-events-auto rounded-b-[1.25rem] px-4 sm:px-6"
+          className="on-brand nav-bar pointer-events-auto rounded-b-[1.25rem] px-4 sm:px-6"
         >
           <div className="nav-inner flex min-h-[4rem] items-center justify-between gap-6">
             <Link

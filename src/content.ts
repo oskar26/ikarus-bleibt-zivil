@@ -443,7 +443,7 @@ export type Petition = {
   /** "open" = Unterschreiben möglich, "closed" = nur noch Stand anzeigen */
   status: "open" | "closed";
   /** Farbwelt der eigenen Petitionsseite */
-  theme: "red" | "green";
+  theme: "blue" | "green";
   kicker: string;
   /** Titel in zwei Zeilen */
   title: [string, string];

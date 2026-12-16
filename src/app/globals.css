@@ -43,11 +43,13 @@
 @theme {
   --color-cream: #f1ece2;
   --color-paper-light: #faf7f2;
-  /* Hauptfarbe: elektrisches Kobaltblau (Token-Name bleibt für Kompatibilität mit .theme-green & content.ts) */
-  --color-red: #1349c7;
-  /* helleres Blau für kursive Display-Akzente – erreicht 4,76:1 Kontrast auf Creme */
-  --color-red-hot: #235ce6;
-  --color-accent-deep: #0e38a0;
+  /* Hauptfarbe: kräftiges Königsblau – auf Tintenstrahldruckern druckbar
+     (cyanlastig, kein Ausreißen ins Violette), auf dem Bildschirm elektrisch */
+  --color-brand: #1d52c8;
+  /* helleres Blau für kursive Display-Akzente – ~4,5:1 Kontrast auf Creme */
+  --color-brand-hot: #2e62e0;
+  /* Tiefton für Hover & Schatten – etwas angehoben, damit Tintenstrahler nicht durchschlagen */
+  --color-brand-deep: #173f9e;
   --color-ink: #0c1d45;
   --font-sans: "Open Sauce Sans", "Open Sauce One", "Open Sauce", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -72,12 +74,12 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-red);
+    background: var(--color-brand);
     color: var(--color-cream);
   }
-  .on-red ::selection {
+  .on-brand ::selection {
     background: var(--color-cream);
-    color: var(--color-red);
+    color: var(--color-brand);
   }
   :focus-visible {
     outline: 3px solid var(--focus, var(--color-ink));
@@ -110,8 +112,8 @@
     color: var(--color-ink);
     --focus: var(--color-ink);
   }
-  .on-red {
-    background-color: var(--color-red);
+  .on-brand {
+    background-color: var(--color-brand);
     color: var(--color-cream);
     --focus: var(--color-cream);
   }
@@ -124,7 +126,7 @@
       0 1.2rem 2.4rem -1.2rem rgb(var(--shadow-deep-rgb) / 0.34),
       0 0.25rem 0.65rem -0.25rem rgb(var(--shadow-rgb) / 0.16);
   }
-  .on-red .card-paper {
+  .on-brand .card-paper {
     box-shadow:
       0 1px 0 rgb(255 255 255 / 0.9) inset,
       0 1.6rem 3rem -1.2rem rgb(var(--shadow-deep-rgb) / 0.52),
@@ -203,7 +205,7 @@
     border: 2px solid transparent;
     border-radius: 999px;
     padding: 0.72em 1.3em 0.68em;
-    background-color: var(--color-red);
+    background-color: var(--color-brand);
     color: var(--color-cream);
     font-weight: 700;
     text-transform: uppercase;
@@ -223,7 +225,7 @@
       box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .pill:hover {
-    background-color: var(--color-accent-deep);
+    background-color: var(--color-brand-deep);
     transform: translateY(-0.14em) rotate(-0.6deg);
     box-shadow:
       0 0.42em 0 -0.05em rgb(var(--shadow-deep-rgb) / 0.24),
@@ -238,14 +240,14 @@
   }
   .pill--cream {
     background-color: var(--color-paper-light);
-    color: var(--color-red);
+    color: var(--color-brand);
     box-shadow:
       0 0.3em 0 -0.04em rgb(var(--shadow-deep-rgb) / 0.26),
       0 0.7em 1.35em -0.35em rgb(var(--shadow-deep-rgb) / 0.48);
   }
   .pill--cream:hover {
-    background-color: var(--color-paper-light);
-    color: var(--color-accent-deep);
+    background-color: #ffffff;
+    color: var(--color-brand-deep);
     box-shadow:
       0 0.42em 0 -0.05em rgb(var(--shadow-deep-rgb) / 0.28),
       0 1em 1.65em -0.35em rgb(var(--shadow-deep-rgb) / 0.52);
@@ -254,7 +256,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.42em;
-    border: 2px solid var(--color-red);
+    border: 2px solid var(--color-brand);
     border-radius: 999px;
     background: rgb(var(--blob-tint) / 0.04);
     padding: 0.46em 0.9em 0.42em;
@@ -278,8 +280,8 @@
     box-shadow: 0 0.28rem 0.7rem -0.35rem rgb(var(--shadow-deep-rgb) / 0.38);
   }
   .chip--active {
-    border-color: var(--color-red);
-    background: var(--color-red);
+    border-color: var(--color-brand);
+    background: var(--color-brand);
     color: var(--color-cream);
     box-shadow: 0 0.45rem 0.95rem -0.45rem rgb(var(--shadow-rgb) / 0.65);
   }
@@ -297,7 +299,7 @@
   }
   a.chip:hover,
   button.chip:hover:not(.chip--active):not(.chip--solid) {
-    background: var(--color-red);
+    background: var(--color-brand);
     color: var(--color-cream);
     transform: translateY(-1px);
     box-shadow: 0 0.4rem 0.85rem -0.45rem rgb(var(--shadow-rgb) / 0.55);
@@ -328,25 +330,25 @@
     transform: scale(0.97);
   }
   .copy-btn--on-cream {
-    border: 2px solid var(--color-red);
+    border: 2px solid var(--color-brand);
     background: transparent;
-    color: var(--color-red);
+    color: var(--color-brand);
   }
   .copy-btn--on-cream:hover,
   .copy-btn--on-cream[data-copied="true"] {
-    background: var(--color-red);
+    background: var(--color-brand);
     color: var(--color-cream);
   }
-  .copy-btn--on-red {
+  .copy-btn--on-brand {
     border: 2px solid rgb(var(--cream-rgb) / 0.65);
     background: rgb(var(--cream-rgb) / 0.12);
     color: var(--color-cream);
   }
-  .copy-btn--on-red:hover,
-  .copy-btn--on-red[data-copied="true"] {
+  .copy-btn--on-brand:hover,
+  .copy-btn--on-brand[data-copied="true"] {
     border-color: var(--color-paper-light);
     background: var(--color-paper-light);
-    color: var(--color-red);
+    color: var(--color-brand);
   }
 
   /* ---------- Bildmotiv (Ikarus mit Megafon) – gehört zum Streik ---------- */
@@ -359,7 +361,7 @@
     background-repeat: no-repeat;
     background-position: center bottom;
   }
-  .on-red .ikarus,
+  .on-brand .ikarus,
   .teaser-fig {
     filter:
       drop-shadow(0 0 1px rgb(var(--cream-rgb) / 0.55))
@@ -405,7 +407,7 @@
     position: relative;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--color-red);
+    background: var(--color-brand);
     color: var(--color-cream);
     box-shadow: 0 0.7rem 1.4rem -0.6rem rgb(var(--shadow-rgb) / 0.6);
     container-type: inline-size;
@@ -448,7 +450,7 @@
     position: relative;
   }
   .hero-wordmark {
-    color: var(--color-red);
+    color: var(--color-brand);
     font-size: 28.4cqw;
   }
   .hero-stamp {
@@ -469,7 +471,7 @@
   }
   .hero-slogan {
     margin-top: 6.5cqw;
-    color: var(--color-red-hot);
+    color: var(--color-brand-hot);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.048em;
@@ -511,7 +513,7 @@
     flex: none;
     align-items: center;
     gap: 0.35rem;
-    color: var(--color-red);
+    color: var(--color-brand);
   }
 
   .teaser {
@@ -532,7 +534,7 @@
     aspect-ratio: 100 / 92;
     overflow: hidden;
     border-radius: 6cqw;
-    background: var(--color-red);
+    background: var(--color-brand);
     color: var(--color-cream);
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.14),
@@ -713,13 +715,44 @@
     color: transparent;
     font-size: clamp(3.5rem, 8vw, 7rem);
     letter-spacing: -0.05em;
-    -webkit-text-stroke: 2.5px var(--color-red);
+    -webkit-text-stroke: 2.5px var(--color-brand);
     transition:
       color 0.22s ease,
       transform 0.22s ease;
   }
   .topic-row:hover .topic-no {
     color: rgb(var(--blob-tint) / 0.14);
+  }
+  /* Punkte-Detail auf der Startseite: die Nummer als so viele Punkte */
+  .topic-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-top: 0.55rem;
+  }
+  .topic-dots > span {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--color-brand);
+    box-shadow: 0 0.22rem 0.55rem -0.25rem rgb(var(--shadow-rgb) / 0.5);
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .topic-row:hover .topic-dots > span,
+  .topic-row:active .topic-dots > span {
+    transform: translateY(-4px) scale(1.18);
+  }
+  .topic-row:hover .topic-dots > span:nth-child(2),
+  .topic-row:active .topic-dots > span:nth-child(2) {
+    transition-delay: 55ms;
+  }
+  .topic-row:hover .topic-dots > span:nth-child(3),
+  .topic-row:active .topic-dots > span:nth-child(3) {
+    transition-delay: 110ms;
+  }
+  .topic-row:hover .topic-dots > span:nth-child(n + 4),
+  .topic-row:active .topic-dots > span:nth-child(n + 4) {
+    transition-delay: 165ms;
   }
 
   /* ---------- Streikplakat („offizielle Vorlage“, mit Megafon) ---------- */
@@ -735,7 +768,7 @@
     overflow: hidden;
     border-radius: 3.6cqw;
     background: var(--color-paper-light);
-    color: var(--color-red);
+    color: var(--color-brand);
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.7),
       0 5cqw 9cqw -4cqw rgb(var(--shadow-deep-rgb) / 0.65),
@@ -765,7 +798,7 @@
     top: 2cqw;
     width: 21cqw;
     rotate: 14deg;
-    color: var(--color-red-hot);
+    color: var(--color-brand-hot);
   }
   .poster-title {
     position: absolute;
@@ -790,7 +823,7 @@
     position: absolute;
     left: 46.5cqw;
     top: 50.5cqw;
-    color: var(--color-red-hot);
+    color: var(--color-brand-hot);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.05em;
@@ -923,7 +956,7 @@
     gap: 0.4em;
     border-radius: 999px;
     background: var(--color-paper-light);
-    color: var(--color-red);
+    color: var(--color-brand);
     padding: 0.52em 1em 0.48em;
     font-size: 0.98rem;
     font-weight: 700;
@@ -938,17 +971,17 @@
       color 0.16s ease;
   }
   .nav-cta:hover {
-    background: var(--color-paper-light);
-    color: var(--color-accent-deep);
+    background: #ffffff;
+    color: var(--color-brand-deep);
     transform: translateY(-1px);
   }
 
   /* ---------- Grünes Thema (Seite „Bundeswehrfreie Schulen“) ----------
      Gleiche Elemente, gleiche Schrift – nur Blau wird Dunkelgrün. */
   .theme-green {
-    --color-red: #2f4b2c;
-    --color-red-hot: #3d6a33;
-    --color-accent-deep: #223820;
+    --color-brand: #2f4b2c;
+    --color-brand-hot: #3d6a33;
+    --color-brand-deep: #223820;
     --color-ink: #1a2917;
     --shadow-rgb: 20 34 18;
     --shadow-deep-rgb: 9 18 9;
@@ -1026,7 +1059,7 @@
     line-height: 0.86;
   }
 
-  /* ---------- Eigenständiger Schulstreik-Titel (Plakat-Typografie der Kampagne) ---------- */
+  /* ---------- Eigenständiger Schulstreik-Titel (Plakat-Typografie) ---------- */
   .strike-page-title > * {
     display: block;
     white-space: nowrap;
@@ -1034,14 +1067,15 @@
   .strike-page-title > span:first-child {
     font-size: 24cqw;
   }
-  .strike-page-title > span:nth-child(2) {
+  .strike-page-title > em {
     margin-top: 0.08em;
     margin-left: 5cqw;
+    color: var(--color-brand-hot);
     font-size: 23cqw;
   }
   .strike-page-title-small {
     margin-top: 0.35em;
-    font-size: min(11.5cqw, 9.5rem);
+    font-size: 7.9cqw;
   }
 
   /* ---------- Schild-Karte (Unterseiten-Hero) ---------- */
@@ -1057,7 +1091,7 @@
     transform: translateY(-5px) rotate(-1deg);
   }
   .teaser-card--camo {
-    background: var(--color-red) url("/img/camo.png") center / 26rem auto;
+    background: var(--color-brand) url("/img/camo.png") center / 26rem auto;
   }
   .signpost-zero {
     position: absolute;
@@ -1106,7 +1140,7 @@
     position: absolute;
     left: 0;
     font-weight: 900;
-    color: var(--color-red);
+    color: var(--color-brand);
   }
   .ally-logo {
     display: block;
@@ -1139,7 +1173,7 @@
   .input {
     display: block;
     width: 100%;
-    border: 2.5px solid var(--color-red);
+    border: 2.5px solid var(--color-brand);
     border-radius: 0.95rem;
     background: #ffffff;
     color: var(--color-ink);
@@ -1167,7 +1201,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2917' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
   .input:focus-visible {
-    outline: 2px solid var(--color-red);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
     box-shadow: 0 0 0 5px rgb(var(--blob-tint) / 0.15);
   }
@@ -1183,12 +1217,12 @@
   }
   .field-error {
     margin-top: 0.5rem;
-    border-left: 4px solid var(--color-red);
+    border-left: 4px solid var(--color-brand);
     padding-left: 0.65rem;
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.3;
-    color: var(--color-red);
+    color: var(--color-brand);
   }
   .options {
     margin: 0;
@@ -1216,13 +1250,13 @@
       transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .check:hover {
-    border-color: var(--color-red);
+    border-color: var(--color-brand);
     background: rgb(var(--blob-tint) / 0.09);
     transform: translateY(-1px);
   }
   .check:has(input:checked) {
     border-style: solid;
-    border-color: var(--color-red);
+    border-color: var(--color-brand);
     background: rgb(var(--blob-tint) / 0.1);
   }
   .check:has(input:focus-visible) {
@@ -1233,12 +1267,12 @@
     width: 1.35rem;
     height: 1.35rem;
     margin-top: 0.14rem;
-    accent-color: var(--color-red);
+    accent-color: var(--color-brand);
     cursor: pointer;
   }
   .form-alert {
     margin-top: 1.25rem;
-    border: 2.5px dashed var(--color-red);
+    border: 2.5px dashed var(--color-brand);
     border-radius: 1rem;
     padding: 0.85rem 1rem;
     font-size: 1.05rem;
@@ -1261,7 +1295,7 @@
     width: 3.6rem;
     height: 3.6rem;
     border-radius: 50%;
-    background: var(--color-red);
+    background: var(--color-brand);
     color: var(--color-cream);
     box-shadow: 0 0.55rem 1.15rem -0.5rem rgb(var(--shadow-deep-rgb) / 0.6);
     animation: check-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -1302,7 +1336,7 @@
     width: 100%;
     transform: scaleX(0);
     transform-origin: left center;
-    background: var(--color-red);
+    background: var(--color-brand);
     box-shadow: 0 0 10px rgb(var(--blob-tint) / 0.55);
   }
 
@@ -1311,9 +1345,9 @@
   .theme-orange {
     --color-cream: #ede5d6;
     --color-paper-light: #f9f4eb;
-    --color-red: #db4a2b;
-    --color-red-hot: #df4d2e;
-    --color-accent-deep: #b8371c;
+    --color-brand: #db4a2b;
+    --color-brand-hot: #df4d2e;
+    --color-brand-deep: #b8371c;
     --color-ink: #6a1e0f;
     --shadow-rgb: 106 30 15;
     --shadow-deep-rgb: 60 12 4;
@@ -1332,14 +1366,14 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a1e0f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
 
-  /* ---------- Offizielle Schulstreik-Logokarte (Aufkleber-Look) ---------- */
+  /* ---------- Offizielle Schulstreik-Logokarte ---------- */
   .official-logo-card {
     background: var(--color-paper-light);
     border: 2px solid rgb(var(--shadow-rgb) / 0.14);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.85),
-      0 1.6rem 3.2rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.42),
-      0 0.4rem 0.9rem -0.3rem rgb(var(--shadow-rgb) / 0.16);
+      0 2.2rem 4.2rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.5),
+      0 0.45rem 1.1rem -0.25rem rgb(var(--shadow-rgb) / 0.2);
     rotate: -2.2deg;
     overflow: hidden;
     transition:
@@ -1347,11 +1381,18 @@
       box-shadow 0.3s ease;
   }
   .official-logo-card:hover {
-    transform: translateY(-4px) rotate(0.4deg) scale(1.008);
+    transform: translateY(-8px) rotate(0.6deg) scale(1.015);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.9),
-      0 2rem 3.6rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.5),
-      0 0.5rem 1.1rem -0.3rem rgb(var(--shadow-rgb) / 0.2);
+      0 2.8rem 4.8rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.6),
+      0 0.6rem 1.4rem -0.25rem rgb(var(--shadow-rgb) / 0.26);
+  }
+  .official-logo-blob {
+    left: -18%;
+    top: -18%;
+    width: 15rem;
+    height: 12rem;
+    opacity: 0.72;
   }
   .official-logo-burst {
     position: absolute;
@@ -1415,12 +1456,9 @@
     content: "";
     position: absolute;
     inset: -20% auto -20% -60%;
-    width: 48%;
-    /* Dezenter Wisch im Raster-Look – nur ein leiser Schimmer beim Hover */
-    background-image: radial-gradient(circle, rgb(255 255 255 / 0.14) 0 1.5px, transparent 1.9px);
-    background-size: 9px 9px;
-    -webkit-mask-image: linear-gradient(105deg, transparent 18%, #000 50%, transparent 82%);
-    mask-image: linear-gradient(105deg, transparent 18%, #000 50%, transparent 82%);
+    width: 42%;
+    /* Comic-Glanz: eine flache, harte Fläche – kein Verlauf, kein Punktmuster */
+    background: rgb(255 255 255 / 0.45);
     transform: skewX(-18deg) translateX(0);
     pointer-events: none;
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1429,7 +1467,7 @@
     transform: skewX(-18deg) translateX(460%);
   }
   .pill:hover {
-    transform: translateY(-0.12em) rotate(-0.5deg) scale(1.01);
+    transform: translateY(-0.16em) rotate(-0.7deg) scale(1.02);
   }
   .pill:active {
     transform: translateY(0.05em) scale(0.97);
@@ -1441,8 +1479,7 @@
     transform: translate(0.12em, -0.06em);
   }
   .pill--cream::after {
-    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.12) 0 1.5px, transparent 1.9px);
-    background-size: 9px 9px;
+    background: rgb(var(--blob-tint) / 0.22);
   }
 
   /* Chips mit kleinem Feder-Pop */
@@ -1475,7 +1512,7 @@
     right: 0;
     top: -4px;
     height: 4px;
-    background: var(--color-red-hot);
+    background: var(--color-brand-hot);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1534,14 +1571,14 @@
     width: 0.9rem;
     height: 0.9rem;
     border-radius: 50%;
-    background: var(--color-red);
+    background: var(--color-brand);
   }
   .pulse-dot::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 2.5px solid var(--color-red);
+    border: 2.5px solid var(--color-brand);
     animation: dot-pulse 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
   }
 
@@ -1855,4 +1892,152 @@
     opacity: 0;
     transform: scale(1.7);
   }
+}
+
+/* ==========================================================================
+   Druck: für Tintenstrahldrucker optimiert – Farben bleiben erhalten,
+   Interaktives, Bewegung und Schmuck fliegen raus.
+   ========================================================================== */
+@media print {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    background: #fff;
+    letter-spacing: -0.015em;
+  }
+  .on-cream,
+  .on-red,
+  .card-paper,
+  .pill,
+  .chip,
+  .topic-no,
+  .topic-dots > span,
+  .progress > span {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .js-reveal [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .scroll-progress-track,
+  .nav-bar,
+  .mobile-menu-panel,
+  .hero-halo,
+  .blob,
+  .pill::after,
+  .burst-spin,
+  .arrow,
+  button.pill,
+  .copy-btn {
+    display: none !important;
+  }
+  .page {
+    max-width: none;
+    padding-inline: 0;
+  }
+  section {
+    break-inside: avoid;
+  }
+  a[href^="http"]::after,
+  a[href^="mailto"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.72em;
+    font-weight: 500;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    color: var(--color-ink);
+  }
+}
+
+/* ==========================================================================
+   Seitenübergänge (React <ViewTransition>) – sanftes Ein- und Ausblenden
+   ========================================================================== */
+::view-transition-old(.page-out) {
+  animation: 160ms ease-in both page-out;
+}
+::view-transition-new(.page-in) {
+  animation: 320ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(5px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Tap-Feedback (Touch): dieselben Mikro-Animationen wie beim Hover,
+   damit die Seite auch am Handy lebendig wirkt.
+   ========================================================================== */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+.group:active .icon-tilt {
+  animation: icon-wiggle 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.group:active .icon-bounce {
+  animation: icon-hop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.group:active .icon-ping {
+  animation: icon-pulse 0.65s ease-out;
+}
+.nav-cta:active {
+  transform: translateY(1px) scale(0.97);
+}
+.nav-link:active {
+  background-size: 100% 0.16em;
+}
+.mobile-menu-panel a:active {
+  transform: translateX(4px);
+}
+.topic-row:active .topic-title {
+  transform: translateX(0.35rem);
+}
+.topic-row:active .topic-no {
+  color: rgb(var(--blob-tint) / 0.16);
+  transform: translateY(-2px) rotate(-2.5deg);
+}
+.ally-card:active {
+  transform: translateY(-3px) rotate(-0.5deg) scale(0.99);
+}
+.strike-link-row:active::before {
+  transform: scaleX(1);
+}
+.official-logo-card:active {
+  transform: translateY(-3px) rotate(0deg) scale(1.005);
+}
+.check:active {
+  transform: scale(0.985);
+}
+.contact-panel:active {
+  background: rgb(var(--cream-rgb) / 0.16);
+}
+.pill:active {
+  transform: translateY(0.05em) scale(0.97);
 }

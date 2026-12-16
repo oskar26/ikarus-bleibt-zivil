@@ -33,12 +33,13 @@ function ensureSchema() {
   return schemaReady;
 }
 
-/** „Mara Schmidt“ → „Mara S.“ – so erscheinen Namen öffentlich. */
+/** „Mara Schmidt“ → „Mara S.“, „Mara van der Berg“ → „Mara van der B.“ – so erscheinen Namen öffentlich. */
 export function publicName(name: string) {
   const parts = name.trim().split(/\s+/);
   if (parts.length < 2) return parts[0] ?? "";
   const last = parts[parts.length - 1];
-  return `${parts[0]} ${last.charAt(0).toUpperCase()}.`;
+  const middle = parts.slice(1, -1).join(" ");
+  return `${parts[0]}${middle ? ` ${middle}` : ""} ${last.charAt(0).toUpperCase()}.`;
 }
 
 export type PetitionStats = {

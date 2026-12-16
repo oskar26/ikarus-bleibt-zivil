@@ -17,9 +17,9 @@
 - **`values` (sechs Grundsätze)** stehen in `content.ts`, werden aber nirgends
   gezeigt. Entweder als kompakte Sektion unterbringen (etwa auf `/themen`) oder
   streichen – die Referenz auf das Grundsatzpapier existiert ja schon.
-- **Social Preview:** Ein `og:image` (z. B. das Plakatmotiv) fehlt, ebenso
-  `metadataBase` für absolute Open-Graph-URLs. Wirkungsvoll fürs Teilen per
-  WhatsApp/Instagram.
+- ~~**Social Preview:** Ein `og:image` (z. B. das Plakatmotiv) fehlt, ebenso
+  `metadataBase` für absolute Open-Graph-URLs.~~ ✅ erledigt (16.12.2026):
+  eigene Previews pro Seite via `scripts/generate-og.mjs`, `metadataBase` gesetzt.
 - **Inhaltsdatei teilen, wenn sie wächst:** Erst sinnvoll, wenn mehrere Petitionen
   und Kampagnen dazukommen (z. B. `src/content/` mit `petitions.ts`, `site.ts`).
   Bei einer Petition lohnt sich die Aufteilung (noch) nicht.
@@ -31,9 +31,9 @@
 - **Unterstützungsliste begrenzt:** Es werden maximal 60 Namen gezeigt („… und N
   weitere“). Bei großen Listen wäre eine Paginierung oder ein „Mehr laden“ schöner;
   optional nach Rolle gruppieren (Schüler*innen, Eltern, Lehrkräfte …).
-- **Mehrfache Nachnamen:** „Mara van der Berg“ wird zu „Mara B.“, weil nur das letzte
-  Wort abgekürzt wird. Wer möchte: alles zwischen Vorname und letztem Wort behalten
-  („Mara van der B.“) – kosmetisch, selten.
+- ~~**Mehrfache Nachnamen:** „Mara van der Berg“ wird zu „Mara B.“, weil nur das
+  letzte Wort abgekürzt wird.~~ ✅ erledigt (16.12.2026): „Mara van der B.“ –
+  alle Teile zwischen Vor- und Nachnamen bleiben stehen.
 - **Rate-Limit ist pro Server-Instanz:** Die Map in `actions.ts` zählt je Prozess –
   bei serverless Aufrufen (Vercel) teilt sich das nicht. Für großen Andrang eher
   über die Datenbank zählen oder ein Captcha/Turnstile ergänzen.
@@ -49,16 +49,17 @@
   Texte deutlich ändern. Ein Grid-Layout wäre robuster, kostet aber den Plakat-Look.
 - **Reveal-Stagger automatisieren:** Statt manueller `--reveal-delay`-Werte pro
   Element ein Attribut wie `data-stagger`, das Kinder automatisch staffelt.
-- **Seitenübergänge:** Mit der View-Transition-API (Next 16 experimentell) wären
-  Sprünge zwischen Seiten flüssiger – vorher im echten Handy-Browser testen.
+- ~~**Seitenübergänge:** Mit der View-Transition-API (Next 16 experimentell) wären
+  Sprünge zwischen Seiten flüssiger.~~ ✅ erledigt (16.12.2026): React
+  `<ViewTransition>` in `SiteShell`, Fade+Slide-Rezept in `globals.css`.
 - **HalftoneEdge wiederverwenden:** Die große Inline-SVG sitzt auf fast jeder Seite.
   Als gemeinsames CSS-Pattern (wie jetzt die Punktfelder der Blobs) wäre sie
   schmaler im Code – aber weniger flexibel in der Punktgröße.
-- **Farbtoken „red“ heißt Blau:** Historisch gewachsen. Irgendwann in
-  `primary`/`accent` umbenennen (rein kosmetisch, großer Diff – lieber einmal
-  komplett und zügig machen).
-- **Namen der Theme-Variablen:** Auch `--color-red` in `.theme-green`/`.theme-orange`
-  ist verwirrend. Generische Namen (`--theme-main` o. ä.) würden das entwirren.
+- ~~**Farbtoken „red“ heißt Blau:** Historisch gewachsen. Irgendwann in
+  `primary`/`accent` umbenennen.~~ ✅ erledigt (16.12.2026): `--color-brand`,
+  `--color-brand-hot`, `--color-brand-deep`, `on-brand`, Theme-Wert `"blue"`.
+- ~~**Namen der Theme-Variablen:** Auch `--color-red` in `.theme-green`/`.theme-orange`
+  ist verwirrend.~~ ✅ erledigt (16.12.2026): mit dem Token-Rename gelöst.
 
 ## Technik & Code
 

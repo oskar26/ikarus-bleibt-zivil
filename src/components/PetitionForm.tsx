@@ -42,8 +42,8 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
         <span className="success-badge" aria-hidden="true">
           <CheckIcon className="h-[0.62em] w-[0.62em]" />
         </span>
-        <h3 className="display mt-5 text-[clamp(2.6rem,5vw,3.6rem)] text-red">
-          Danke<em className="text-red-hot">!</em>
+        <h3 className="display mt-5 text-[clamp(2.6rem,5vw,3.6rem)] text-brand">
+          Danke<em className="text-brand-hot">!</em>
         </h3>
         <p className="copy mt-4 text-[1.2rem]">
           Deine Unterschrift zählt. Erzähl es weiter – jede Unterschrift macht den Antrag stärker.
@@ -63,9 +63,9 @@ function Fields({ slug, roles, email, onAgain }: Props & { onAgain: () => void }
   return (
     <form action={action} className="form-enter" aria-busy={pending}>
       <div className="@container">
-        <p className="label text-[0.92rem] text-red">Eine Minute dauert’s</p>
-        <h3 className="display mt-2 text-[min(10.6cqw,2.6rem)] text-red">
-          Jetzt <em className="text-red-hot">unterschreiben</em>
+        <p className="label text-[0.92rem] text-brand">Eine Minute dauert’s</p>
+        <h3 className="display mt-2 text-[min(10.6cqw,2.6rem)] text-brand">
+          Jetzt <em className="text-brand-hot">unterschreiben</em>
         </h3>
       </div>
 

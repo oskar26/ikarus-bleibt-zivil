@@ -16,7 +16,7 @@ export async function PetitionSection({ slug }: { slug: string }) {
   const countLabel = stats.count.toLocaleString("de-DE");
 
   return (
-    <section id="petition" className="on-red camo relative overflow-hidden">
+    <section id="petition" className="on-brand camo relative overflow-hidden">
       <div className="page pb-20 pt-12 lg:pb-24 lg:pt-14">
         <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7" data-reveal>

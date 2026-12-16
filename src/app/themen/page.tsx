@@ -5,11 +5,18 @@ import { SiteShell } from "@/components/SiteShell";
 import { TopicRows } from "@/components/Topics";
 import { HalftoneEdge, Pill } from "@/components/ui";
 import { furtherTopics, mainTopics } from "@/content";
+import { pageOg } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Themen",
   description:
     "Gegen Wehrpflicht und Militarisierung, für bundeswehrfreie Schulen. Dazu Soziales, Antirassismus, Feminismus und Demokratie.",
+  ...pageOg(
+    "Themen",
+    "Gegen Wehrpflicht und Militarisierung, für bundeswehrfreie Schulen. Dazu Soziales, Antirassismus, Feminismus und Demokratie.",
+    "themen.png",
+    "Unsere Themen – mit Punkten geordnet",
+  ),
 };
 
 export default function ThemenPage() {
@@ -31,7 +38,7 @@ export default function ThemenPage() {
       {/* Hauptpunkte: ausführlich, mit Forderungen */}
       <section className="on-cream relative overflow-hidden">
         <div className="page pb-14 lg:pb-20">
-          <h2 className="label text-[1.12rem] text-red" data-reveal="left">
+          <h2 className="label text-[1.12rem] text-brand" data-reveal="left">
             Hauptpunkte
           </h2>
           <div className="mt-5">
@@ -42,7 +49,7 @@ export default function ThemenPage() {
       </section>
 
       {/* Weitere Themen */}
-      <section className="on-red relative overflow-hidden">
+      <section className="on-brand relative overflow-hidden">
         <div className="page pb-20 pt-12 lg:pb-24 lg:pt-14">
           <div className="cluster" data-reveal="left">
             <h2 className="page-head display">
@@ -77,8 +84,8 @@ export default function ThemenPage() {
             >
               <p className="chip chip--dashed">Langzeitziel</p>
               <div className="@container mt-4">
-                <h3 className="display text-[min(9cqw,3.2rem)] text-red">
-                  Bundeswehrfreie <em className="text-red-hot">Schule</em>
+                <h3 className="display text-[min(9cqw,3.2rem)] text-brand">
+                  Bundeswehrfreie <em className="text-brand-hot">Schule</em>
                 </h3>
               </div>
               <p className="copy mt-4 text-[1.2rem]">

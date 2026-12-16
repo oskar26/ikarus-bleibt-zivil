@@ -24,7 +24,7 @@ function LegalDialog({ dialogRef, title, children }: DialogProps) {
       }}
     >
       <div className="p-6 sm:p-8">
-        <h2 id={titleId} className="display text-[2.3rem] text-red">
+        <h2 id={titleId} className="display text-[2.3rem] text-brand">
           {title}
         </h2>
         <div className="copy mt-5 space-y-3.5">{children}</div>
@@ -52,7 +52,7 @@ export function Footer() {
   const linkClass = "label nav-link inline-flex items-center gap-1.5 text-[1.06rem]";
 
   return (
-    <footer className="on-red relative overflow-hidden">
+    <footer className="on-brand relative overflow-hidden">
       <div className="page pb-12 pt-14 lg:pb-14 lg:pt-16">
         <div className="grid gap-x-12 gap-y-12 lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-6 lg:col-span-5" data-reveal="left">
@@ -83,7 +83,7 @@ export function Footer() {
                 >
                   {email.address}
                 </a>
-                <CopyEmailButton email={email.address} variant="on-red" />
+                <CopyEmailButton email={email.address} variant="on-brand" />
               </div>
             </div>
 

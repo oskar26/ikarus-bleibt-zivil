@@ -9,7 +9,7 @@ function ChannelCards() {
   return (
     <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-2">
       <div
-        className="on-red group flex flex-col rounded-[1.75rem] p-6 shadow-[0_22px_44px_-22px_rgb(var(--shadow-deep-rgb)/0.65)] ring-1 ring-cream/20 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_52px_-20px_rgb(var(--shadow-deep-rgb)/0.72)] sm:p-8"
+        className="on-brand group flex flex-col rounded-[1.75rem] p-6 shadow-[0_22px_44px_-22px_rgb(var(--shadow-deep-rgb)/0.65)] ring-1 ring-cream/20 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_52px_-20px_rgb(var(--shadow-deep-rgb)/0.72)] sm:p-8"
         data-reveal="left"
       >
         <div className="flex flex-wrap items-center gap-3">
@@ -34,17 +34,17 @@ function ChannelCards() {
 
       {/* Gut sichtbare E-Mail-Kontaktkarte */}
       <div
-        className="card-paper group flex flex-col rounded-[1.75rem] border-[3px] border-red p-6 transition-all duration-300 hover:-translate-y-1.5 sm:p-8"
+        className="card-paper group flex flex-col rounded-[1.75rem] border-[3px] border-brand p-6 transition-all duration-300 hover:-translate-y-1.5 sm:p-8"
         data-reveal="right"
         style={{ "--reveal-delay": "90ms" } as CSSProperties}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <MailIcon className="icon-tilt h-[1.75rem] w-[1.75rem] text-red" />
-          <h3 className="display text-[clamp(2.1rem,3.8vw,3.1rem)] text-red">{email.label}</h3>
+          <MailIcon className="icon-tilt h-[1.75rem] w-[1.75rem] text-brand" />
+          <h3 className="display text-[clamp(2.1rem,3.8vw,3.1rem)] text-brand">{email.label}</h3>
         </div>
         <a
           href={email.url}
-          className="mt-4 block break-all text-[clamp(1.35rem,3vw,2.25rem)] font-black leading-[1.06] tracking-[-0.04em] text-ink underline decoration-red decoration-[0.09em] underline-offset-[0.14em] transition-all duration-200 hover:translate-x-0.5 hover:text-red"
+          className="mt-4 block break-all text-[clamp(1.35rem,3vw,2.25rem)] font-black leading-[1.06] tracking-[-0.04em] text-ink underline decoration-brand decoration-[0.09em] underline-offset-[0.14em] transition-all duration-200 hover:translate-x-0.5 hover:text-brand"
         >
           {email.address}
         </a>
@@ -69,7 +69,7 @@ export function Join() {
       <div className="page pb-14 pt-10 lg:pb-20 lg:pt-14">
         <div className="grid items-end gap-x-10 gap-y-8 lg:grid-cols-12">
           <div className="cluster lg:col-span-7" data-reveal="left">
-            <h2 className="join-head display text-red">
+            <h2 className="join-head display text-brand">
               <span className="jh-1">Mach </span>
               <em className="jh-2">mit!</em>
             </h2>

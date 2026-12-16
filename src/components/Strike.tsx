@@ -67,7 +67,7 @@ const SUPPORT: { title: string; text: string }[] = [
  */
 export function Strike({ children }: { children?: ReactNode }) {
   return (
-    <section id="streik" className="on-red relative overflow-hidden">
+    <section id="streik" className="on-brand relative overflow-hidden">
       <div className="page pb-20 pt-12 lg:pb-28 lg:pt-14">
         <div className="cluster" data-reveal="left">
           <h2 className="page-head display">
@@ -102,7 +102,7 @@ export function Strike({ children }: { children?: ReactNode }) {
             </dl>
 
             <div className="card-paper mt-8 max-w-[38rem] rounded-[1.5rem] p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
-              <p className="label text-[0.95rem] text-red">Unterstützung &amp; Gut zu wissen</p>
+              <p className="label text-[0.95rem] text-brand">Unterstützung &amp; Gut zu wissen</p>
               <p className="copy mt-2.5">
                 Der Streik ist keine Veranstaltung des FWG. Wer während der Unterrichtszeit mitgeht, bekommt in der
                 Regel Fehlzeiten und sollte das vorher mit den Eltern absprechen.
@@ -153,22 +153,22 @@ export function DatesBlock({ flush = false }: { flush?: boolean }) {
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3.5">
               <span aria-hidden="true" className="pulse-dot shrink-0" />
-              <p className="display text-[clamp(2rem,4.4vw,3.5rem)] text-red">{meeting.rhythm}</p>
+              <p className="display text-[clamp(2rem,4.4vw,3.5rem)] text-brand">{meeting.rhythm}</p>
             </div>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-[1.15rem] font-bold text-ink sm:text-[1.3rem]">
               <span className="inline-flex items-center gap-2">
-                <CalendarIcon className="icon-tilt text-red" />
+                <CalendarIcon className="icon-tilt text-brand" />
                 <span>
                   {meeting.lesson} · {meeting.time}
                 </span>
               </span>
               <span className="inline-flex items-center gap-2">
-                <MapPinIcon className="icon-bounce text-red" />
+                <MapPinIcon className="icon-bounce text-brand" />
                 <span>{meeting.place}</span>
               </span>
             </div>
           </div>
-          <div className="lg:col-span-5 lg:border-l-[3px] lg:border-red/20 lg:pl-10">
+          <div className="lg:col-span-5 lg:border-l-[3px] lg:border-brand/20 lg:pl-10">
             <p className="copy-xl">
               Dort planen wir Aktionen und reden über unsere Themen. Komm einfach vorbei.
             </p>
@@ -194,9 +194,9 @@ export function DatesBlock({ flush = false }: { flush?: boolean }) {
                 data-reveal="pop"
                 style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties}
               >
-                <p className="label text-[0.875rem] text-red">Was wir machen</p>
+                <p className="label text-[0.875rem] text-brand">Was wir machen</p>
                 <div className="@container mt-4">
-                  <h4 className="display text-[min(9.3cqw,3rem)] text-red">{event.title}</h4>
+                  <h4 className="display text-[min(9.3cqw,3rem)] text-brand">{event.title}</h4>
                 </div>
                 <p className="copy mt-4">{event.note}</p>
                 <p className="mt-auto flex flex-wrap gap-2 pt-6">
