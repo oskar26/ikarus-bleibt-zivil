@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import { SiteShell } from "@/components/SiteShell";
-import { ArrowRightIcon, Burst, HalftoneEdge, MailIcon, Pill } from "@/components/ui";
+import { ArrowRightIcon, Burst, MailIcon, Pill } from "@/components/ui";
 import { channels, meeting, strike } from "@/content";
 
 export const metadata: Metadata = {
@@ -42,15 +42,9 @@ const UPDATE_LINKS = [
 export default function SchulstreikPage() {
   return (
     <SiteShell theme="orange">
+      {/* Flache Flächen im Look der offiziellen Kampagne – ohne Punktmuster im
+          Hintergrund. Das Markenzeichen bleibt im Logo-Motiv und im drehenden Stern. */}
       <section className="on-cream relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="blob blob-drift-a left-[-18%] top-[-13rem] h-[33rem] w-[45rem] max-w-[95vw] rotate-[-18deg]"
-        />
-        <div
-          aria-hidden="true"
-          className="blob blob-drift-b bottom-[-10rem] right-[-10%] h-[24rem] w-[36rem] max-w-[85vw] rotate-[20deg]"
-        />
         <div className="page relative pb-14 pt-9 lg:pb-20 lg:pt-14">
           <div className="grid items-center gap-x-14 gap-y-14 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-7">
@@ -58,11 +52,15 @@ export default function SchulstreikPage() {
               <div className="cluster mt-8">
                 <h1 className="strike-page-title display text-red">
                   <span className="hero-enter hero-enter-2">Schul</span>
-                  <em className="hero-enter-side hero-delay-3">streik</em>
+                  <span className="hero-enter-side hero-delay-3">Streik</span>
                   <span className="strike-page-title-small hero-enter hero-delay-4">gegen Wehrpflicht</span>
                 </h1>
               </div>
-              <p className="copy hero-enter hero-delay-4 mt-8 max-w-[39rem] text-[1.25rem] lg:text-[1.4rem]">
+              <p className="display hero-enter hero-delay-4 mt-7 text-[clamp(1.7rem,4.4vw,3.35rem)] text-red" lang="en">
+                <span className="block">Fight for our future.</span>
+                <em className="mt-[0.12em] block text-red-hot">Not their wars.</em>
+              </p>
+              <p className="copy hero-enter hero-delay-4 mt-7 max-w-[39rem] text-[1.25rem] lg:text-[1.4rem]">
                 Wir unterstützen den Schulstreik gegen Wehrpflicht. Organisiert wird er vom bundesweiten Bündnis.
                 Wir mobilisieren am FWG, wenn ein Termin feststeht.
               </p>
@@ -85,7 +83,6 @@ export default function SchulstreikPage() {
                 className="official-logo-card group relative mx-auto block w-full max-w-[27rem] rounded-[2rem] p-6 sm:p-8"
                 aria-label="Offizielles Logo: Schulstreik gegen Wehrpflicht – zur bundesweiten Kampagne"
               >
-                <div aria-hidden="true" className="blob blob-drift-a official-logo-blob" />
                 <Burst className="official-logo-burst burst-spin" />
                 <div className="relative z-[1] flex flex-col items-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,14 +91,13 @@ export default function SchulstreikPage() {
                     alt="Offizielles Logo: Schulstreik gegen Wehrpflicht"
                     width={683}
                     height={900}
-                    className="h-auto w-full max-w-[21rem] drop-shadow-[0_10px_22px_rgb(106_30_15/0.14)] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    className="h-auto w-full max-w-[21rem] transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
               </a>
             </div>
           </div>
         </div>
-        <HalftoneEdge direction="down" className="-mb-px" />
       </section>
 
       <section className="on-red relative overflow-hidden">

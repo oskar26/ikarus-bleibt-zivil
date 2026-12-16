@@ -107,16 +107,11 @@
   }
   .on-cream {
     background-color: var(--color-cream);
-    /* Feines Punktraster statt weicher Farbverläufe – passt zu Halbton-Kante & Burst */
-    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.1) 0 1.5px, transparent 1.9px);
-    background-size: 21px 21px;
     color: var(--color-ink);
     --focus: var(--color-ink);
   }
   .on-red {
     background-color: var(--color-red);
-    background-image: radial-gradient(circle, rgb(255 255 255 / 0.08) 0 1.5px, transparent 1.9px);
-    background-size: 21px 21px;
     color: var(--color-cream);
     --focus: var(--color-cream);
   }
@@ -249,7 +244,7 @@
       0 0.7em 1.35em -0.35em rgb(var(--shadow-deep-rgb) / 0.48);
   }
   .pill--cream:hover {
-    background-color: #ffffff;
+    background-color: var(--color-paper-light);
     color: var(--color-accent-deep);
     box-shadow:
       0 0.42em 0 -0.05em rgb(var(--shadow-deep-rgb) / 0.28),
@@ -376,15 +371,15 @@
   }
 
   /* ---------- Deko ---------- */
-  /* Punktwolke im Halbton-Look: organische Form, gefüllt mit demselben Raster
-     wie HalftoneEdge und Burst – bewusst ohne Farbverläufe. */
+  /* Punktwolke im Halbton-Look: unser Markenzeichen – bewusst dezent und nur
+     als Akzent in Heroes, nicht als Flächenmuster. */
   .blob {
     position: absolute;
     pointer-events: none;
     border-radius: 58% 42% 63% 37% / 46% 55% 45% 54%;
     background-color: transparent;
-    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.55) 0 2.2px, transparent 2.7px);
-    background-size: 15px 15px;
+    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.2) 0 2px, transparent 2.5px);
+    background-size: 16px 16px;
     -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 96%);
     mask-image: radial-gradient(closest-side, #000 30%, transparent 96%);
   }
@@ -392,8 +387,8 @@
     position: absolute;
     pointer-events: none;
     border-radius: 50%;
-    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.5) 0 2px, transparent 2.5px);
-    background-size: 13px 13px;
+    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.16) 0 2px, transparent 2.5px);
+    background-size: 14px 14px;
     -webkit-mask-image: radial-gradient(circle, transparent 26%, #000 52%, transparent 80%);
     mask-image: radial-gradient(circle, transparent 26%, #000 52%, transparent 80%);
   }
@@ -943,7 +938,7 @@
       color 0.16s ease;
   }
   .nav-cta:hover {
-    background: #ffffff;
+    background: var(--color-paper-light);
     color: var(--color-accent-deep);
     transform: translateY(-1px);
   }
@@ -1031,7 +1026,7 @@
     line-height: 0.86;
   }
 
-  /* ---------- Eigenständiger Schulstreik-Titel (Plakat-Typografie) ---------- */
+  /* ---------- Eigenständiger Schulstreik-Titel (Plakat-Typografie der Kampagne) ---------- */
   .strike-page-title > * {
     display: block;
     white-space: nowrap;
@@ -1039,15 +1034,14 @@
   .strike-page-title > span:first-child {
     font-size: 24cqw;
   }
-  .strike-page-title > em {
+  .strike-page-title > span:nth-child(2) {
     margin-top: 0.08em;
     margin-left: 5cqw;
-    color: var(--color-red-hot);
     font-size: 23cqw;
   }
   .strike-page-title-small {
     margin-top: 0.35em;
-    font-size: 7.9cqw;
+    font-size: min(11.5cqw, 9.5rem);
   }
 
   /* ---------- Schild-Karte (Unterseiten-Hero) ---------- */
@@ -1338,14 +1332,14 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a1e0f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
 
-  /* ---------- Offizielle Schulstreik-Logokarte ---------- */
+  /* ---------- Offizielle Schulstreik-Logokarte (Aufkleber-Look) ---------- */
   .official-logo-card {
     background: var(--color-paper-light);
     border: 2px solid rgb(var(--shadow-rgb) / 0.14);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.85),
-      0 2.2rem 4.2rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.5),
-      0 0.45rem 1.1rem -0.25rem rgb(var(--shadow-rgb) / 0.2);
+      0 1.6rem 3.2rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.42),
+      0 0.4rem 0.9rem -0.3rem rgb(var(--shadow-rgb) / 0.16);
     rotate: -2.2deg;
     overflow: hidden;
     transition:
@@ -1353,18 +1347,11 @@
       box-shadow 0.3s ease;
   }
   .official-logo-card:hover {
-    transform: translateY(-8px) rotate(0.6deg) scale(1.015);
+    transform: translateY(-4px) rotate(0.4deg) scale(1.008);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.9),
-      0 2.8rem 4.8rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.6),
-      0 0.6rem 1.4rem -0.25rem rgb(var(--shadow-rgb) / 0.26);
-  }
-  .official-logo-blob {
-    left: -18%;
-    top: -18%;
-    width: 15rem;
-    height: 12rem;
-    opacity: 0.72;
+      0 2rem 3.6rem -1.8rem rgb(var(--shadow-deep-rgb) / 0.5),
+      0 0.5rem 1.1rem -0.3rem rgb(var(--shadow-rgb) / 0.2);
   }
   .official-logo-burst {
     position: absolute;
@@ -1429,8 +1416,8 @@
     position: absolute;
     inset: -20% auto -20% -60%;
     width: 48%;
-    /* Punktwisch statt Farbverlauf – bleibt im Raster-Look der Seite */
-    background-image: radial-gradient(circle, rgb(255 255 255 / 0.4) 0 1.6px, transparent 2px);
+    /* Dezenter Wisch im Raster-Look – nur ein leiser Schimmer beim Hover */
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.14) 0 1.5px, transparent 1.9px);
     background-size: 9px 9px;
     -webkit-mask-image: linear-gradient(105deg, transparent 18%, #000 50%, transparent 82%);
     mask-image: linear-gradient(105deg, transparent 18%, #000 50%, transparent 82%);
@@ -1442,7 +1429,7 @@
     transform: skewX(-18deg) translateX(460%);
   }
   .pill:hover {
-    transform: translateY(-0.18em) rotate(-0.8deg) scale(1.02);
+    transform: translateY(-0.12em) rotate(-0.5deg) scale(1.01);
   }
   .pill:active {
     transform: translateY(0.05em) scale(0.97);
@@ -1454,7 +1441,7 @@
     transform: translate(0.12em, -0.06em);
   }
   .pill--cream::after {
-    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.28) 0 1.6px, transparent 2px);
+    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.12) 0 1.5px, transparent 1.9px);
     background-size: 9px 9px;
   }
 
@@ -1633,12 +1620,9 @@
     animation: check-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* Fortschrittsbalken: kriechendes Punktraster statt Schimmer-Verlauf */
+  /* Fortschrittsbalken: ruhige Fläche ohne Muster */
   .progress > span {
     background-color: var(--color-paper-light);
-    background-image: radial-gradient(circle, rgb(var(--blob-tint) / 0.32) 0 1.4px, transparent 1.8px);
-    background-size: 10px 10px;
-    animation: progress-crawl 2.8s linear infinite;
   }
 
   /* Dialog- und Menü-Einblendung */
@@ -1832,14 +1816,6 @@
   }
   100% {
     transform: scale(1);
-  }
-}
-@keyframes progress-crawl {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 10px 0;
   }
 }
 @keyframes dialog-pop {

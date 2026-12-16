@@ -11,6 +11,13 @@ const LINKS = [
   { href: "/bundeswehrfreie-schulen", label: "Bundeswehrfreie Schulen" },
 ];
 
+/** Im Hamburger-Menü ist Platz für mehr Unterseiten als in der Desktop-Leiste. */
+const MENU_LINKS = [
+  { href: "/themen", label: "Themen" },
+  { href: "/schulstreik-gegen-wehrpflicht", label: "Schulstreik gegen Wehrpflicht" },
+  { href: "/bundeswehrfreie-schulen", label: "Bundeswehrfreie Schulen" },
+];
+
 export function Nav() {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -100,7 +107,7 @@ export function Nav() {
             className="mobile-menu-panel border-t border-cream/30 pb-4 pt-2 lg:hidden"
           >
             <ul>
-              {[{ href: "/", label: "Start" }, ...LINKS].map((link) => (
+              {[{ href: "/", label: "Start" }, ...MENU_LINKS].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
